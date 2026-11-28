@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-28
+
 ### Added
 - **Speaker separation with Whisper** (Transkribe → Konuşmacıları ayır, Kişi sayısı 2–8). Runs on the computer
   with sherpa-onnx (pyannote segmentation + CAM++ voice prints, ~36 MB downloaded once), on the CPU while
