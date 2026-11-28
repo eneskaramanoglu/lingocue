@@ -36,4 +36,33 @@ public class AsrReviewTests
         sure.Marks.ShouldBe(CueMarks.None);
         gemini.Marks.ShouldBe(CueMarks.None); // no confidence reported
     }
+
+    [Fact]
+    public void Lines_with_two_people_talking_at_once_are_marked_for_review()
+    {
+        var talkedOver = new Cue(1, TimeSpan.FromSeconds(0), TimeSpan.FromSeconds(2), "Neden gidiyorsun?");
+        var brushed = new Cue(2, TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(5), "Afiyet olsun.");
+        var already = new Cue(3, TimeSpan.FromSeconds(6), TimeSpan.FromSeconds(8), "Evet.") { Marks = CueMarks.NeedsReview };
+        TimeRange[] overlaps =
+        [
+            new(TimeSpan.FromSeconds(1.5), TimeSpan.FromSeconds(2.5)), // 0.5 s inside the first line
+            new(TimeSpan.FromSeconds(4.9), TimeSpan.FromSeconds(5.5)), // 0.1 s: a cross-fade, not talking over
+            new(TimeSpan.FromSeconds(6), TimeSpan.FromSeconds(7)),
+        ];
+
+        AsrReview.FlagOverlaps([talkedOver, brushed, already], overlaps).ShouldBe(1); // the third was marked already
+
+        talkedOver.Marks.HasFlag(CueMarks.NeedsReview).ShouldBeTrue();
+        brushed.Marks.ShouldBe(CueMarks.None);
+    }
+
+    [Fact]
+    public void A_cached_local_run_is_reused_only_for_the_same_speaker_count()
+    {
+        var run = new AsrRun { Engine = "whisper", Model = "m", Language = "tr", Diarized = true, SpeakerCount = 4 };
+
+        run.Matches("whisper", "m", "tr", diarized: true, speakerCount: 4).ShouldBeTrue();
+        run.Matches("whisper", "m", "tr", diarized: true, speakerCount: 3).ShouldBeFalse();
+        new AsrRun { Engine = "gemini", Model = "m", Diarized = true }.Matches("gemini", "m", null, diarized: true).ShouldBeTrue();
+    }
 }

@@ -13,6 +13,7 @@ public sealed record TranscriptionModel(string Id, string DisplayName, string De
 /// <param name="BeamSearch">Decode with several candidates (more accurate, slower); engines without it ignore it.</param>
 /// <param name="Hints">Names and terms to spell as given (from the glossary); engines without prompts ignore them.</param>
 /// <param name="UseNeuralEngine">macOS: run Whisper's encoder on the Apple Neural Engine (downloads a ~1.2 GB Core ML encoder once).</param>
+/// <param name="SpeakerCount">How many people speak, for local speaker separation (with <paramref name="Diarize"/>); cloud engines find it themselves.</param>
 public sealed record TranscriptionRequest(
     string MediaPath,
     TimeSpan Duration,
@@ -21,7 +22,8 @@ public sealed record TranscriptionRequest(
     bool Diarize = false,
     bool BeamSearch = false,
     IReadOnlyList<string>? Hints = null,
-    bool UseNeuralEngine = false);
+    bool UseNeuralEngine = false,
+    int? SpeakerCount = null);
 
 public sealed record TranscriptionResult(
     IReadOnlyList<Word> Words,
@@ -30,7 +32,8 @@ public sealed record TranscriptionResult(
     string? DetectedLanguage,
     TimeSpan Elapsed,
     string? Device = null,
-    decimal? EstimatedCostUsd = null);
+    decimal? EstimatedCostUsd = null,
+    IReadOnlyList<TimeRange>? Overlaps = null);
 
 public enum TranscriptionStage
 {
@@ -39,6 +42,7 @@ public enum TranscriptionStage
     ExtractingAudio,
     Uploading,
     Recognizing,
+    SeparatingSpeakers,
     Finishing,
 }
 
