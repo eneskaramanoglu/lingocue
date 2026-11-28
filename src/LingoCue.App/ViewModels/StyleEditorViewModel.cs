@@ -24,7 +24,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
     // Properties that map to the project; other properties (lists, selections) never write back.
     private static readonly HashSet<string> s_editable =
     [
-        nameof(FontName), nameof(FontSize), nameof(Bold), nameof(Italic), nameof(Underline), nameof(Spacing), nameof(UpperCase),
+        nameof(FontName), nameof(FontSize), nameof(Bold), nameof(Italic), nameof(Underline), nameof(Spacing), nameof(UpperCase), nameof(ShowSpeakers),
         nameof(PrimaryColor), nameof(OutlineColor), nameof(ShadowColor), nameof(Outline), nameof(Shadow),
         nameof(SelectedBackground), nameof(BoxColor), nameof(BoxPaddingX), nameof(BoxPaddingY), nameof(FrameWidth), nameof(FrameColor), nameof(CornerRadius),
         nameof(Alignment), nameof(MarginV), nameof(MarginL), nameof(MarginR), nameof(FadeIn), nameof(FadeOut),
@@ -108,6 +108,10 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial bool UpperCase { get; set; }
+
+    /// <summary>Write the speaker's name in front of a line when the speaker changes.</summary>
+    [ObservableProperty]
+    public partial bool ShowSpeakers { get; set; }
 
     // ---- Colors and border
     [ObservableProperty]
@@ -277,6 +281,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
             Underline = style.Underline;
             Spacing = (decimal)style.Spacing;
             UpperCase = presentation.UpperCase;
+            ShowSpeakers = presentation.ShowSpeakers;
             PrimaryColor = ToColor(style.PrimaryColor);
             OutlineColor = ToColor(style.OutlineColor);
             ShadowColor = ToColor(style.BackColor);
@@ -395,6 +400,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
         project.Presentation = presentation with
         {
             UpperCase = UpperCase,
+            ShowSpeakers = ShowSpeakers,
             FadeInMs = (int)Math.Clamp(FadeIn, 0, 5000),
             FadeOutMs = (int)Math.Clamp(FadeOut, 0, 5000),
             Karaoke = new KaraokeOptions { Mode = SelectedKaraoke?.Mode ?? KaraokeMode.Off, HighlightColor = ToAss(HighlightColor) },

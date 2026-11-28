@@ -133,7 +133,7 @@ public static class ExportJobs
             else
             {
                 path = Path.Combine(work, $"track{i + 1}.srt");
-                var shown = SubtitlePlans.AppliesTo(project, track) ? SubtitlePlans.Flatten(project, track) : track;
+                var shown = SpeakerLabels.Apply(project.Presentation, SubtitlePlans.AppliesTo(project, track) ? SubtitlePlans.Flatten(project, track) : track);
                 await SubtitleFile.WriteAsync(path, SubtitleDocument.FromTrack(shown), SubtitleFormats.Srt, cancellationToken: cancellationToken);
             }
 

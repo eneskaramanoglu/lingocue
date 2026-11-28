@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using LingoCue.Core.Projects;
 using LingoCue.Core.Text;
 using LingoCue.Transcription;
+using LingoCue.Transcription.Diarization;
 using LingoCue.Transcription.Gemini;
 using LingoCue.Transcription.Whisper;
 
@@ -27,7 +28,8 @@ public sealed partial class MixedLanguageChoice(string code, string name) : Obse
     public partial bool IsEnabled { get; set; } = true;
 }
 
-public sealed record TranscribeOptions(ITranscriptionEngine Engine, string ModelId, string? Language, bool Diarize, AsrRun? CachedRun);
+/// <param name="SpeakerCount">How many people speak, when a local engine separates speakers.</param>
+public sealed record TranscribeOptions(ITranscriptionEngine Engine, string ModelId, string? Language, bool Diarize, AsrRun? CachedRun, int? SpeakerCount = null);
 
 /// <summary>Choices for a transcription run: engine, model, language, speakers, cache reuse.</summary>
 public sealed partial class TranscribeDialogViewModel : ViewModelBase
@@ -136,6 +138,23 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
     [ObservableProperty]
     public partial bool Diarize { get; set; }
 
+    /// <summary>The speaker count chosen last in this session: the next video is usually the same group.</summary>
+    private static int s_lastSpeakerCount = 2;
+
+    [ObservableProperty]
+    public partial int SelectedSpeakerCount { get; set; } = s_lastSpeakerCount;
+
+    public IReadOnlyList<int> SpeakerCounts { get; } = [.. Enumerable.Range(DiarizationModels.MinSpeakers, DiarizationModels.MaxSpeakers - DiarizationModels.MinSpeakers + 1)];
+
+    /// <summary>A local engine separates speakers itself and needs to be told how many there are.</summary>
+    public bool NeedsSpeakerCount => Diarize && CanDiarize && SelectedEngine is { IsCloud: false };
+
+    private int? EffectiveSpeakerCount => NeedsSpeakerCount ? SelectedSpeakerCount : null;
+
+    public string DiarizeHint => SelectedEngine is { IsCloud: false }
+        ? "Kimin konuştuğu bu bilgisayarda bulunur (ilk kullanımda ~36 MB indirilir). Kişi sayısını doğru seçmek sonucu belirgin iyileştirir; aynı anda konuşulan satırlar kontrol için işaretlenir."
+        : "Konuşmacıları bulut motoru ayırır.";
+
     [ObservableProperty]
     public partial bool UseCache { get; set; } = true;
 
@@ -149,7 +168,7 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
 
     public AsrRun? CachedRun => SelectedEngine is null || SelectedModel is null
         ? null
-        : _project.FindAsrRun(SelectedEngine.Id, SelectedModel.Id, EffectiveLanguage, Diarize && CanDiarize);
+        : _project.FindAsrRun(SelectedEngine.Id, SelectedModel.Id, EffectiveLanguage, Diarize && CanDiarize, EffectiveSpeakerCount);
 
     public bool HasCachedRun => CachedRun is not null;
 
@@ -188,7 +207,7 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
 
     public TranscribeOptions? BuildResult()
         => CanStart
-            ? new TranscribeOptions(SelectedEngine!, SelectedModel!.Id, EffectiveLanguage, Diarize && CanDiarize, UseCache ? CachedRun : null)
+            ? new TranscribeOptions(SelectedEngine!, SelectedModel!.Id, EffectiveLanguage, Diarize && CanDiarize, UseCache ? CachedRun : null, EffectiveSpeakerCount)
             : null;
 
     partial void OnSelectedEngineChanged(ITranscriptionEngine? value)
@@ -215,6 +234,12 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
     }
 
     partial void OnDiarizeChanged(bool value) => Refresh();
+
+    partial void OnSelectedSpeakerCountChanged(int value)
+    {
+        s_lastSpeakerCount = value;
+        Refresh();
+    }
 
     partial void OnUseCacheChanged(bool value) => Refresh();
 
@@ -264,6 +289,8 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
     private void Refresh()
     {
         OnPropertyChanged(nameof(IsMixed));
+        OnPropertyChanged(nameof(NeedsSpeakerCount));
+        OnPropertyChanged(nameof(DiarizeHint));
         OnPropertyChanged(nameof(EffectiveLanguage));
         OnPropertyChanged(nameof(ModelInfo));
         OnPropertyChanged(nameof(CachedRun));

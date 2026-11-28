@@ -66,8 +66,15 @@
         <TextBlock Text="{Binding MixedHint}" TextWrapping="Wrap" Classes="muted small" />
       </StackPanel>
 
-      <CheckBox Grid.Row="4" Grid.Column="1" Content="Konuşmacıları ayır (bulut)"
-                IsChecked="{Binding Diarize}" IsEnabled="{Binding CanDiarize}" />
+      <!-- Speaker separation: a local engine also needs the number of people (a ComboBox of 2–8). -->
+      <StackPanel Grid.Row="4" Grid.Column="1" Spacing="4">
+        <CheckBox Content="Konuşmacıları ayır" IsChecked="{Binding Diarize}" IsEnabled="{Binding CanDiarize}" />
+        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding NeedsSpeakerCount}">
+          <TextBlock Text="Kişi sayısı" VerticalAlignment="Center" />
+          <ComboBox ItemsSource="{Binding SpeakerCounts}" SelectedItem="{Binding SelectedSpeakerCount}" MinWidth="70" />
+        </StackPanel>
+        <TextBlock Text="{Binding DiarizeHint}" TextWrapping="Wrap" Classes="muted small" IsVisible="{Binding Diarize}" />
+      </StackPanel>
     </Grid>
 
     <TextBlock Text="{Binding ModelInfo}" TextWrapping="Wrap" Classes="muted" />

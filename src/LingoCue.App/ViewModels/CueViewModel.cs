@@ -190,9 +190,21 @@ public sealed partial class CueViewModel(Cue cue, ReadingRules rules) : Observab
 
             cue.Speaker = normalized;
             OnPropertyChanged();
+            OnPropertyChanged(nameof(HasSpeaker));
+            OnPropertyChanged(nameof(SpeakerBadge));
             Changed?.Invoke(this, EventArgs.Empty);
         }
     }
+
+    public bool HasSpeaker => cue.Speaker is not null;
+
+    /// <summary>Short speaker label for the row: "K3" for the automatic "Konuşmacı 3", else the name.</summary>
+    public string SpeakerBadge => cue.Speaker switch
+    {
+        null => string.Empty,
+        var s when s.StartsWith("Konuşmacı ", StringComparison.Ordinal) && int.TryParse(s.AsSpan("Konuşmacı ".Length), out var n) => $"K{n}",
+        var s => s.Length <= 12 ? s : s[..11] + "…",
+    };
 
     /// <summary>The track mixes languages, so every row shows its language.</summary>
     [ObservableProperty]

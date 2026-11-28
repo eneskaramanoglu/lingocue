@@ -79,6 +79,8 @@ public partial class MainViewModel
                 Language = options.Language,
                 DetectedLanguage = result.DetectedLanguage,
                 Diarized = options.Diarize,
+                SpeakerCount = options.SpeakerCount,
+                Overlaps = [.. result.Overlaps ?? []],
                 Elapsed = result.Elapsed,
                 CostUsd = result.EstimatedCostUsd,
                 Words = [.. result.Words],
@@ -111,7 +113,7 @@ public partial class MainViewModel
             var beam = settings?.BeamSearch ?? (_hardware is not null && HardwareAdvisor.Advise(_hardware.Read()).BeamSearch);
             var hints = settings?.UseGlossaryHints != false && Project is { } project ? AsrReview.SpellingHints(project.Glossary) : null;
             var request = new TranscriptionRequest(media.FilePath, media.Duration, options.Language, options.ModelId, options.Diarize, beam, hints,
-                UseNeuralEngine: settings?.UseNeuralEngine == true);
+                UseNeuralEngine: settings?.UseNeuralEngine == true, SpeakerCount: options.SpeakerCount);
 
             // Native inference is CPU/GPU heavy; keep it off the UI thread.
             return await Task.Run(() => options.Engine.TranscribeAsync(request, progress, cts.Token), cts.Token);
@@ -159,6 +161,7 @@ public partial class MainViewModel
         TranscriptionStage.ExtractingAudio => "Ses ayıklanıyor",
         TranscriptionStage.Uploading => "Yükleniyor",
         TranscriptionStage.Recognizing => "Konuşma tanınıyor",
+        TranscriptionStage.SeparatingSpeakers => "Konuşmacılar ayrılıyor",
         _ => "Bitiriliyor",
     };
 

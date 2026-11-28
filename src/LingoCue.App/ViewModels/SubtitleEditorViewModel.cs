@@ -259,6 +259,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
         Renumber();
         OnPropertyChanged(nameof(Summary));
         OnPropertyChanged(nameof(VisibleCues));
+        OnPropertyChanged(nameof(HasSpeakers));
         UpdateCurrent(_player.Position);
         RowsChanged?.Invoke(this, EventArgs.Empty);
     }

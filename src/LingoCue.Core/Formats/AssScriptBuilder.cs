@@ -78,6 +78,7 @@ public static class AssScriptBuilder
             }
         }
 
+        cues = SpeakerLabels.Apply(presentation, cues);
         var sink = new EventSink(x, y, measurer);
         var styles = new List<SubtitleStyle>(StylesFor(main, measurer));
 
