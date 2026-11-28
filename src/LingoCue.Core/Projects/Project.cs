@@ -37,8 +37,8 @@ public sealed class Project
     /// <summary>Speech-recognition results kept with the project (newest last).</summary>
     public List<AsrRun> AsrRuns { get; init; } = [];
 
-    public AsrRun? FindAsrRun(string engine, string model, string? language, bool diarized)
-        => AsrRuns.LastOrDefault(r => r.Matches(engine, model, language, diarized));
+    public AsrRun? FindAsrRun(string engine, string model, string? language, bool diarized, int? speakerCount = null)
+        => AsrRuns.LastOrDefault(r => r.Matches(engine, model, language, diarized, speakerCount));
 
     public SubtitleTrack? ActiveTrack
         => Tracks.FirstOrDefault(t => t.Id == ActiveTrackId) ?? Tracks.FirstOrDefault();

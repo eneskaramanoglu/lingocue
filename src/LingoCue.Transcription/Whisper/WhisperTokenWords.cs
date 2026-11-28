@@ -138,6 +138,9 @@ internal static class WhisperTokenWords
         public bool UsesDtw { get; init; }
     }
 
+    /// <summary>Share of a segment that must be speech for it to be kept.</summary>
+    public const double MinSpeechShare = 0.3;
+
     /// <summary>
     /// Keeps segments that overlap detected speech. Whisper's best-known failure is inventing text
     /// in silence or music ("Altyazı M.K.", "İzlediğiniz için teşekkürler"); VAD regions catch it.
@@ -166,7 +169,7 @@ internal static class WhisperTokenWords
             }
         }
 
-        return covered.TotalMilliseconds / duration.TotalMilliseconds >= 0.3;
+        return covered.TotalMilliseconds / duration.TotalMilliseconds >= MinSpeechShare;
     }
 
     private static bool IsSpecial(string text)

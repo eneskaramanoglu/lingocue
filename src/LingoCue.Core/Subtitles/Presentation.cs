@@ -65,4 +65,7 @@ public sealed record PresentationOptions
     /// mode for source and corrected tracks; the second line uses <see cref="BilingualOptions.SecondaryStyle"/>.
     /// </summary>
     public SubtitlePlan Plan { get; init; } = new();
+
+    /// <summary>Write the speaker's name in front of a line when the speaker changes ("Enes: …").</summary>
+    public bool ShowSpeakers { get; init; }
 }

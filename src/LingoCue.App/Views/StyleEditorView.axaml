@@ -92,7 +92,7 @@
 
       <!-- Text -->
       <Expander Header="Yazı" IsExpanded="True" HorizontalAlignment="Stretch">
-        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
           <TextBlock Text="Font" VerticalAlignment="Center" />
           <DockPanel Grid.Column="1">
             <Button DockPanel.Dock="Right" Classes="small" Content="Font dosyası ekle…" Command="{Binding AddFontCommand}" Margin="6,0,0,0"
@@ -117,6 +117,7 @@
           <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding Spacing}" Minimum="-10" Maximum="40" Increment="0.5" FormatString="0.#" />
 
           <CheckBox Grid.Row="5" Grid.Column="1" Content="BÜYÜK HARF (her satır kendi dilinin kurallarıyla: Türkçede i → İ)" IsChecked="{Binding UpperCase}" />
+          <CheckBox Grid.Row="6" Grid.Column="1" Content="Konuşmacı adını göster (konuşmacı değişince: «Enes: …»)" IsChecked="{Binding ShowSpeakers}" />
         </Grid>
       </Expander>
 

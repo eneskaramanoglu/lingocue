@@ -6,6 +6,36 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-28
+
+### Added
+- **Speaker separation with Whisper** (Transkribe → Konuşmacıları ayır, Kişi sayısı 2–8). Runs on the computer
+  with sherpa-onnx (pyannote segmentation + CAM++ voice prints, ~36 MB downloaded once), on the CPU while
+  Whisper decodes: about 2 extra minutes for 30 minutes of video.
+  - Each sentence gets one speaker; lines are split where the speaker changes and show K1, K2… badges.
+  - Lines where two people talk at once are marked for review: speech recognition writes one voice there.
+  - **Adlandır…** renames a speaker on every line at once (one undo step).
+  - Stil → **Konuşmacı adını göster** writes "Name: …" in front of a line when the speaker changes, in the
+    preview, burn-in and SRT/VTT.
+  - The speaker count has to be given: an automatic count gave 1 or 60 speakers on the same recording.
+
+### Fixed
+- **Whisper skipped whole stretches of speech in conversations.** The speech was decoded in one long pass,
+  and Whisper sometimes ends a 30-second window early and skips the rest of it. On a four-person table
+  recording, everything after the 45th second of a 100-second clip was missing. Speech is now decoded in
+  chunks that fit one window: 49 → 100 words on that clip.
+- **Quiet speakers were not heard.** A camera on the table records the far speakers about 20 dB below the
+  near ones, so speech detection skipped them. The audio Whisper hears is now leveled first (FFmpeg
+  `dynaudnorm` + `loudnorm`); the same clip gives 113 words, and no speech is dropped by VAD.
+- **Sentences at the edge of a speech piece were dropped.** A Whisper segment that started in the short pause
+  between two pieces of speech looked, mapped back to the video, as if it covered all the silence that was
+  cut out, and the "is this speech?" check threw it away. The check now runs on Whisper's own timeline.
+  The 5-minute table recording gives 429 words (124 before these fixes) and is complete to the end; a
+  31-minute recording took 7 minutes on a 4 GB GPU.
+- **With beam search, a sentence at the very start was skipped.** Whisper dropped speech that began right at
+  the start of its window ("Bu arada biraz gariplik var." at 0.00 s). Each chunk now starts with half a
+  second of silence; the 100-second clip gives 117 words with beam search (112 before).
+
 ## [1.3.0] - 2026-11-27
 
 ### Added

@@ -19,6 +19,12 @@ public sealed record AsrRun
 
     public bool Diarized { get; init; }
 
+    /// <summary>How many speakers the run was told to separate (local diarization only; null otherwise).</summary>
+    public int? SpeakerCount { get; init; }
+
+    /// <summary>Stretches where two or more speakers talk at once (local diarization only).</summary>
+    public List<TimeRange> Overlaps { get; init; } = [];
+
     public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
 
     public TimeSpan Elapsed { get; init; }
@@ -27,7 +33,7 @@ public sealed record AsrRun
 
     public List<Word> Words { get; init; } = [];
 
-    public bool Matches(string engine, string model, string? language, bool diarized)
-        => Engine == engine && Model == model && Diarized == diarized &&
+    public bool Matches(string engine, string model, string? language, bool diarized, int? speakerCount = null)
+        => Engine == engine && Model == model && Diarized == diarized && (!diarized || SpeakerCount == speakerCount) &&
            string.Equals(Language ?? "auto", language ?? "auto", StringComparison.OrdinalIgnoreCase);
 }

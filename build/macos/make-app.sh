@@ -37,4 +37,8 @@ codesign --force --deep --sign - "$app"
 python3 -I -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1])' "$app/Contents/Frameworks/libmpv.2.dylib" ||
   { echo "libmpv.2.dylib in $app does not load" >&2; exit 1; }
 
+# Speaker separation (sherpa-onnx) loads only when it is used; check that it and its onnxruntime load.
+python3 -I -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1])' "$app/Contents/MacOS/libsherpa-onnx-c-api.dylib" ||
+  { echo "libsherpa-onnx-c-api.dylib in $app does not load" >&2; exit 1; }
+
 echo "Created $app"

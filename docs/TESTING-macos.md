@@ -23,6 +23,17 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
+## v1.4.0 — Speaker separation
+
+- [ ] Run the separate checklist [TESTING-macos-speakers.md](TESTING-macos-speakers.md): "Konuşmacıları ayır" with
+  Whisper, the speaker count, K1–K4 badges, renaming, names in subtitles. The app bundle must also load
+  `libsherpa-onnx-c-api.dylib` (make-app.sh checks it).
+
+## v1.3.1 — Whisper recall
+
+- [ ] Transcribe a long recording with several people (10+ minutes) with Whisper: text continues to the end,
+  with no stretch of several minutes missing; quiet speakers far from the microphone are written too.
+
 ## v1.3.0 — Subtitle plan, Premiere overlay, master formats
 
 - [ ] Run the separate checklist [TESTING-macos-subtitle-plan-and-premiere.md](TESTING-macos-subtitle-plan-and-premiere.md):

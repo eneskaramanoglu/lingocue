@@ -87,6 +87,12 @@ macOS Anahtar Zinciri'nde saklanır; proje dosyalarına yazılmaz.
      diller arasından algılanır ve kendi dilinde yazılır; satırlar TR, EN, KO gibi dil etiketi alır. İlk
      kullanımda küçük bir dil algılama modeli (60 MB) bir kez iner. Aynı cümlenin içindeki dil geçişleri
      ayrılmaz.
+   - **Konuşmacıları ayır:** Birkaç kişinin konuştuğu videolarda (ör. masada sohbet) kutuyu işaretleyin. Whisper
+     ile **Kişi sayısı**nı da seçin; doğru sayı sonucu belirgin iyileştirir. Kimin konuştuğu bilgisayarda
+     bulunur (ilk kullanımda ~36 MB iner, 30 dakikalık video için yaklaşık 2 dakika ek iş, Whisper ile aynı
+     anda çalışır). Satırlar kişi değişince bölünür ve **K1, K2…** etiketi alır. İki kişinin aynı anda
+     konuştuğu satırlar **!** ile işaretlenir: orada ses tanıma sesi yüksek olanı yazar, ötekini atlayabilir.
+     Çok kısa sözlerde (“Evet”, “Var var”) konuşmacı tahmini zayıftır; bunları kontrol edin.
 3. **Düzelt.** Yapay zekâ yazım, noktalama ve özel isimleri düzeltir, satırları okunur uzunlukta tutar.
    Sonuç ayrı bir **Düzeltilmiş** izdir; orijinal korunur. Çok değişen satırlar **!** ile işaretlenir.
 4. **Çevir.** Bir ya da birkaç hedef dil seçin (ör. İngilizce ve Korece). Her dil ayrı bir iz olur.
@@ -113,6 +119,10 @@ macOS Anahtar Zinciri'nde saklanır; proje dosyalarına yazılmaz.
   (Ctrl+Shift+L sıradaki dile geçer). Okuma hızı ve büyük harf her satırda o satırın diline göre uygulanır.
   Düzeltme her satırı kendi dilinde tutar; çeviri, zaten hedef dilde olan satırlara dokunmaz. Dışa aktarırken
   **Karışık dilli izi dile göre ayrı dosyalara böl** ile her dil ayrı bir dosya (ör. `film.en.srt`) olur.
+- **Konuşmacılar:** Düzenleme kutusundaki **Konuşmacı** alanı seçili satırınkini değiştirir. **Adlandır…**
+  tüm konuşmacıları bir listede gösterir: “Konuşmacı 1” yerine “Enes” yazıp **Uygula** derseniz bütün
+  satırları değişir (tek adımda geri alınır). **Stil → Konuşmacı adını göster** açıkken konuşmacı değişen
+  satırların başına ad yazılır (“Enes: Afiyet olsun.”); önizleme, gömme ve SRT/VTT hepsinde aynı görünür.
 - Tüm kısayollar: **Yardım → Klavye kısayolları**.
 
 Okuma kuralları (satır başına karakter, saniyedeki karakter) **Tercihler → Altyazı kuralları**'ndadır.

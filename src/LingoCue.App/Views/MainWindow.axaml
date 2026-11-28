@@ -531,10 +531,33 @@
                        AcceptsReturn="True" TextWrapping="Wrap" x:Name="CueTextBox"
                        PlaceholderText="Altyazı metni (Enter ile yeni satır)" />
 
-              <Grid ColumnDefinitions="Auto,160,*" ColumnSpacing="8">
+              <Grid ColumnDefinitions="Auto,160,Auto,*" ColumnSpacing="8">
                 <TextBlock Text="Konuşmacı" Classes="muted small" VerticalAlignment="Center" />
                 <TextBox Grid.Column="1" Text="{Binding SelectedCue.Speaker, FallbackValue=''}" />
-                <TextBlock Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right"
+                <!-- Rename all speakers at once: the flyout lists each one with its line count; Uygula is one undo step. -->
+                <Button Grid.Column="2" Classes="small" Content="Adlandır…" IsVisible="{Binding HasSpeakers}"
+                        Command="{Binding LoadSpeakerNamesCommand}" ToolTip.Tip="Konuşmacıları tüm satırlarda yeniden adlandır">
+                  <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedLeft">
+                      <StackPanel Spacing="8" MinWidth="280">
+                        <TextBlock Text="Konuşmacıları adlandır" FontWeight="SemiBold" />
+                        <ItemsControl ItemsSource="{Binding SpeakerNames}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SpeakerNameRow">
+                              <Grid ColumnDefinitions="110,*,Auto" ColumnSpacing="8" Margin="0,2">
+                                <TextBlock Text="{Binding Original}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBox Grid.Column="1" Text="{Binding Name}" />
+                                <TextBlock Grid.Column="2" Text="{Binding CountText}" Classes="muted small" VerticalAlignment="Center" />
+                              </Grid>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="Uygula" Classes="accent" HorizontalAlignment="Right" Command="{Binding ApplySpeakerNamesCommand}" />
+                      </StackPanel>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+                <TextBlock Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right" TextAlignment="Right"
                            Text="{Binding SelectedCue.IssuesText, FallbackValue=''}" Classes="issues" TextWrapping="Wrap" />
               </Grid>
 
@@ -610,6 +633,9 @@
                                Classes.hasError="{Binding HasError}" ToolTip.Tip="{Binding TextTip}" />
                   </StackPanel>
                   <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" Margin="0,0,12,0" VerticalAlignment="Center">
+                    <Border Classes="chip" IsVisible="{Binding HasSpeaker}" MinWidth="30" ToolTip.Tip="{Binding Speaker}">
+                      <TextBlock Text="{Binding SpeakerBadge}" />
+                    </Border>
                     <Border Classes="chip" IsVisible="{Binding ShowLanguage}" MinWidth="30" ToolTip.Tip="Satırın dili">
                       <TextBlock Text="{Binding LanguageBadge}" />
                     </Border>

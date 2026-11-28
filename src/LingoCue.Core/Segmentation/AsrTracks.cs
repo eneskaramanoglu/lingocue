@@ -22,7 +22,7 @@ public static class AsrTracks
         var main = mixed.Count > 0 && run.Words.Any(w => w.Language == mixed[0]) ? mixed[0] : null;
         var language = main ?? MostSpoken(run.Words) ?? LanguageSelection.Main(run.Language) ?? run.DetectedLanguage ?? project.SourceLanguage;
         var cues = Segmenter.Segment(run.Words, new SegmentationOptions { Language = language });
-        var doubtful = AsrReview.FlagDoubtful(cues);
+        var doubtful = AsrReview.FlagDoubtful(cues) + AsrReview.FlagOverlaps(cues, run.Overlaps);
         var track = new SubtitleTrack
         {
             Name = $"Kaynak · {engineName.Split(' ')[0]} {run.Model}",

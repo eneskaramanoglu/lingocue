@@ -3,6 +3,7 @@ using LingoCue.Core.Platform;
 using LingoCue.Core.Subtitles;
 using LingoCue.Core.Text;
 using LingoCue.Media.Audio;
+using LingoCue.Transcription.Diarization;
 using LingoCue.Transcription.Models;
 using Microsoft.Extensions.Logging;
 using Whisper.net;
@@ -27,6 +28,15 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
 
     /// <summary>Pause left between regions that were further apart, so Whisper still hears a break.</summary>
     private static readonly TimeSpan s_joinGap = TimeSpan.FromMilliseconds(600);
+
+    /// <summary>Shortest stretch of two speakers at once worth reporting (shorter ones are mostly cross-fades).</summary>
+    private static readonly TimeSpan s_minOverlap = TimeSpan.FromMilliseconds(200);
+
+    /// <summary>Silence before each chunk: Whisper (with beam search) skipped speech that began right at a window's start.</summary>
+    private static readonly TimeSpan s_leadIn = TimeSpan.FromMilliseconds(500);
+
+    /// <summary>Most packed audio decoded in one call: a little under Whisper's 30-second window.</summary>
+    private static readonly TimeSpan s_chunkLength = TimeSpan.FromSeconds(28);
 
     /// <summary>Audio Whisper hears when detecting a region's language (its model looks at one 30-second window).</summary>
     private static readonly TimeSpan s_detectWindow = TimeSpan.FromSeconds(30);
@@ -56,7 +66,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
 
     public bool IsCloud => false;
 
-    public bool SupportsDiarization => false;
+    public bool SupportsDiarization => true;
 
     public IReadOnlyList<TranscriptionModel> Models => WhisperModels.All;
 
@@ -98,7 +108,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
                 }
             }
 
-            await _audio.ExtractAsync(request.MediaPath, wav, AudioOutputFormat.Wav16kMono, totalForProgress: request.Duration,
+            await _audio.ExtractAsync(request.MediaPath, wav, AudioOutputFormat.Wav16kMonoLeveled, totalForProgress: request.Duration,
                 progress: new Progress<double>(f => progress?.Report(new(TranscriptionStage.ExtractingAudio, 0.2 + (f * 0.1)))),
                 cancellationToken: cancellationToken);
 
@@ -135,6 +145,24 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
             var total = request.Duration > TimeSpan.Zero ? request.Duration : TimeSpan.FromSeconds(samples.Length / (double)sampleRate);
             var job = new DecodeJob(factory, request, samples, sampleRate, total, speech, nativeLog, progress, cancellationToken);
 
+            // Speaker separation runs on the CPU while Whisper decodes on the GPU; it is awaited at the end.
+            using var diarizeCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            var decoding = true;
+            Task<IReadOnlyList<SpeakerTurn>>? diarizing = null;
+            if (request is { Diarize: true, SpeakerCount: { } speakers })
+            {
+                var segmentation = await _downloader.EnsureAsync(ModelDirectory, DiarizationModels.Segmentation, cancellationToken: cancellationToken);
+                var embedding = await _downloader.EnsureAsync(ModelDirectory, DiarizationModels.Embedding, cancellationToken: cancellationToken);
+                var separation = new Progress<double>(f =>
+                {
+                    if (!Volatile.Read(ref decoding))
+                    {
+                        progress?.Report(new(TranscriptionStage.SeparatingSpeakers, 0.98, $"%{f * 100:0}"));
+                    }
+                });
+                diarizing = SpeakerDiarizer.RunAsync(segmentation, embedding, samples, speakers, separation, diarizeCts.Token);
+            }
+
             // A mixed-language recording: each speech region is detected among the chosen languages, then
             // every language is decoded in its own pass over just its regions.
             var mixed = LanguageSelection.Mixed(request.Language);
@@ -163,10 +191,23 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
             }
 
             var usedDevice = ResolveDevice(job, null);
+            var normalized = WordTimeline.Normalize(words);
+            List<TimeRange>? overlaps = null;
+            if (diarizing is not null)
+            {
+                Volatile.Write(ref decoding, false);
+                progress?.Report(new(TranscriptionStage.SeparatingSpeakers, 0.98));
+                var turns = await diarizing;
+                normalized = SpeakerAssignment.Assign(normalized, turns);
+                overlaps = SpeakerAssignment.Overlaps(turns, s_minOverlap);
+                var speakerCount = turns.Select(t => t.Speaker).Distinct().Count();
+                LogSpeakers(speakerCount, turns.Count, overlaps.Count);
+            }
+
             progress?.Report(new(TranscriptionStage.Finishing, 1, usedDevice));
-            LogFinished(words.Count, job.Dropped, job.Suspicious, stopwatch.Elapsed);
+            LogFinished(normalized.Count, job.Dropped, job.Suspicious, stopwatch.Elapsed);
             var reported = mixed.Count > 1 ? (words.Any(w => w.Language == mixed[0]) ? mixed[0] : AsrTracksLanguage(words) ?? mixed[0]) : detected;
-            return new TranscriptionResult(WordTimeline.Normalize(words), Id, request.ModelId, reported, stopwatch.Elapsed, usedDevice, 0m);
+            return new TranscriptionResult(normalized, Id, request.ModelId, reported, stopwatch.Elapsed, usedDevice, 0m, overlaps);
         }
         catch (Exception ex) when (WhisperLoadFailure(ex))
         {
@@ -242,8 +283,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
         var builder = job.Factory.CreateBuilder()
             .WithLanguage(language)
             .WithTokenTimestamps()
-            .WithProbabilities()
-            .WithProgressHandler(p => job.Report(from + (p / 100.0 * share), ResolveDevice(job, language)));
+            .WithProbabilities();
         if (PromptFor(language, request.Hints) is { } prompt)
         {
             builder = builder.WithPrompt(prompt);
@@ -259,42 +299,63 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
             builder = builder.WithBeamSearchSamplingStrategy(b => b.WithBeamSize(BeamSize));
         }
 
-        await using var processor = builder.Build();
-
-        // Only the speech regions are decoded (see SpeechTimeline); times are mapped back afterwards.
-        var timeline = regions.Count > 0 ? SpeechTimeline.Build(regions, job.Total, s_vadPadding, s_mergeGap, s_joinGap) : null;
-        var input = timeline?.Pack(job.Samples, job.SampleRate) ?? job.Samples;
+        // Only the speech regions are decoded (see SpeechTimeline), in chunks that fit one Whisper window;
+        // times are mapped back afterwards. In one long pass Whisper sometimes ends a 30-second window
+        // early and skips the rest of it: on a four-person table talk half of the speech was lost that way.
+        var chunks = regions.Count > 0
+            ? SpeechTimeline.Chunk(regions, job.Total, s_vadPadding, s_mergeGap, s_joinGap, s_chunkLength, s_leadIn)
+            : [];
         var originalLength = TimeSpan.FromSeconds(job.Samples.Length / (double)job.SampleRate);
-        var packedLength = TimeSpan.FromSeconds(input.Length / (double)job.SampleRate);
-        var pieces = timeline?.Pieces.Count ?? 0;
-        LogPacked(originalLength, packedLength, pieces);
+        var packedLength = TimeSpan.FromSeconds(chunks.Sum(c => c.PackedDuration.TotalSeconds));
+        var pieceCount = chunks.Sum(c => c.Pieces.Count);
+        LogPacked(originalLength, packedLength, pieceCount, chunks.Count);
+
+        // The progress handler is fixed when the processor is built, so it reads the current chunk's share.
+        var chunkFrom = from;
+        var chunkShare = share;
+        builder = builder.WithProgressHandler(p => job.Report(chunkFrom + (p / 100.0 * chunkShare), ResolveDevice(job, language)));
+        await using var processor = builder.Build();
 
         var words = new List<Word>();
         string? detected = null;
         string? previous = null;
-        await foreach (var segment in processor.ProcessAsync(input, job.Token))
+        IReadOnlyList<SpeechTimeline?> passes = chunks.Count > 0 ? [.. chunks] : [null];
+        var totalPacked = Math.Max(1e-6, chunks.Sum(c => c.PackedDuration.TotalSeconds));
+        var donePacked = 0.0;
+        foreach (var timeline in passes)
         {
-            detected ??= segment.Language;
-            var start = timeline?.ToSource(segment.Start) ?? segment.Start;
-            var end = timeline?.ToSource(segment.End) ?? segment.End;
-            if (!WhisperTokenWords.OverlapsSpeech(start, end, job.Speech, s_vadPadding))
+            var input = timeline?.Pack(job.Samples, job.SampleRate) ?? job.Samples;
+            var part = timeline is null ? 1 : timeline.PackedDuration.TotalSeconds / totalPacked;
+            chunkFrom = from + (donePacked * share);
+            chunkShare = part * share;
+            donePacked += part;
+            await foreach (var segment in processor.ProcessAsync(input, job.Token))
             {
-                job.Dropped++;
-                continue;
-            }
+                detected ??= segment.Language;
+                // Packed audio holds only speech pieces, so a segment is checked against them in packed time;
+                // mapped back, a segment that starts in a join gap would seem to cover all the cut silence.
+                var speech = timeline is null
+                    ? WhisperTokenWords.OverlapsSpeech(segment.Start, segment.End, job.Speech, s_vadPadding)
+                    : timeline.SpeechShare(segment.Start, segment.End) >= WhisperTokenWords.MinSpeechShare;
+                if (!speech)
+                {
+                    job.Dropped++;
+                    continue;
+                }
 
-            var text = segment.Text ?? string.Empty;
-            var tokens = segment.Tokens.Select(t => new RawToken(t.Text ?? string.Empty, t.Start, t.End, t.Probability, t.DtwTimestamp));
-            var segmentWords = WhisperTokenWords.RepairText(WhisperTokenWords.ToWords(tokens), text);
-            var doubtful = WhisperHallucinations.IsSuspicious(text, previous, segment.NoSpeechProbability, segment.Probability) ||
-                           (tag && WrittenInAnotherLanguage(text, language, job.Candidates));
-            job.Suspicious += doubtful ? 1 : 0;
-            previous = segment.Text;
-            foreach (var word in segmentWords)
-            {
-                var mapped = timeline is null ? word : word with { Start = timeline.ToSource(word.Start), End = timeline.ToSource(word.End) };
-                mapped = tag ? mapped with { Language = language } : mapped;
-                words.Add(doubtful ? mapped with { Confidence = 0 } : mapped);
+                var text = segment.Text ?? string.Empty;
+                var tokens = segment.Tokens.Select(t => new RawToken(t.Text ?? string.Empty, t.Start, t.End, t.Probability, t.DtwTimestamp));
+                var segmentWords = WhisperTokenWords.RepairText(WhisperTokenWords.ToWords(tokens), text);
+                var doubtful = WhisperHallucinations.IsSuspicious(text, previous, segment.NoSpeechProbability, segment.Probability) ||
+                               (tag && WrittenInAnotherLanguage(text, language, job.Candidates));
+                job.Suspicious += doubtful ? 1 : 0;
+                previous = segment.Text;
+                foreach (var word in segmentWords)
+                {
+                    var mapped = timeline is null ? word : word with { Start = timeline.ToSource(word.Start), End = timeline.ToSource(word.End) };
+                    mapped = tag ? mapped with { Language = language } : mapped;
+                    words.Add(doubtful ? mapped with { Confidence = 0 } : mapped);
+                }
             }
         }
 
@@ -520,6 +581,9 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
     [LoggerMessage(Level = LogLevel.Information, Message = "Mixed languages: {Regions} regions detected as {Passes} ({Rechecked} rechecked by the recognition model) in {Elapsed}")]
     private partial void LogDetected(int regions, string passes, int rechecked, TimeSpan elapsed);
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "Speech regions: {Pieces}, audio {Original} packed to {Packed}")]
-    private partial void LogPacked(TimeSpan original, TimeSpan packed, int pieces);
+    [LoggerMessage(Level = LogLevel.Information, Message = "Speakers: {Speakers} in {Turns} turns, {Overlaps} overlaps")]
+    private partial void LogSpeakers(int speakers, int turns, int overlaps);
+
+    [LoggerMessage(Level = LogLevel.Information, Message = "Speech regions: {Pieces}, audio {Original} packed to {Packed} in {Chunks} chunks")]
+    private partial void LogPacked(TimeSpan original, TimeSpan packed, int pieces, int chunks);
 }

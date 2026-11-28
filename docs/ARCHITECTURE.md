@@ -226,8 +226,11 @@ track cues ──► LineItem(id, text, duration, speaker, locked)
   fall back from CoreML to Metal and from Metal to the CPU without failing.
   `Whisper.net.Runtime.Metal` ships the Metal shader both macOS runtimes need.
 - **Speech-only decoding.** `SpeechTimeline` packs the Silero VAD regions (padded 0.3 s, merged when
-  closer than 1 s, 0.6 s pause between) into one recording. Whisper decodes that, and every word
-  time is mapped back with `ToSource`. Segments outside speech are still dropped as before.
+  closer than 1 s, 0.6 s pause between). `SpeechTimeline.Chunk` cuts them into pieces of at most 28 s that
+  are decoded one call each: in one long pass Whisper sometimes ended a window early and skipped the rest.
+  Every word time is mapped back with `ToSource`; a segment is kept when at least 30 % of it (in packed
+  time, `SpeechShare`) is speech. The audio is extracted as `Wav16kMonoLeveled` (dynaudnorm + loudnorm),
+  so quiet speakers reach VAD and Whisper.
 - **Accuracy options.** `TranscriptionRequest.BeamSearch` (beam 5) and `Hints` (from
   `AsrReview.SpellingHints`, appended to the style prompt, capped at 180 characters and carried to
   every window). `WhisperHallucinations` gives known invented phrases, loops and unsure "silent"
@@ -435,3 +438,20 @@ Decision record: [ADR 0004](adr/0004-premiere-overlay-and-master-formats.md).
   - H.264, HEVC Main10 (hardware when `HardwareEncoderStatus.Hevc10`, else x265), or ProRes 422 HQ.
   - 10-bit formats insert `format=…10le` before `ass`.
   - `ColorArguments` copies the source's color tags.
+
+## Speaker separation (v1.4.0)
+
+Decision record: [ADR 0005](adr/0005-local-speaker-separation.md).
+
+```
+leveled 16 kHz samples ──┬─► Whisper (GPU): words
+                         └─► SpeakerDiarizer (sherpa-onnx, CPU): SpeakerTurn(start, end, speaker)
+words + turns ─► SpeakerAssignment.Assign: one speaker per phrase ("Konuşmacı N")
+turns ─► SpeakerAssignment.Overlaps ─► AsrRun.Overlaps ─► AsrReview.FlagOverlaps (lines for review)
+```
+
+- `TranscriptionRequest.SpeakerCount` is required for local separation (`Diarize` + count); the run caches it
+  and `AsrRun.Matches` reuses a run only for the same count.
+- Models (`DiarizationModels`): pyannote segmentation 3.0 and 3D-Speaker CAM++, downloaded by `ModelDownloader`.
+- `SpeakerLabels` writes "Name: " in front of a line when the speaker changes, when
+  `PresentationOptions.ShowSpeakers` is on; `AssScriptBuilder` and the SRT/VTT exports use it.
