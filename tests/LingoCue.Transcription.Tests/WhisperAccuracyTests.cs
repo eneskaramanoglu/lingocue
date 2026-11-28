@@ -67,6 +67,20 @@ public class WhisperAccuracyTests
     }
 
     [Fact]
+    public void A_lead_in_puts_silence_before_speech_that_starts_at_zero()
+    {
+        var samples = Enumerable.Range(0, 100).Select(i => (float)i + 1).ToArray(); // 10 Hz
+        var timeline = SpeechTimeline.Build([new(S(0), S(2))], S(10), TimeSpan.Zero, S(1), S(0.5), leadIn: S(0.5));
+
+        var packed = timeline.Pack(samples, sampleRate: 10);
+
+        packed.Take(5).ShouldAllBe(x => x == 0); // half a second of silence first
+        packed[5].ShouldBe(1);
+        timeline.ToSource(S(0.2)).ShouldBe(S(0)); // a word placed in the lead-in belongs to the start
+        timeline.ToSource(S(1.5)).ShouldBe(S(1));
+    }
+
+    [Fact]
     public void No_regions_make_no_chunks()
         => SpeechTimeline.Chunk([], S(10), S(0.3), S(1), S(0.5), S(28)).ShouldBeEmpty();
 

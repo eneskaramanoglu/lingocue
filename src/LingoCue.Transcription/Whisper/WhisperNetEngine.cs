@@ -32,6 +32,9 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
     /// <summary>Shortest stretch of two speakers at once worth reporting (shorter ones are mostly cross-fades).</summary>
     private static readonly TimeSpan s_minOverlap = TimeSpan.FromMilliseconds(200);
 
+    /// <summary>Silence before each chunk: Whisper (with beam search) skipped speech that began right at a window's start.</summary>
+    private static readonly TimeSpan s_leadIn = TimeSpan.FromMilliseconds(500);
+
     /// <summary>Most packed audio decoded in one call: a little under Whisper's 30-second window.</summary>
     private static readonly TimeSpan s_chunkLength = TimeSpan.FromSeconds(28);
 
@@ -300,7 +303,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
         // times are mapped back afterwards. In one long pass Whisper sometimes ends a 30-second window
         // early and skips the rest of it: on a four-person table talk half of the speech was lost that way.
         var chunks = regions.Count > 0
-            ? SpeechTimeline.Chunk(regions, job.Total, s_vadPadding, s_mergeGap, s_joinGap, s_chunkLength)
+            ? SpeechTimeline.Chunk(regions, job.Total, s_vadPadding, s_mergeGap, s_joinGap, s_chunkLength, s_leadIn)
             : [];
         var originalLength = TimeSpan.FromSeconds(job.Samples.Length / (double)job.SampleRate);
         var packedLength = TimeSpan.FromSeconds(chunks.Sum(c => c.PackedDuration.TotalSeconds));

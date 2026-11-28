@@ -34,7 +34,11 @@ internal sealed class SpeechTimeline
     /// <param name="padding">Kept around each region so word onsets and endings are not clipped.</param>
     /// <param name="mergeGap">Regions closer than this stay together with their real pause.</param>
     /// <param name="joinGap">Pause left between regions that were further apart.</param>
-    public static SpeechTimeline Build(IReadOnlyList<SpeechRegion> regions, TimeSpan total, TimeSpan padding, TimeSpan mergeGap, TimeSpan joinGap)
+    /// <param name="leadIn">
+    /// Silence before the first piece. With beam search Whisper skipped a sentence that started right at the
+    /// beginning of its window ("Bu arada biraz gariplik var." at 0.00 s); half a second of silence keeps it.
+    /// </param>
+    public static SpeechTimeline Build(IReadOnlyList<SpeechRegion> regions, TimeSpan total, TimeSpan padding, TimeSpan mergeGap, TimeSpan joinGap, TimeSpan leadIn = default)
     {
         ArgumentNullException.ThrowIfNull(regions);
         var spans = new List<(TimeSpan Start, TimeSpan End)>();
@@ -58,7 +62,7 @@ internal sealed class SpeechTimeline
         }
 
         var pieces = new List<Piece>(spans.Count);
-        var packed = TimeSpan.Zero;
+        var packed = leadIn;
         foreach (var (start, end) in spans)
         {
             pieces.Add(new Piece(start, end, packed));
@@ -74,7 +78,7 @@ internal sealed class SpeechTimeline
     /// in a chunk of its own (Whisper then reads it in several windows).
     /// </summary>
     public static IReadOnlyList<SpeechTimeline> Chunk(
-        IReadOnlyList<SpeechRegion> regions, TimeSpan total, TimeSpan padding, TimeSpan mergeGap, TimeSpan joinGap, TimeSpan maxPacked)
+        IReadOnlyList<SpeechRegion> regions, TimeSpan total, TimeSpan padding, TimeSpan mergeGap, TimeSpan joinGap, TimeSpan maxPacked, TimeSpan leadIn = default)
     {
         ArgumentNullException.ThrowIfNull(regions);
         var chunks = new List<SpeechTimeline>();
@@ -83,7 +87,7 @@ internal sealed class SpeechTimeline
         foreach (var region in regions.OrderBy(r => r.Start))
         {
             current.Add(region);
-            var candidate = Build(current, total, padding, mergeGap, joinGap);
+            var candidate = Build(current, total, padding, mergeGap, joinGap, leadIn);
             // The last join gap is trailing silence, so it does not count against the window.
             if (current.Count > 1 && candidate.PackedDuration - joinGap > maxPacked)
             {
@@ -93,7 +97,7 @@ internal sealed class SpeechTimeline
                 }
 
                 current = [region];
-                candidate = Build(current, total, padding, mergeGap, joinGap);
+                candidate = Build(current, total, padding, mergeGap, joinGap, leadIn);
             }
 
             built = candidate;

@@ -30,6 +30,9 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   cut out, and the "is this speech?" check threw it away. The check now runs on Whisper's own timeline.
   The 5-minute table recording gives 429 words (124 before these fixes) and is complete to the end; a
   31-minute recording took 7 minutes on a 4 GB GPU.
+- **With beam search, a sentence at the very start was skipped.** Whisper dropped speech that began right at
+  the start of its window ("Bu arada biraz gariplik var." at 0.00 s). Each chunk now starts with half a
+  second of silence; the 100-second clip gives 117 words with beam search (112 before).
 
 ## [1.3.0] - 2026-11-27
 
