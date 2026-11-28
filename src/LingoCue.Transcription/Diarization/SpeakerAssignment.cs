@@ -11,11 +11,15 @@ public static class SpeakerAssignment
     /// <summary>The label of the n-th speaker (1-based) to be heard; the user renames them in the editor.</summary>
     public static string Label(int number) => $"Konuşmacı {number}";
 
+    /// <summary>A pause this long between words starts a new phrase even without punctuation.</summary>
+    private static readonly TimeSpan s_phrasePause = TimeSpan.FromMilliseconds(500);
+
     /// <summary>
-    /// Each word takes the speaker whose turns cover most of it (the nearest one within a second when no
-    /// turn does, else the speaker before it). Speakers are numbered in the order they are first heard.
-    /// A lone word whose neighbours agree on another speaker and which its own speaker covers less than
-    /// half of takes theirs: the voice print is unreliable on a single short word.
+    /// Each phrase (words up to a sentence end or a pause of half a second) takes the speaker whose turns
+    /// cover most of it, so a sentence is never split between two people: per word, turn edges cut
+    /// "Ben ne yemek | isterdim biliyor musun?" in two. A phrase no turn covers takes the speaker nearest
+    /// to its words within a second, else the one before it. Speakers are numbered in the order they are
+    /// first heard.
     /// </summary>
     public static List<Word> Assign(IReadOnlyList<Word> words, IReadOnlyList<SpeakerTurn> turns)
     {
@@ -28,25 +32,64 @@ public static class SpeakerAssignment
 
         var numbers = turns.OrderBy(t => t.Start).Select(t => t.Speaker).Distinct()
             .Select((speaker, i) => (speaker, number: i + 1)).ToDictionary(p => p.speaker, p => p.number);
-        var picks = new (int? Speaker, double Share)[words.Count];
+        var result = new List<Word>(words.Count);
         int? previous = null;
-        for (var i = 0; i < words.Count; i++)
+        foreach (var phrase in Phrases(words))
         {
-            var pick = Pick(words[i], turns) ?? (previous, 0);
-            picks[i] = pick;
-            previous = pick.Speaker ?? previous;
-        }
-
-        for (var i = 1; i + 1 < words.Count; i++)
-        {
-            if (picks[i - 1].Speaker is { } around && picks[i + 1].Speaker == around && picks[i].Speaker != around && picks[i].Share < 0.5)
+            var covered = new Dictionary<int, TimeSpan>();
+            foreach (var word in phrase)
             {
-                picks[i] = (around, picks[i].Share);
+                foreach (var turn in turns)
+                {
+                    var shared = new TimeRange(turn.Start, turn.End).OverlapWith(word.Start, word.End);
+                    if (shared > TimeSpan.Zero)
+                    {
+                        covered[turn.Speaker] = covered.GetValueOrDefault(turn.Speaker) + shared;
+                    }
+                }
             }
+
+            int? speaker = covered.Count > 0
+                ? covered.OrderByDescending(p => p.Value).First().Key
+                : phrase.Select(Nearest).FirstOrDefault(s => s is not null) ?? previous;
+            previous = speaker ?? previous;
+            result.AddRange(phrase.Select(w => speaker is { } s ? w with { Speaker = Label(numbers[s]) } : w));
         }
 
-        return [.. words.Select((w, i) => picks[i].Speaker is { } s ? w with { Speaker = Label(numbers[s]) } : w)];
+        return result;
+
+        int? Nearest(Word word)
+        {
+            var middle = word.Start + ((word.End - word.Start) / 2);
+            var nearest = turns.Select(t => (t.Speaker, Distance: middle < t.Start ? t.Start - middle : middle > t.End ? middle - t.End : TimeSpan.Zero))
+                .OrderBy(p => p.Distance).First();
+            return nearest.Distance <= s_nearest ? nearest.Speaker : null;
+        }
     }
+
+    /// <summary>Words grouped into phrases: a new one after a sentence end or a pause.</summary>
+    internal static IEnumerable<List<Word>> Phrases(IReadOnlyList<Word> words)
+    {
+        var phrase = new List<Word>();
+        foreach (var word in words)
+        {
+            if (phrase.Count > 0 && (EndsSentence(phrase[^1].Text) || word.Start - phrase[^1].End >= s_phrasePause))
+            {
+                yield return phrase;
+                phrase = [];
+            }
+
+            phrase.Add(word);
+        }
+
+        if (phrase.Count > 0)
+        {
+            yield return phrase;
+        }
+    }
+
+    private static bool EndsSentence(string text) => text.TrimEnd('"', '\'', '»', ')').EndsWith('.') || text.TrimEnd('"', '\'', '»', ')').EndsWith('?') ||
+                                                     text.TrimEnd('"', '\'', '»', ')').EndsWith('!') || text.EndsWith('…');
 
     /// <summary>Stretches of at least <paramref name="minimum"/> where two different speakers' turns overlap, merged.</summary>
     public static List<TimeRange> Overlaps(IReadOnlyList<SpeakerTurn> turns, TimeSpan minimum)
@@ -82,25 +125,5 @@ public static class SpeakerAssignment
         }
 
         return [.. merged.Where(r => r.Duration >= minimum)];
-    }
-
-    private static (int? Speaker, double Share)? Pick(Word word, IReadOnlyList<SpeakerTurn> turns)
-    {
-        var length = word.End - word.Start;
-        if (length > TimeSpan.Zero)
-        {
-            var best = turns.GroupBy(t => t.Speaker)
-                .Select(g => (Speaker: g.Key, Covered: g.Aggregate(TimeSpan.Zero, (sum, t) => sum + new TimeRange(t.Start, t.End).OverlapWith(word.Start, word.End))))
-                .OrderByDescending(p => p.Covered).First();
-            if (best.Covered > TimeSpan.Zero)
-            {
-                return (best.Speaker, best.Covered / length);
-            }
-        }
-
-        var middle = word.Start + (length / 2);
-        var nearest = turns.Select(t => (t.Speaker, Distance: middle < t.Start ? t.Start - middle : middle > t.End ? middle - t.End : TimeSpan.Zero))
-            .OrderBy(p => p.Distance).First();
-        return nearest.Distance <= s_nearest ? (nearest.Speaker, nearest.Distance == TimeSpan.Zero ? 1 : 0) : null;
     }
 }

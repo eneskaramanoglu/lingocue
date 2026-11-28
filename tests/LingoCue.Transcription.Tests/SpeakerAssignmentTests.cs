@@ -43,6 +43,17 @@ public class SpeakerAssignmentTests
     }
 
     [Fact]
+    public void A_sentence_is_not_split_between_two_speakers()
+    {
+        // The turn edge falls inside the sentence; most of it is speaker 0.
+        SpeakerTurn[] turns = [new(S(0), S(1.6), 0), new(S(1.6), S(4), 1)];
+        Word[] words = [W("Ben", 1.1, 1.3), W("ne", 1.3, 1.5), W("yemek", 1.5, 1.7), W("isterdim?", 1.7, 1.9), W("Bilmem.", 2.6, 3.2)];
+
+        SpeakerAssignment.Assign(words, turns).Select(w => w.Speaker)
+            .ShouldBe(["Konuşmacı 1", "Konuşmacı 1", "Konuşmacı 1", "Konuşmacı 1", "Konuşmacı 2"]);
+    }
+
+    [Fact]
     public void Without_turns_words_are_left_as_they_are()
         => SpeakerAssignment.Assign([W("tek", 0, 1)], []).ShouldHaveSingleItem().Speaker.ShouldBeNull();
 
