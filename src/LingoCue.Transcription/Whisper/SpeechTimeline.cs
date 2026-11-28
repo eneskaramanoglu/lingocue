@@ -107,7 +107,37 @@ internal sealed class SpeechTimeline
         return chunks;
     }
 
-    /// <summary>The original time of a moment in the packed audio; inside a join gap, the end of the piece before it.</summary>
+    /// <summary>
+    /// The share of a packed stretch that lies in a piece rather than in a join gap. Whisper's segment
+    /// times are coarse: a segment may start in the gap before its piece, and once mapped back to the
+    /// original it then seems to span all the silence that was cut out.
+    /// </summary>
+    public double SpeechShare(TimeSpan from, TimeSpan to)
+    {
+        if (to <= from)
+        {
+            return Pieces.Any(p => from >= p.PackedStart && from <= p.PackedEnd) ? 1 : 0;
+        }
+
+        var covered = TimeSpan.Zero;
+        foreach (var piece in Pieces)
+        {
+            var s = Max(from, piece.PackedStart);
+            var e = to < piece.PackedEnd ? to : piece.PackedEnd;
+            if (e > s)
+            {
+                covered += e - s;
+            }
+        }
+
+        return covered / (to - from);
+    }
+
+    /// <summary>
+    /// The original time of a moment in the packed audio. Inside a join gap it is the nearer edge: the end
+    /// of the piece before it, or, in the second half of the gap, the start of the piece after it (a word
+    /// Whisper places just before a piece belongs to that piece).
+    /// </summary>
     public TimeSpan ToSource(TimeSpan packed)
     {
         if (Pieces.Count == 0)
@@ -116,14 +146,21 @@ internal sealed class SpeechTimeline
         }
 
         var piece = Pieces[0];
+        Piece? next = null;
         foreach (var candidate in Pieces)
         {
             if (candidate.PackedStart > packed)
             {
+                next = candidate;
                 break;
             }
 
             piece = candidate;
+        }
+
+        if (next is { } following && packed - piece.PackedEnd > (following.PackedStart - piece.PackedEnd) / 2)
+        {
+            return following.SourceStart;
         }
 
         var offset = packed - piece.PackedStart;

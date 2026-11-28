@@ -294,9 +294,12 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
             await foreach (var segment in processor.ProcessAsync(input, job.Token))
             {
                 detected ??= segment.Language;
-                var start = timeline?.ToSource(segment.Start) ?? segment.Start;
-                var end = timeline?.ToSource(segment.End) ?? segment.End;
-                if (!WhisperTokenWords.OverlapsSpeech(start, end, job.Speech, s_vadPadding))
+                // Packed audio holds only speech pieces, so a segment is checked against them in packed time;
+                // mapped back, a segment that starts in a join gap would seem to cover all the cut silence.
+                var speech = timeline is null
+                    ? WhisperTokenWords.OverlapsSpeech(segment.Start, segment.End, job.Speech, s_vadPadding)
+                    : timeline.SpeechShare(segment.Start, segment.End) >= WhisperTokenWords.MinSpeechShare;
+                if (!speech)
                 {
                     job.Dropped++;
                     continue;

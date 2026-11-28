@@ -47,6 +47,26 @@ public class WhisperAccuracyTests
     }
 
     [Fact]
+    public void A_moment_late_in_a_join_gap_belongs_to_the_next_piece()
+    {
+        // Pieces 1–3 s and 20–22 s, packed as 0–2 s and 3–5 s with a 1 s gap.
+        var timeline = SpeechTimeline.Build([new(S(1), S(3)), new(S(20), S(22))], S(30), TimeSpan.Zero, S(1), S(1));
+
+        timeline.ToSource(S(2.25)).ShouldBe(S(3));  // early in the gap: end of the piece before
+        timeline.ToSource(S(2.75)).ShouldBe(S(20)); // late in the gap: start of the piece after
+    }
+
+    [Fact]
+    public void Speech_share_counts_only_the_pieces()
+    {
+        var timeline = SpeechTimeline.Build([new(S(1), S(3)), new(S(20), S(22))], S(30), TimeSpan.Zero, S(1), S(1));
+
+        // A segment starting in the gap: mapped back it would span 3–22 s, but 1 s of its 1.5 s is speech.
+        timeline.SpeechShare(S(2.5), S(4)).ShouldBe(1.0 / 1.5, tolerance: 1e-9);
+        timeline.SpeechShare(S(2.2), S(2.8)).ShouldBe(0); // inside the gap only
+    }
+
+    [Fact]
     public void No_regions_make_no_chunks()
         => SpeechTimeline.Chunk([], S(10), S(0.3), S(1), S(0.5), S(28)).ShouldBeEmpty();
 
