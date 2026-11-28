@@ -6,6 +6,15 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+- **Whisper skipped whole stretches of speech in conversations.** The speech was decoded in one long pass,
+  and Whisper sometimes ends a 30-second window early and skips the rest of it. On a four-person table
+  recording, everything after the 45th second of a 100-second clip was missing. Speech is now decoded in
+  chunks that fit one window: 49 → 100 words on that clip.
+- **Quiet speakers were not heard.** A camera on the table records the far speakers about 20 dB below the
+  near ones, so speech detection skipped them. The audio Whisper hears is now leveled first (FFmpeg
+  `dynaudnorm` + `loudnorm`); the same clip gives 113 words, and no speech is dropped by VAD.
+
 ## [1.3.0] - 2026-11-27
 
 ### Added

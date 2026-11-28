@@ -68,6 +68,45 @@ internal sealed class SpeechTimeline
         return new SpeechTimeline(pieces, joinGap);
     }
 
+    /// <summary>
+    /// Splits the regions into consecutive timelines whose packed audio is at most <paramref name="maxPacked"/>
+    /// long, so each one is decoded as a single Whisper window. A region longer than that stays whole
+    /// in a chunk of its own (Whisper then reads it in several windows).
+    /// </summary>
+    public static IReadOnlyList<SpeechTimeline> Chunk(
+        IReadOnlyList<SpeechRegion> regions, TimeSpan total, TimeSpan padding, TimeSpan mergeGap, TimeSpan joinGap, TimeSpan maxPacked)
+    {
+        ArgumentNullException.ThrowIfNull(regions);
+        var chunks = new List<SpeechTimeline>();
+        var current = new List<SpeechRegion>();
+        SpeechTimeline? built = null;
+        foreach (var region in regions.OrderBy(r => r.Start))
+        {
+            current.Add(region);
+            var candidate = Build(current, total, padding, mergeGap, joinGap);
+            // The last join gap is trailing silence, so it does not count against the window.
+            if (current.Count > 1 && candidate.PackedDuration - joinGap > maxPacked)
+            {
+                if (built is { Pieces.Count: > 0 })
+                {
+                    chunks.Add(built);
+                }
+
+                current = [region];
+                candidate = Build(current, total, padding, mergeGap, joinGap);
+            }
+
+            built = candidate;
+        }
+
+        if (built is not null && built.Pieces.Count > 0)
+        {
+            chunks.Add(built);
+        }
+
+        return chunks;
+    }
+
     /// <summary>The original time of a moment in the packed audio; inside a join gap, the end of the piece before it.</summary>
     public TimeSpan ToSource(TimeSpan packed)
     {

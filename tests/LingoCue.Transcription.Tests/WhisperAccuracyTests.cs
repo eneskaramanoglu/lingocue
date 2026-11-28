@@ -24,6 +24,33 @@ public class WhisperAccuracyTests
     }
 
     [Fact]
+    public void Long_speech_is_split_into_chunks_that_fit_one_whisper_window()
+    {
+        // Eight 5-second regions, 10 s apart: 40 s of speech, packed with 0.5 s pauses.
+        var regions = Enumerable.Range(0, 8).Select(i => new SpeechRegion(S(i * 10), S((i * 10) + 5))).ToList();
+
+        var chunks = SpeechTimeline.Chunk(regions, S(100), TimeSpan.Zero, S(1), S(0.5), maxPacked: S(28));
+
+        chunks.Select(c => c.Pieces.Count).ShouldBe([5, 3]); // 5 × 5 s + 4 pauses = 27 s; a sixth would be 32.5 s
+        chunks.ShouldAllBe(c => c.PackedDuration <= S(28));
+        chunks[1].Pieces[0].SourceStart.ShouldBe(S(50));
+        chunks[1].ToSource(S(1)).ShouldBe(S(51)); // each chunk maps its own packed times
+    }
+
+    [Fact]
+    public void A_region_longer_than_a_chunk_stays_whole()
+    {
+        var chunks = SpeechTimeline.Chunk([new(S(0), S(3)), new(S(10), S(50)), new(S(60), S(62))], S(70), TimeSpan.Zero, S(1), S(0.5), S(28));
+
+        chunks.Select(c => c.Pieces.Select(p => (p.SourceStart, p.SourceEnd)).ToList())
+            .ShouldBe([[(S(0), S(3))], [(S(10), S(50))], [(S(60), S(62))]]);
+    }
+
+    [Fact]
+    public void No_regions_make_no_chunks()
+        => SpeechTimeline.Chunk([], S(10), S(0.3), S(1), S(0.5), S(28)).ShouldBeEmpty();
+
+    [Fact]
     public void Regions_are_kept_inside_the_audio()
     {
         var timeline = SpeechTimeline.Build([new(S(0.1), S(2)), new(S(9.9), S(10))], S(10), S(0.3), S(1), S(0.5));
