@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-11
+
 ### Added
 - **Audio files** (WAV, MP3, M4A, FLAC, AAC, OGG, Opus) open like videos: Video veya Ses Aç, drag and drop, or
   the welcome screen. Recognition, speaker separation, correction and translation work the same way. The
