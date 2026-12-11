@@ -38,12 +38,24 @@ public class WhisperAccuracyTests
     }
 
     [Fact]
-    public void A_region_longer_than_a_chunk_stays_whole()
+    public void A_region_longer_than_a_chunk_is_cut_into_window_sized_parts()
+    {
+        // A song: VAD hears no speech, so the whole 3 minutes is one region.
+        var chunks = SpeechTimeline.Chunk([new(S(0), S(180))], S(180), S(0.3), S(1), S(0.6), S(28), leadIn: S(0.5));
+
+        chunks.Count.ShouldBe(7); // 26.9 s of audio per chunk: 28 s minus the lead-in and the padding on both sides
+        chunks.ShouldAllBe(c => c.PackedDuration <= S(28.01));
+        chunks[0].Pieces[0].SourceStart.ShouldBe(TimeSpan.Zero);
+        chunks[^1].Pieces[^1].SourceEnd.ShouldBe(S(180));
+    }
+
+    [Fact]
+    public void A_short_region_next_to_a_long_one_keeps_its_own_chunk()
     {
         var chunks = SpeechTimeline.Chunk([new(S(0), S(3)), new(S(10), S(50)), new(S(60), S(62))], S(70), TimeSpan.Zero, S(1), S(0.5), S(28));
 
-        chunks.Select(c => c.Pieces.Select(p => (p.SourceStart, p.SourceEnd)).ToList())
-            .ShouldBe([[(S(0), S(3))], [(S(10), S(50))], [(S(60), S(62))]]);
+        chunks.SelectMany(c => c.Pieces).Sum(p => p.Length.TotalSeconds).ShouldBe(45, tolerance: 0.01); // nothing lost
+        chunks.ShouldAllBe(c => c.PackedDuration <= S(28.01));
     }
 
     [Fact]

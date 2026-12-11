@@ -12,6 +12,13 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   preview plays the sound on a blank 1920×1080 picture so the subtitles show in their style; subtitle files
   (SRT, VTT, ASS) can be exported, embedding in a video is not offered.
 
+### Fixed
+- **Songs and other music stopped after the first half minute.** Speech detection hears no speech under
+  music, so the whole recording went to Whisper in one pass, which stopped early (a 3-minute song: lyrics
+  only up to 0:26). A recording without speech regions, and any region longer than one window, is now
+  decoded in 28-second chunks; a word repeated where two chunks meet is written once. The song gives 133
+  words with beam search, lyrics up to 2:29.
+
 ## [1.4.0] - 2026-11-28
 
 ### Added
