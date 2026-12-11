@@ -54,7 +54,7 @@
         <TextBlock Text="LingoCue" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
     <Menu Classes="appmenu" VerticalAlignment="Center">
       <MenuItem Header="_Dosya">
-        <MenuItem Header="_Video Aç…" InputGesture="Ctrl+O" Command="{Binding OpenVideoCommand}" />
+        <MenuItem Header="_Video veya Ses Aç…" InputGesture="Ctrl+O" Command="{Binding OpenVideoCommand}" />
         <MenuItem Header="_Proje Aç…" Command="{Binding OpenProjectCommand}" />
         <!-- Each recent file becomes a submenu item; the style applies to the items, not to this menu. -->
         <MenuItem x:Name="RecentMenu" Header="_Son açılanlar" ItemsSource="{Binding RecentFiles}" IsEnabled="{Binding HasRecentFiles}">
@@ -291,10 +291,10 @@
             <Border Width="56" Height="56" CornerRadius="16" Background="{DynamicResource AccentSoftBrush}" HorizontalAlignment="Center">
               <PathIcon Data="{StaticResource IconVideo}" Width="26" Height="26" Foreground="{DynamicResource AccentBrush}" />
             </Border>
-            <TextBlock Text="Video ya da proje dosyasını buraya sürükle" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
-            <TextBlock Text="MP4, MOV, MKV · SRT, VTT, ASS · .lingocue" Classes="muted" HorizontalAlignment="Center" />
+            <TextBlock Text="Video, ses ya da proje dosyasını buraya sürükle" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <TextBlock Text="MP4, MOV, MKV · WAV, MP3, M4A, FLAC · SRT, VTT, ASS · .lingocue" Classes="muted" HorizontalAlignment="Center" />
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,4,0,0">
-              <Button Classes="accent" Content="Video aç" Command="{Binding OpenVideoCommand}" />
+              <Button Classes="accent" Content="Video veya ses aç" Command="{Binding OpenVideoCommand}" />
               <Button Content="Proje aç" Command="{Binding OpenProjectCommand}" />
             </StackPanel>
           </StackPanel>
@@ -380,8 +380,11 @@
             <Border Classes="overlay" IsVisible="{Binding HasMedia}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12">
               <TextBlock Text="{Binding MediaSummary}" FontSize="11" Foreground="#E6E8EC" />
             </Border>
+            <!-- An audio file plays on a blank picture (mpv makes it); the note says why it is empty. -->
+            <TextBlock Classes="placeholder" IsVisible="{Binding IsAudioOnly}" Opacity="0.6"
+                       Text="♪ Ses dosyası: görüntü yok, altyazılar burada önizlenir." />
             <TextBlock Classes="placeholder" IsVisible="{Binding !HasMedia}"
-                       Text="Video Aç ile bir video seçin ya da buraya sürükleyin (MP4, MOV, MKV).&#x0a;Altyazı (SRT, VTT, ASS) ve .lingocue projeleri de sürüklenebilir." />
+                       Text="Video veya Ses Aç ile bir dosya seçin veya buraya sürükleyin (MP4, MOV, MKV, WAV, MP3, M4A…).&#x0a;Altyazı (SRT, VTT, ASS) ve .lingocue projeleri de sürüklenebilir." />
           </Panel>
         </Border>
 

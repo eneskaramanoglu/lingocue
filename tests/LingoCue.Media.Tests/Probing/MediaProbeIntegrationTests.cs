@@ -38,6 +38,16 @@ public class MediaProbeIntegrationTests(TestMedia media) : IClassFixture<TestMed
     }
 
     [Fact]
+    public async Task A_wav_file_is_audio_only()
+    {
+        var info = await CreateProbe().ProbeAsync(media.ToneSilenceTone, TestContext.Current.CancellationToken);
+
+        info.Video.ShouldBeNull();
+        info.HasAudio.ShouldBeTrue();
+        info.Duration.TotalSeconds.ShouldBe(3, tolerance: 0.1);
+    }
+
+    [Fact]
     public async Task Rejects_non_media_file()
         => await Should.ThrowAsync<MediaProbeException>(
             () => CreateProbe().ProbeAsync(media.NotMedia, TestContext.Current.CancellationToken));

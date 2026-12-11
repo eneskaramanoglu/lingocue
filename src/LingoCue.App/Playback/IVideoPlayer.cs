@@ -18,7 +18,8 @@ public interface IVideoPlayer : INotifyPropertyChanged
 
     TimeSpan Duration { get; }
 
-    Task OpenAsync(string filePath);
+    /// <param name="audioOnly">The file has no picture: show a blank one, so the preview subtitles still render.</param>
+    Task OpenAsync(string filePath, bool audioOnly = false);
 
     void Play();
 

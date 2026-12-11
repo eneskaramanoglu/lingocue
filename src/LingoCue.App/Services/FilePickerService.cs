@@ -37,11 +37,11 @@ public interface IFilePickerService
 
 internal sealed class FilePickerService : IFilePickerService
 {
-    private static readonly FilePickerFileType s_video = new("Video")
+    private static readonly FilePickerFileType s_video = new("Video veya ses")
     {
-        Patterns = [.. SupportedMedia.VideoExtensions.Select(e => "*" + e)],
-        AppleUniformTypeIdentifiers = ["public.movie"],
-        MimeTypes = ["video/*"],
+        Patterns = [.. SupportedMedia.MediaExtensions.Select(e => "*" + e)],
+        AppleUniformTypeIdentifiers = ["public.movie", "public.audio"],
+        MimeTypes = ["video/*", "audio/*"],
     };
 
     private static readonly FilePickerFileType s_project = new("LingoCue projesi")
@@ -69,7 +69,7 @@ internal sealed class FilePickerService : IFilePickerService
         AppleUniformTypeIdentifiers = ["public.truetype-ttf-font", "public.opentype-font", "public.font"],
     };
 
-    public Task<string?> PickVideoAsync() => OpenAsync("Video aç", s_video);
+    public Task<string?> PickVideoAsync() => OpenAsync("Video veya ses aç", s_video);
 
     public Task<string?> PickStyleTemplateAsync() => OpenAsync("Stil şablonu içe aktar", s_template);
 

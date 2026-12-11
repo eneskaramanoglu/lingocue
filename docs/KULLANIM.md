@@ -75,8 +75,9 @@ macOS Anahtar Zinciri'nde saklanır; proje dosyalarına yazılmaz.
 
 Üst çubuktaki üç adım işin sırasını gösterir: **Transkribe → Düzelt → Çevir**.
 
-1. **Video açın.** Videoyu pencereye sürükleyin ya da **Video aç** (Ctrl+O). Sol tarafta oynatıcı ve
-   zaman çizelgesi açılır.
+1. **Video ya da ses dosyası açın.** Dosyayı pencereye sürükleyin ya da **Video veya Ses Aç** (Ctrl+O). Sol
+   tarafta oynatıcı ve zaman çizelgesi açılır. Ses dosyaları (WAV, MP3, M4A, FLAC…) siyah bir görüntü üzerinde
+   oynatılır; altyazılar yine orada önizlenir. Ses dosyasından altyazı dosyası (SRT, VTT, ASS) dışa aktarılır.
 2. **Transkribe (Ctrl+T).** Konuşmayı yazıya döker.
    - **Whisper (yerel):** ücretsizdir, video bilgisayardan çıkmaz. Ekran kartı varsa onu kullanır.
    - **Gemini Transcribe (bulut):** gürültülü ve çok konuşmacılı videolarda daha iyidir; dakikası yaklaşık 0,005 $.

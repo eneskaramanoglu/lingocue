@@ -35,6 +35,9 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
     /// <summary>Silence before each chunk: Whisper (with beam search) skipped speech that began right at a window's start.</summary>
     private static readonly TimeSpan s_leadIn = TimeSpan.FromMilliseconds(500);
 
+    /// <summary>How far a word may start before the previous chunk's last word ended and still be kept.</summary>
+    private static readonly TimeSpan s_repeatTolerance = TimeSpan.FromMilliseconds(100);
+
     /// <summary>Most packed audio decoded in one call: a little under Whisper's 30-second window.</summary>
     private static readonly TimeSpan s_chunkLength = TimeSpan.FromSeconds(28);
 
@@ -302,9 +305,9 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
         // Only the speech regions are decoded (see SpeechTimeline), in chunks that fit one Whisper window;
         // times are mapped back afterwards. In one long pass Whisper sometimes ends a 30-second window
         // early and skips the rest of it: on a four-person table talk half of the speech was lost that way.
-        var chunks = regions.Count > 0
-            ? SpeechTimeline.Chunk(regions, job.Total, s_vadPadding, s_mergeGap, s_joinGap, s_chunkLength, s_leadIn)
-            : [];
+        // No speech regions (VAD hears none under music, e.g. a song): the whole recording, still in chunks.
+        IReadOnlyList<SpeechRegion> decoded = regions.Count > 0 ? regions : [new SpeechRegion(TimeSpan.Zero, job.Total)];
+        var chunks = SpeechTimeline.Chunk(decoded, job.Total, s_vadPadding, s_mergeGap, s_joinGap, s_chunkLength, s_leadIn);
         var originalLength = TimeSpan.FromSeconds(job.Samples.Length / (double)job.SampleRate);
         var packedLength = TimeSpan.FromSeconds(chunks.Sum(c => c.PackedDuration.TotalSeconds));
         var pieceCount = chunks.Sum(c => c.Pieces.Count);
@@ -322,8 +325,11 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
         IReadOnlyList<SpeechTimeline?> passes = chunks.Count > 0 ? [.. chunks] : [null];
         var totalPacked = Math.Max(1e-6, chunks.Sum(c => c.PackedDuration.TotalSeconds));
         var donePacked = 0.0;
+        // Neighbouring chunks share their padding; a word heard again at the start of the next chunk is skipped.
+        TimeSpan? previousChunkEnd = null;
         foreach (var timeline in passes)
         {
+            var chunkStartIndex = words.Count;
             var input = timeline?.Pack(job.Samples, job.SampleRate) ?? job.Samples;
             var part = timeline is null ? 1 : timeline.PackedDuration.TotalSeconds / totalPacked;
             chunkFrom = from + (donePacked * share);
@@ -354,8 +360,18 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
                 {
                     var mapped = timeline is null ? word : word with { Start = timeline.ToSource(word.Start), End = timeline.ToSource(word.End) };
                     mapped = tag ? mapped with { Language = language } : mapped;
+                    if (previousChunkEnd is { } chunkEnd && mapped.Start < chunkEnd - s_repeatTolerance)
+                    {
+                        continue;
+                    }
+
                     words.Add(doubtful ? mapped with { Confidence = 0 } : mapped);
                 }
+            }
+
+            if (words.Count > chunkStartIndex)
+            {
+                previousChunkEnd = words[^1].End;
             }
         }
 

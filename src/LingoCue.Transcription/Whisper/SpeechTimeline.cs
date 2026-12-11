@@ -74,8 +74,9 @@ internal sealed class SpeechTimeline
 
     /// <summary>
     /// Splits the regions into consecutive timelines whose packed audio is at most <paramref name="maxPacked"/>
-    /// long, so each one is decoded as a single Whisper window. A region longer than that stays whole
-    /// in a chunk of its own (Whisper then reads it in several windows).
+    /// long, so each one is decoded as a single Whisper window. A region longer than that (a song: VAD hears
+    /// no speech under music, so the whole recording is one region) is cut into window-sized parts first: in
+    /// one long pass Whisper stopped after 26 s of a 3-minute song.
     /// </summary>
     public static IReadOnlyList<SpeechTimeline> Chunk(
         IReadOnlyList<SpeechRegion> regions, TimeSpan total, TimeSpan padding, TimeSpan mergeGap, TimeSpan joinGap, TimeSpan maxPacked, TimeSpan leadIn = default)
@@ -84,7 +85,8 @@ internal sealed class SpeechTimeline
         var chunks = new List<SpeechTimeline>();
         var current = new List<SpeechRegion>();
         SpeechTimeline? built = null;
-        foreach (var region in regions.OrderBy(r => r.Start))
+        var longest = maxPacked - leadIn - padding - padding;
+        foreach (var region in regions.OrderBy(r => r.Start).SelectMany(r => Split(r, longest)))
         {
             current.Add(region);
             var candidate = Build(current, total, padding, mergeGap, joinGap, leadIn);
@@ -109,6 +111,22 @@ internal sealed class SpeechTimeline
         }
 
         return chunks;
+    }
+
+    /// <summary>A region cut into consecutive parts of at most <paramref name="longest"/>.</summary>
+    private static IEnumerable<SpeechRegion> Split(SpeechRegion region, TimeSpan longest)
+    {
+        if (longest <= TimeSpan.Zero || region.End - region.Start <= longest)
+        {
+            yield return region;
+            yield break;
+        }
+
+        for (var start = region.Start; start < region.End; start += longest)
+        {
+            var end = start + longest < region.End ? start + longest : region.End;
+            yield return new SpeechRegion(start, end);
+        }
     }
 
     /// <summary>
