@@ -76,13 +76,13 @@ public partial class MainViewModel
         {
             await ImportSubtitleFileAsync(path);
         }
-        else if (SupportedMedia.IsSupportedVideo(path))
+        else if (SupportedMedia.IsSupportedMedia(path))
         {
             await OpenVideoFileAsync(path);
         }
         else
         {
-            ErrorText = $"Desteklenmeyen dosya türü: {extension}. Video ({string.Join(", ", SupportedMedia.VideoExtensions)}), " +
+            ErrorText = $"Desteklenmeyen dosya türü: {extension}. Video ({string.Join(", ", SupportedMedia.VideoExtensions)}), ses ({string.Join(", ", SupportedMedia.AudioExtensions)}), " +
                         $"altyazı ({string.Join(", ", SubtitleFormats.AllExtensions)}) veya {AppInfo.ProjectFileExtension} projesi açılabilir.";
         }
     }

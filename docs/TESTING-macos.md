@@ -23,6 +23,13 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
+## v1.4.1 — Audio files
+
+- [ ] Open a WAV and an MP3 (e.g. `say -o test.aiff "…"` then `ffmpeg -i test.aiff test.wav test.mp3`) by drag and
+  drop and with File → Video veya Ses Aç. The picture is black with "Yalnızca ses" and a note; the waveform shows.
+- [ ] Transcribe it with Whisper; play: the subtitles show on the black picture in the project style.
+- [ ] Export: only "Altyazı dosyası" is available; the SRT has the lines.
+
 ## v1.4.0 — Speaker separation
 
 - [ ] Run the separate checklist [TESTING-macos-speakers.md](TESTING-macos-speakers.md): "Konuşmacıları ayır" with

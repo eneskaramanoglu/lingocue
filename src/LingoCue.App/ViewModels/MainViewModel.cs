@@ -174,7 +174,7 @@ public partial class MainViewModel : ViewModelBase
         var at = cue is null ? TimeSpan.FromSeconds(1) : cue.Start + ((cue.End - cue.Start) / 2);
         var (width, height) = VideoSize();
         var background = Path.Combine(AppContext.BaseDirectory, "Assets", "gallery-background.jpg");
-        return new Media.Rendering.ThumbnailScene(CurrentMedia?.FilePath, at, text, width > 0 ? width : 1920, height > 0 ? height : 1080,
+        return new Media.Rendering.ThumbnailScene(IsAudioOnly ? null : CurrentMedia?.FilePath, at, text, width > 0 ? width : 1920, height > 0 ? height : 1080,
             File.Exists(background) ? background : null, FontCatalog.ProjectFontDirectory(ProjectPath));
     }
 
@@ -213,21 +213,32 @@ public partial class MainViewModel : ViewModelBase
     public partial string StatusText { get; set; } = "Hazır. Başlamak için bir video ya da proje açın veya sürükleyip bırakın.";
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasMedia), nameof(VideoWidth), nameof(VideoHeight), nameof(MediaSummary))]
+    [NotifyPropertyChangedFor(nameof(HasMedia), nameof(IsAudioOnly), nameof(VideoWidth), nameof(VideoHeight), nameof(MediaSummary))]
     [NotifyCanExecuteChangedFor(nameof(TranscribeCommand))]
     public partial MediaInfo? CurrentMedia { get; private set; }
 
     public bool HasMedia => CurrentMedia is not null;
 
-    /// <summary>Displayed picture size (for the safe-area guides).</summary>
-    public double VideoWidth => CurrentMedia?.Video?.DisplayWidth ?? 0;
+    /// <summary>The blank picture an audio-only file is previewed on (and its subtitles laid out for).</summary>
+    public const int AudioCanvasWidth = 1920;
 
-    public double VideoHeight => CurrentMedia?.Video?.DisplayHeight ?? 0;
+    public const int AudioCanvasHeight = 1080;
+
+    /// <summary>The open file has sound but no picture (.wav, .mp3…).</summary>
+    public bool IsAudioOnly => CurrentMedia is { Video: null };
+
+    /// <summary>Displayed picture size (for the safe-area guides).</summary>
+    public double VideoWidth => VideoSize().Width;
+
+    public double VideoHeight => VideoSize().Height;
 
     /// <summary>"1920×1080 · 25 fps" for the chip over the video.</summary>
-    public string? MediaSummary => CurrentMedia?.Video is { } v
-        ? string.Create(CultureInfo.GetCultureInfo("tr-TR"), $"{v.DisplayWidth}×{v.DisplayHeight} · {v.FrameRate:0.##} fps")
-        : null;
+    public string? MediaSummary => CurrentMedia switch
+    {
+        { Video: { } v } => string.Create(CultureInfo.GetCultureInfo("tr-TR"), $"{v.DisplayWidth}×{v.DisplayHeight} · {v.FrameRate:0.##} fps"),
+        { } => "Yalnızca ses",
+        null => null,
+    };
 
     [ObservableProperty]
     public partial string? ErrorText { get; set; }
@@ -358,13 +369,14 @@ public partial class MainViewModel : ViewModelBase
         try
         {
             var info = await _probe.ProbeAsync(path);
-            if (info.Video is null)
+            if (info.Video is null && !info.HasAudio)
             {
-                ErrorText = "Bu dosyada video akışı yok.";
+                ErrorText = "Bu dosyada ses ya da video akışı yok.";
                 return false;
             }
 
-            await _player.OpenAsync(path);
+            // An audio-only file is previewed on a blank picture, so the subtitles still show.
+            await _player.OpenAsync(path, audioOnly: info.Video is null);
             _ = Timeline?.LoadWaveformAsync(path);
             CurrentMedia = info;
             return true;
@@ -420,7 +432,12 @@ public partial class MainViewModel : ViewModelBase
     private FontTextMeasurer? Measurer() => _fontCatalog is null ? null : new FontTextMeasurer(_fontCatalog, FontCatalog.ProjectFontDirectory(ProjectPath));
 
     private (int Width, int Height) VideoSize()
-        => CurrentMedia?.Video is { } v ? (v.DisplayWidth, v.DisplayHeight) : (0, 0);
+        => CurrentMedia switch
+        {
+            { Video: { } v } => (v.DisplayWidth, v.DisplayHeight),
+            { } => (AudioCanvasWidth, AudioCanvasHeight),
+            null => (0, 0),
+        };
 
     private async Task RunBusyAsync(string status, Func<Task> action)
     {
@@ -442,8 +459,12 @@ public partial class MainViewModel : ViewModelBase
 
     private static string Describe(MediaInfo info)
     {
-        var video = info.Video!;
         var audio = info.HasAudio ? $"{info.AudioStreams.Count} ses izi" : "ses yok";
+        if (info.Video is not { } video)
+        {
+            return string.Create(CultureInfo.GetCultureInfo("tr-TR"), $"{Path.GetFileName(info.FilePath)} · yalnızca ses · {audio} · {Timecode.Format(info.Duration)}");
+        }
+
         return string.Create(
             CultureInfo.GetCultureInfo("tr-TR"),
             $"{Path.GetFileName(info.FilePath)} · {video.DisplayWidth}×{video.DisplayHeight} · {video.FrameRate:0.##} fps · {video.Codec} · {audio} · {Timecode.Format(info.Duration)}");

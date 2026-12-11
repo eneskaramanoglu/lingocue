@@ -57,7 +57,7 @@
           <TextBlock Classes="key" Text="Ctrl+Z" /><TextBlock Grid.Column="1" Text="Geri al" />
           <TextBlock Grid.Row="1" Classes="key" Text="Ctrl+Y / Ctrl+Shift+Z" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Yinele" />
           <TextBlock Grid.Row="2" Classes="key" Text="Ctrl+F" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Bul ve değiştir (Enter: sonraki, Shift+Enter: önceki, Esc: kapat)" />
-          <TextBlock Grid.Row="3" Classes="key" Text="Ctrl+O" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Video aç" />
+          <TextBlock Grid.Row="3" Classes="key" Text="Ctrl+O" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Video veya ses aç" />
           <TextBlock Grid.Row="4" Classes="key" Text="Ctrl+S / Ctrl+Shift+S" /><TextBlock Grid.Row="4" Grid.Column="1" Text="Kaydet / farklı kaydet" />
           <TextBlock Grid.Row="5" Classes="key" Text="Ctrl+I" /><TextBlock Grid.Row="5" Grid.Column="1" Text="Altyazı içe aktar" />
           <TextBlock Grid.Row="6" Classes="key" Text="Ctrl+T" /><TextBlock Grid.Row="6" Grid.Column="1" Text="Transkribe et" />

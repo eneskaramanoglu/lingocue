@@ -17,6 +17,7 @@ public sealed partial class MpvVideoPlayer(ILogger<MpvVideoPlayer> logger) : Obs
     private string _fontsDirectory = string.Empty;
     private bool _hasSubtitle;
     private string? _pendingFile;
+    private bool _pendingAudioOnly;
     private string? _pendingSubtitle;
 
     [ObservableProperty]
@@ -73,17 +74,24 @@ public sealed partial class MpvVideoPlayer(ILogger<MpvVideoPlayer> logger) : Obs
         if (_pendingFile is { } pending)
         {
             _pendingFile = null;
-            _ = OpenAsync(pending);
+            _ = OpenAsync(pending, _pendingAudioOnly);
         }
     }
 
-    public async Task OpenAsync(string filePath)
+    /// <summary>
+    /// A black 1920×1080 picture made from the audio itself (showwaves drawn in black), so it lasts exactly as
+    /// long as the sound and mpv has a video to draw the preview subtitles on.
+    /// </summary>
+    internal const string AudioOnlyGraph = "[aid1]asplit[ao][wave];[wave]showwaves=s=1920x1080:r=25:mode=line:colors=black,format=yuv420p[vo]";
+
+    public async Task OpenAsync(string filePath, bool audioOnly = false)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
         if (_mpv is null)
         {
             // The view may not have created its context yet; open as soon as it does.
             _pendingFile = filePath;
+            _pendingAudioOnly = audioOnly;
             return;
         }
 
@@ -91,6 +99,8 @@ public sealed partial class MpvVideoPlayer(ILogger<MpvVideoPlayer> logger) : Obs
         _hasSubtitle = false;
         Position = TimeSpan.Zero;
         Duration = TimeSpan.Zero;
+        // The graph is an option that stays set; clear it for the next video.
+        TrySetOption(_mpv, "lavfi-complex", audioOnly ? AudioOnlyGraph : string.Empty);
         await _mpv.LoadFile(filePath).InvokeAsync();
         _mpv.Pause.Set(true);
         LogOpened(filePath);

@@ -6,6 +6,12 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+- **Audio files** (WAV, MP3, M4A, FLAC, AAC, OGG, Opus) open like videos: Video veya Ses Aç, drag and drop, or
+  the welcome screen. Recognition, speaker separation, correction and translation work the same way. The
+  preview plays the sound on a blank 1920×1080 picture so the subtitles show in their style; subtitle files
+  (SRT, VTT, ASS) can be exported, embedding in a video is not offered.
+
 ## [1.4.0] - 2026-11-28
 
 ### Added
