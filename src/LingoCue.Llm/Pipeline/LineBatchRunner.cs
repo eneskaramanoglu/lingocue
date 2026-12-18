@@ -297,7 +297,7 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
 
                 foreach (var line in batch.Where(l => parsed.ContainsKey(l.Id)))
                 {
-                    if (task.Validate(line, Clean(parsed[line.Id]), context, options) is { } error)
+                    if (task.Validate(line, Normalize(parsed[line.Id], context, options), context, options) is { } error)
                     {
                         errors.Add(error);
                     }
@@ -306,7 +306,7 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
 
             if (errors.Count == 0)
             {
-                return new BatchOutcome(batch.Select(l => Accept(task, l, Clean(parsed![l.Id]), options)).ToList(), Failed: false);
+                return new BatchOutcome(batch.Select(l => Accept(task, l, Normalize(parsed![l.Id], context, options), options)).ToList(), Failed: false);
             }
 
             LogInvalid(task.Name, batch[0].Id, attempt + 1, string.Join(" ", errors));
@@ -318,10 +318,31 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
 
         // Out of retries: keep the lines that are individually valid, fail the rest.
         var results = batch.Select(l =>
-            lastParsed is not null && lastParsed.TryGetValue(l.Id, out var text) && task.Validate(l, Clean(text), context, options) is null
-                ? Accept(task, l, Clean(text), options)
+            lastParsed is not null && lastParsed.TryGetValue(l.Id, out var text) && task.Validate(l, Normalize(text, context, options), context, options) is null
+                ? Accept(task, l, Normalize(text, context, options), options)
                 : new LineResult(l.Id, l.Text, LineStatus.Failed, "Model geçerli bir yanıt vermedi; orijinal metin korundu.")).ToList();
         return new BatchOutcome(results, Failed: true);
+    }
+
+    /// <summary>
+    /// Cleans an answer and, when the model broke it into more lines than the rules allow, joins the
+    /// lines and wraps the text again with the app's own balanced line breaker. Models (gemma4 above
+    /// all) often split a long translation into three lines; rejecting that cost up to five retries and
+    /// left the line untranslated. Words are kept as written. Text too long for the allowed lines stays
+    /// over the per-line limit and is flagged by the reading-speed checks for shortening.
+    /// </summary>
+    internal static string Normalize(string text, TaskContext context, PipelineOptions options)
+    {
+        var clean = Clean(text);
+        if (clean.Split('\n').Length <= options.Rules.MaxLines)
+        {
+            return clean;
+        }
+
+        var words = clean.Split((char[])['\n', ' '], StringSplitOptions.RemoveEmptyEntries)
+            .Select(w => new Core.Subtitles.Word(w, TimeSpan.Zero, TimeSpan.Zero))
+            .ToList();
+        return Core.Segmentation.Segmenter.WrapLines(words, context.TargetLanguage ?? context.SourceLanguage, options.Rules);
     }
 
     private static string Clean(string text)
