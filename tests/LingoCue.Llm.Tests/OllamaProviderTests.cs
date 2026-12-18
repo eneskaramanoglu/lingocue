@@ -68,6 +68,7 @@ public class OllamaProviderTests
         sent.RootElement.GetProperty("stream").GetBoolean().ShouldBeFalse();
         sent.RootElement.GetProperty("format").GetProperty("type").GetString().ShouldBe("object");
         sent.RootElement.GetProperty("options").GetProperty("num_ctx").GetInt32().ShouldBe(8192);
+        sent.RootElement.GetProperty("options").GetProperty("num_predict").GetInt32().ShouldBe(OllamaChatClient.MinOutputTokens);
         sent.RootElement.GetProperty("think").GetBoolean().ShouldBeFalse();
         sent.RootElement.GetProperty("messages")[0].GetProperty("role").GetString().ShouldBe("system");
     }
@@ -122,6 +123,26 @@ public class OllamaProviderTests
         await client.GetResponseAsync([new ChatMessage(ChatRole.User, "again")], cancellationToken: ct);
 
         handler.Requests.Select(r => r.Body.Contains("\"think\"", StringComparison.Ordinal)).ShouldBe([true, false, false]);
+    }
+
+    [Theory]
+    [InlineData(300, 768)]        // short request: the floor
+    [InlineData(6_000, 2_000)]    // a 20-line batch: about its own size
+    [InlineData(60_000, 3_072)]   // a whole transcript (context pass): the ceiling
+    public void The_answer_is_capped_near_the_request_size(int chars, int expected)
+        => OllamaChatClient.OutputLimit([new ChatMessageDto { Content = new string('a', chars) }]).ShouldBe(expected);
+
+    [Fact]
+    public async Task An_explicit_output_limit_wins()
+    {
+        var (provider, handler) = Create((_, _) => (HttpStatusCode.OK, """{"message":{"role":"assistant","content":"{}"},"done":true}"""));
+        using var client = provider.CreateChatClient("gemma4:12b");
+
+        await client.GetResponseAsync([new ChatMessage(ChatRole.User, "hi")], new ChatOptions { MaxOutputTokens = 200 },
+            TestContext.Current.CancellationToken);
+
+        using var sent = JsonDocument.Parse(handler.Requests.ShouldHaveSingleItem().Body);
+        sent.RootElement.GetProperty("options").GetProperty("num_predict").GetInt32().ShouldBe(200);
     }
 
     [Fact]

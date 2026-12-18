@@ -158,7 +158,12 @@ public sealed class OllamaChatClient(HttpClient http, Uri chatUrl, string model)
             Messages = messages,
             Format = format,
             Think = think,
-            Options = new ModelOptions { Temperature = options?.Temperature, ContextLength = ContextLength },
+            Options = new ModelOptions
+            {
+                Temperature = options?.Temperature,
+                ContextLength = ContextLength,
+                MaxOutputTokens = options?.MaxOutputTokens ?? OutputLimit(messages),
+            },
         };
 
         try
@@ -170,6 +175,20 @@ public sealed class OllamaChatClient(HttpClient http, Uri chatUrl, string model)
             throw OllamaProvider.NotRunning(ex);
         }
     }
+
+    /// <summary>
+    /// Caps the answer near the size of the request (about 3 characters a token). A subtitle answer is
+    /// never longer than what was sent, but a local model caught in a repetition loop otherwise writes
+    /// until the 10-minute timeout, five times per batch: gemma4 did that on a few long lines.
+    /// </summary>
+    internal static int OutputLimit(IEnumerable<ChatMessageDto> messages)
+    {
+        var inputTokens = messages.Sum(m => m.Content?.Length ?? 0) / 3;
+        return Math.Clamp(inputTokens, MinOutputTokens, MaxOutputTokensCap);
+    }
+
+    internal const int MinOutputTokens = 768;
+    internal const int MaxOutputTokensCap = 3072;
 
     public async IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(
         IEnumerable<ChatMessage> messages, ChatOptions? options = null, [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -223,6 +242,11 @@ internal sealed class ModelOptions
 
     [JsonPropertyName("num_ctx")]
     public int ContextLength { get; init; }
+
+    /// <summary>Ollama's <c>num_predict</c>: the most tokens the answer may have.</summary>
+    [JsonPropertyName("num_predict")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? MaxOutputTokens { get; init; }
 }
 
 internal sealed class ChatResponseDto
