@@ -6,6 +6,21 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-18
+
+### Fixed
+- **Long local runs stalled on a Mac that went to sleep.** With the Mac set to sleep after a minute idle,
+  Whisper and Ollama stopped as soon as the screen went dark (an overnight 546-line translation barely moved).
+  While transcription, correction, translation or an export runs, the app now keeps the Mac from idle sleep;
+  the display may still turn off. macOS only for now.
+- **A local model could get stuck on one line for nearly an hour.** gemma4 sometimes kept writing until the
+  10-minute timeout, five attempts per batch. Ollama answers are now capped near the size of the request,
+  so such an answer ends in a minute or two and is retried or marked failed.
+- **Translations split into three lines failed.** Models (gemma4 above all) often put a long line on three
+  lines; the answer was rejected, retried and the line left untranslated. The app now joins the answer and
+  wraps it into two balanced lines with its own line breaker, keeping every word. A line too long for two
+  lines is kept and flagged for shortening (!) instead of failing. At most 2 lines on screen, as before.
+
 ## [1.4.1] - 2026-12-11
 
 ### Added

@@ -23,6 +23,17 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
+## v1.4.2 — Long local runs
+
+- [ ] Start a long local translation (Ollama, 100+ lines) on battery with the Mac set to sleep soon (System
+      Settings → Lock Screen / Battery). While it runs, `pmset -g assertions` lists `caffeinate` on behalf of
+      LingoCue; let the screen turn off for 15 minutes: the run keeps going. After it ends the hold is gone.
+- [ ] During an export only (no pass running) the hold is there too, and gone when the render ends.
+- [ ] A line the model splits into three lines comes back on two lines (no "has 3 lines" retry in the log);
+      a very long one is kept with the "!" reading-speed mark instead of ✕.
+- [ ] No Ollama request in `/opt/homebrew/var/log/ollama.log` runs for 10 minutes; a stuck answer ends within
+      about two minutes and the batch is retried.
+
 ## v1.4.1 — Audio files
 
 - [ ] Open a WAV and an MP3 (e.g. `say -o test.aiff "…"` then `ffmpeg -i test.aiff test.wav test.mp3`) by drag and
