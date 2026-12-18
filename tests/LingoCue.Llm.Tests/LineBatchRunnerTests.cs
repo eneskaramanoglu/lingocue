@@ -235,6 +235,42 @@ public class LineBatchRunnerTests
         client.Calls[0].Messages[0].Text.ShouldContain("from Turkish to English");
     }
 
+    [Fact]
+    public async Task A_translation_split_into_three_lines_is_rewrapped_into_two_without_a_retry()
+    {
+        // gemma4 did this on long lines; rejecting it cost up to five retries and a failed line.
+        var client = new FakeChatClient((m, _, _) => FakeChatClient.Echo(m, (_, _) =>
+            "You can also customize\nthe subtitle font, the color\nand the background box."));
+        var (runner, _) = Runner(client);
+
+        var result = await runner.RunAsync(new TranslationTask(), Lines("Altyazıların yazı tipini, rengini ve kutusunu da ayarlayabilirsiniz."),
+            s_context with { TargetLanguage = "en" }, s_options, cancellationToken: TestContext.Current.CancellationToken);
+
+        client.CallCount.ShouldBe(1);
+        var lines = result.Lines[0].Text.Split('\n');
+        lines.Length.ShouldBe(2);
+        lines.ShouldAllBe(l => l.Length <= s_options.Rules.MaxCharsPerLine);
+        string.Join(' ', lines).ShouldBe("You can also customize the subtitle font, the color and the background box.");
+        result.FailedBatches.ShouldBe(0);
+    }
+
+    [Theory]
+    [InlineData("Finally,\nyou can export\nthe video.", "Finally, you can export the video.")]
+    [InlineData("Hello,\nworld.", "Hello,\nworld.")] // two lines are allowed and kept as the model wrote them
+    public void Only_answers_over_the_line_limit_are_rewrapped(string answer, string expected)
+        => LineBatchRunner.Normalize(answer, s_context with { TargetLanguage = "en" }, s_options).ShouldBe(expected);
+
+    [Fact]
+    public void Text_too_long_for_two_lines_still_ends_up_on_two_lines()
+    {
+        var text = LineBatchRunner.Normalize(
+            "Then you can use artificial intelligence\nto correct the text and translate it\ninto many other languages.",
+            s_context with { TargetLanguage = "en" }, s_options);
+
+        text.Split('\n').Length.ShouldBe(2);
+        text.Replace('\n', ' ').ShouldBe("Then you can use artificial intelligence to correct the text and translate it into many other languages.");
+    }
+
     [Theory]
     [InlineData(typeof(TimeoutException), true)]
     [InlineData(typeof(InvalidOperationException), false)]

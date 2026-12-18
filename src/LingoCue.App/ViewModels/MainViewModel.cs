@@ -80,7 +80,8 @@ public partial class MainViewModel : ViewModelBase
         IHardwareInfoProvider? hardware = null,
         Core.Updates.IUpdateService? updates = null,
         IFileManager? fileManager = null,
-        Services.DiagnosticsService? diagnostics = null)
+        Services.DiagnosticsService? diagnostics = null,
+        ISleepBlocker? sleepBlocker = null)
     {
         _themeService = themeService;
         _files = files;
@@ -104,6 +105,13 @@ public partial class MainViewModel : ViewModelBase
         Editor.RulesFor = language => settings.Current.Reading.ToRules(language);
         StyleEditor = styleEditor;
         RenderQueue = renderQueue;
+        renderQueue.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(RenderQueueViewModel.IsBusy))
+            {
+                UpdateSleepHold();
+            }
+        };
         RenderQueue.JobFinished += (_, message) => StatusText = message;
         _renderer = renderer;
         _fontCatalog = fontCatalog;
@@ -122,6 +130,7 @@ public partial class MainViewModel : ViewModelBase
         _updates = updates;
         _fileManager = fileManager;
         _diagnostics = diagnostics;
+        _sleepBlocker = sleepBlocker;
         RefreshReadiness();
         SelectedTheme = themeService.Current;
     }
@@ -257,6 +266,26 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsIdle))]
     [NotifyCanExecuteChangedFor(nameof(OpenVideoCommand), nameof(OpenProjectCommand), nameof(ImportSubtitleCommand), nameof(TranscribeCommand), nameof(CorrectCommand), nameof(TranslateCommand), nameof(RetryFailedLinesCommand), nameof(UndoCommand), nameof(RedoCommand), nameof(OpenRecentCommand))]
     public partial bool IsBusy { get; set; }
+
+    private readonly ISleepBlocker? _sleepBlocker;
+    private IDisposable? _sleepHold;
+
+    partial void OnIsBusyChanged(bool value) => UpdateSleepHold();
+
+    /// <summary>Keeps the computer awake while a pass or a render runs; an idle sleep would pause Whisper and Ollama.</summary>
+    private void UpdateSleepHold()
+    {
+        var working = IsBusy || RenderQueue?.IsBusy == true;
+        if (working && _sleepHold is null)
+        {
+            _sleepHold = _sleepBlocker?.Prevent("LingoCue is working");
+        }
+        else if (!working && _sleepHold is not null)
+        {
+            _sleepHold.Dispose();
+            _sleepHold = null;
+        }
+    }
 
     /// <summary>0..1; 0 shows an indeterminate bar.</summary>
     [ObservableProperty]
