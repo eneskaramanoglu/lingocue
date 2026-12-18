@@ -35,6 +35,7 @@ internal static class ServiceCollectionExtensions
         services.AddSingleton<DiagnosticsService>();
         services.AddSingleton<Core.Updates.IUpdateService>(_ => new Infrastructure.Updates.UpdateService(new HttpClient { Timeout = TimeSpan.FromSeconds(20) }));
         services.AddSingleton<IFileManager, FileManager>();
+        services.AddSingleton<ISleepBlocker, LingoCue.Infrastructure.Platform.SleepBlocker>();
         services.AddSingleton<IThemeService, ThemeService>();
         services.AddSingleton<IFilePickerService, FilePickerService>();
         services.AddSingleton<IDialogService, DialogService>();
