@@ -32,6 +32,9 @@ bash "$script_dir/bundle-libmpv.sh" "$app"
 # FFmpeg (opening, transcribing, exporting) goes to Contents/Resources/ffmpeg, signed there.
 bash "$script_dir/bundle-ffmpeg.sh" "$app"
 
+source "$script_dir/bundle-common.sh"
+require_minimum_macos "$app"
+
 # Ad-hoc signature: required for arm64 binaries to launch at all; not a Developer ID signature.
 codesign --force --deep --sign - "$app"
 

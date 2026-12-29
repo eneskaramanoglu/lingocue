@@ -1,6 +1,6 @@
 # macOS manual test checklist
 
-Target: Apple Silicon (osx-arm64). Each release adds its own section; run the newest section and
+Target: Apple Silicon (osx-arm64), macOS 15 or newer. Each release adds its own section; run the newest section and
 spot-check older ones.
 
 ## Getting a build
@@ -22,6 +22,10 @@ dotnet run --project src/LingoCue.App
 ```
 
 Logs are written to `~/Library/Logs/LingoCue/`.
+
+## Unreleased — macOS 15 is the minimum
+
+- [ ] Apple menu → About This Mac shows 15.0 or newer; the app opens as before.
 
 ## v1.7.0 — FFmpeg comes with the app
 

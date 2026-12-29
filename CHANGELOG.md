@@ -6,12 +6,16 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+- **The Mac app needs macOS 15 or newer**, and says so. It claimed macOS 13, but the preview and FFmpeg libraries in it are
+  built for macOS 15; on an older Mac the app could quit without a message. macOS now explains it instead.
+
 ## [1.7.0] - 2026-12-29
 
 ### Added
 - **FFmpeg comes with the app.** Nothing else has to be installed to open, transcribe and export; before, a new user had
   to run a command in a terminal first. Every installation now uses the same FFmpeg, also when another one is installed.
-  The download grows by about 80 MB on Windows and 35 MB on a Mac.
+  The download grows by about 80 MB on Windows and 40 MB on a Mac.
 
 ## [1.6.0] - 2026-12-29
 

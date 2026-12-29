@@ -20,7 +20,7 @@ Get the latest version from [Releases](https://github.com/eneskaramanoglu/lingoc
 - **Windows (x64):** `LingoCue-win-Setup.exe`. It installs per user, with no admin rights, and updates
   itself. Windows SmartScreen may warn because the app is not code-signed: **More info → Run anyway**.
   `LingoCue-win-Portable.zip` runs without installing.
-- **macOS (Apple Silicon):** `LingoCue-<version>-osx-arm64.dmg`. Drag LingoCue to Applications.
+- **macOS 15 or newer (Apple Silicon):** `LingoCue-<version>-osx-arm64.dmg`. Drag LingoCue to Applications.
 
 ### macOS: the app is not notarized
 

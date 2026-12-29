@@ -32,7 +32,7 @@ altyazıyı istediğiniz görünümle videoya gömer ya da ayrı dosya olarak ve
 Kaldırmak için: **Ayarlar → Uygulamalar → LingoCue → Kaldır**. Ayarlarınız ve indirdiğiniz modeller
 (`%AppData%\LingoCue`) silinmez.
 
-### macOS (Apple Silicon: M1, M2, M3, M4)
+### macOS 15 ve üstü (Apple Silicon: M1, M2, M3, M4)
 
 1. `LingoCue-<sürüm>-osx-arm64.dmg` dosyasını açın ve **LingoCue**'yu **Applications** klasörüne sürükleyin.
 2. Uygulama Apple tarafından onaylanmış (notarize) değildir. İlk açılışta macOS "hasarlı" ya da
