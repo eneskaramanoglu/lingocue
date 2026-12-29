@@ -33,14 +33,10 @@ xattr -dr com.apple.quarantine /Applications/LingoCue.app
 
 The app tells you when a new version is out; install the new `.dmg` the same way.
 
-### FFmpeg is installed separately
+### Nothing else to install
 
-The packages bundle libmpv for the preview. **FFmpeg must be installed separately**:
-- Windows: `winget install Gyan.FFmpeg`
-- macOS: `brew install ffmpeg-full`
-
-LingoCue finds it in the usual winget, Homebrew, Chocolatey and Scoop folders, even when it is not on
-the PATH.
+The packages contain FFmpeg (audio, video, burning subtitles in) and libmpv (the preview). An FFmpeg you installed
+yourself is not touched and not used.
 
 ## Updates and privacy
 
@@ -91,6 +87,11 @@ Velopack (`build/windows/pack.ps1`); macOS uses `build/macos/make-app.sh` and `b
 
 ## License
 
-LingoCue is [MIT](LICENSE) licensed. The Windows package bundles libmpv, which is GPL-2.0-or-later;
-its source is at [mpv.io](https://mpv.io). FFmpeg is not bundled. Yardım → LingoCue hakkında lists every
-component and its license.
+LingoCue is [MIT](LICENSE) licensed. The packages also contain two programs under the GPL,
+which keep their own license:
+
+- **FFmpeg** (GPL v3), run as a separate program. Its license and the exact source versions are next to it, in
+  `ffmpeg\\README.txt` on Windows and `LingoCue.app/Contents/Resources/ffmpeg/README.txt` on a Mac.
+- **libmpv** (GPL-2.0-or-later); its source is at [mpv.io](https://mpv.io).
+
+Yardım → LingoCue hakkında lists every component and its license.

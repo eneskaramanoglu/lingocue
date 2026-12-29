@@ -36,7 +36,7 @@ A layering test (`tests/LingoCue.Core.Tests/Architecture`) fails the build if a 
 
 ## Media tools (M1)
 
-- `IMediaToolLocator` (Media) finds `ffmpeg`/`ffprobe`: configured path (`Media:FfmpegPath`) →
+- `IMediaToolLocator` (Media) finds `ffmpeg`/`ffprobe`: configured path (`Media:FfmpegPath`) → the app's own `ffmpeg` folder →
   `IPlatformInfo.ToolSearchDirectories` (app folder, app-data tools folder, winget/scoop/choco on
   Windows, Homebrew/MacPorts on macOS) → `PATH`. Finder-launched macOS apps have no shell PATH,
   hence the explicit directories.

@@ -6,6 +6,11 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+- **FFmpeg comes with the app.** Nothing else has to be installed to open, transcribe and export; before, a new user had
+  to run a command in a terminal first. Every installation now uses the same FFmpeg, also when another one is installed.
+  The download grows by about 75 MB on Windows.
+
 ## [1.6.0] - 2026-12-29
 
 ### Added

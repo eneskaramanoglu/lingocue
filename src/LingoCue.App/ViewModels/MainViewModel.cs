@@ -440,7 +440,7 @@ public partial class MainViewModel : ViewModelBase
         }
         catch (MediaToolNotFoundException)
         {
-            ErrorText = FfmpegMissingMessage();
+            ErrorText = FfmpegMissingMessage;
             StatusText = "FFmpeg bulunamadı";
         }
         catch (Exception ex) when (ex is MediaProbeException or FileNotFoundException or IOException or UnauthorizedAccessException)
@@ -541,19 +541,12 @@ public partial class MainViewModel : ViewModelBase
     }
 
     /// <summary>The installed FFmpeg lacks libass (the "ass" filter), so subtitles cannot be burned in.</summary>
-    private string BurnInMissingMessage() => _platform?.Platform switch
-    {
-        OsPlatform.MacOS => "Kurulu FFmpeg altyazı gömmeyi desteklemiyor (libass yok). Terminal'de çalıştırın: brew install ffmpeg-full — sonra uygulamayı yeniden başlatın.",
-        OsPlatform.Windows => "Kurulu FFmpeg altyazı gömmeyi desteklemiyor (libass yok). Tam sürümü kurun: winget install Gyan.FFmpeg — sonra uygulamayı yeniden başlatın.",
-        _ => "Kurulu FFmpeg altyazı gömmeyi desteklemiyor (libass yok). libass içeren bir FFmpeg kurun.",
-    };
+    // FFmpeg comes with the app, so both cases mean a damaged installation (or a development build without one).
+    private const string BurnInMissingMessage =
+        "Kullanılan FFmpeg altyazıyı videoya gömemiyor (libass yok). LingoCue'yu yeniden kurmak bunu düzeltir; ayarlarınız ve projeleriniz silinmez.";
 
-    private string FfmpegMissingMessage() => _platform?.Platform switch
-    {
-        OsPlatform.Windows => "FFmpeg bulunamadı. Kurmak için PowerShell'de çalıştırın: winget install Gyan.FFmpeg — sonra uygulamayı yeniden başlatın.",
-        OsPlatform.MacOS => "FFmpeg bulunamadı. Kurmak için Terminal'de çalıştırın: brew install ffmpeg-full — sonra uygulamayı yeniden başlatın.",
-        _ => "FFmpeg bulunamadı. Paket yöneticinizle ffmpeg kurup uygulamayı yeniden başlatın.",
-    };
+    private const string FfmpegMissingMessage =
+        "FFmpeg bulunamadı: uygulamanın bir dosyası eksik. LingoCue'yu yeniden kurun; ayarlarınız ve projeleriniz silinmez.";
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Operation failed for {Path}")]
     private partial void LogFailed(Exception ex, string path);

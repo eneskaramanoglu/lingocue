@@ -21,8 +21,10 @@ dotnet publish src/LingoCue.App -c Release -r win-x64 --self-contained -o publis
   `--solution` / `--project` (not a positional path).
 - Logs: Windows `%APPDATA%\LingoCue\logs`, macOS `~/Library/Logs/LingoCue`.
 - Run with a file: `dotnet run --project src/LingoCue.App -- video.mp4 [--subtitle preview.ass]`.
-- **Native dependencies:** FFmpeg on PATH or a package-manager folder (`winget install Gyan.FFmpeg`,
-  `brew install ffmpeg-full`: the plain Homebrew `ffmpeg` has no libass, so burn-in fails). libmpv: Windows builds download it automatically (`build/fetch-libmpv.ps1`,
+- **Native dependencies:** development uses an installed FFmpeg (`winget install Gyan.FFmpeg`, `brew install ffmpeg-full`:
+  the plain Homebrew `ffmpeg` has no libass, so burn-in fails). Packages carry their own: Windows from
+  `build/fetch-ffmpeg.ps1` at publish time, macOS from `build/macos/bundle-ffmpeg.sh`; `build/check-ffmpeg.sh <folder>`
+  tests one. `LINGOCUE_FFMPEG_DIR=<folder>` makes the media tests use it (ADR 0006). libmpv: Windows builds download it automatically (`build/fetch-libmpv.ps1`,
   pinned + SHA256, output in `build/native/`, git-ignored); macOS dev needs `brew install mpv`.
 - Media integration tests generate clips with FFmpeg and skip without it; CI sets
   `LINGOCUE_REQUIRE_FFMPEG=1` so they fail instead.
