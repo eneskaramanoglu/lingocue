@@ -15,9 +15,17 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **Color swatches** beside every color in the Stil panel. A swatch keeps the transparency.
 
 ### Changed
+- **One title bar.** The menu, the workflow and the window buttons share one row, so the video and the lines get the
+  height of the old title bar. Dragging, snapping and maximizing are still the system's.
+  - A narrow window shows the menu under ☰; before, its last entries were hidden behind the workflow buttons.
+  - On a Mac the menu is in the system menu bar with ⌘ shortcuts, and "LingoCue" holds Hakkında, Güncellemeleri
+    Denetle and Tercihler. The red, yellow and green buttons sit in the app's own bar.
 - **The Stil panel has tabs** (Şablon, Yazı, Kutu, Konum, Efekt, Diller) instead of one long list of eight sections.
   Bold, italic and underline are buttons, on/off settings are switches.
 - **Tracks are buttons** in the right panel: one click switches, no list to open.
+
+### Fixed
+- Ctrl+, (⌘,) opens Tercihler. The menu showed the shortcut, but nothing listened to it.
 
 ## [1.5.0] - 2026-12-29
 
