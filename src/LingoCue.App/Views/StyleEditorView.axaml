@@ -27,9 +27,6 @@
     <Style Selector="Expander Grid > TextBlock.issues">
       <Setter Property="Foreground" Value="{DynamicResource WarningForegroundBrush}" />
     </Style>
-    <Style Selector="NumericUpDown">
-      <Setter Property="Background" Value="{DynamicResource SunkenBackgroundBrush}" />
-    </Style>
     <!-- Template cards: the thumbnail fills the top, an accent edge marks the applied template. -->
     <Style Selector="Button.template">
       <Setter Property="CornerRadius" Value="10" />
@@ -104,8 +101,8 @@
                      Classes.muted="{Binding !IsFontWarningSevere}" Classes.issues="{Binding IsFontWarningSevere}"
                      IsVisible="{Binding FontWarning, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-          <TextBlock Grid.Row="2" Text="Boyut" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding FontSize}" Minimum="8" Maximum="300" Increment="2" FormatString="0.#" />
+          <views:NumberSlider Grid.Row="2" Grid.ColumnSpan="2" Header="Boyut" Value="{Binding FontSize}" Minimum="8" Maximum="300" SliderMinimum="20" SliderMaximum="160"
+                              DefaultValue="{Binding Defaults.FontSize}" />
 
           <WrapPanel Grid.Row="3" Grid.Column="1" ItemSpacing="12">
             <CheckBox Content="Kalın" IsChecked="{Binding Bold}" />
@@ -113,8 +110,8 @@
             <CheckBox Content="Altı çizili" IsChecked="{Binding Underline}" />
           </WrapPanel>
 
-          <TextBlock Grid.Row="4" Text="Harf aralığı" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding Spacing}" Minimum="-10" Maximum="40" Increment="0.5" FormatString="0.#" />
+          <views:NumberSlider Grid.Row="4" Grid.ColumnSpan="2" Header="Harf aralığı" Value="{Binding Spacing}" Minimum="-10" Maximum="40" SliderMinimum="-5" SliderMaximum="20" Step="0.5"
+                              DefaultValue="{Binding Defaults.Spacing}" />
 
           <CheckBox Grid.Row="5" Grid.Column="1" Content="BÜYÜK HARF (her satır kendi dilinin kurallarıyla: Türkçede i → İ)" IsChecked="{Binding UpperCase}" />
           <CheckBox Grid.Row="6" Grid.Column="1" Content="Konuşmacı adını göster (konuşmacı değişince: «Enes: …»)" IsChecked="{Binding ShowSpeakers}" />
@@ -129,14 +126,14 @@
 
           <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding OutlineInfo}" Classes="muted" TextWrapping="Wrap" IsVisible="{Binding OutlineInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
 
-          <TextBlock Grid.Row="2" Text="Kontur kalınlığı" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding Outline}" Minimum="0" Maximum="50" Increment="0.5" FormatString="0.#" />
+          <views:NumberSlider Grid.Row="2" Grid.ColumnSpan="2" Header="Kontur kalınlığı" Value="{Binding Outline}" Maximum="50" SliderMaximum="12" Step="0.5"
+                              DefaultValue="{Binding Defaults.Outline}" />
 
           <TextBlock Grid.Row="3" Text="Kontur rengi" VerticalAlignment="Center" />
           <ColorPicker Grid.Row="3" Grid.Column="1" Color="{Binding OutlineColor}" HorizontalAlignment="Left" />
 
-          <TextBlock Grid.Row="4" Text="Gölge" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding Shadow}" Minimum="0" Maximum="50" Increment="0.5" FormatString="0.#" />
+          <views:NumberSlider Grid.Row="4" Grid.ColumnSpan="2" Header="Gölge" Value="{Binding Shadow}" Maximum="50" SliderMaximum="12" Step="0.5"
+                              DefaultValue="{Binding Defaults.Shadow}" />
 
           <TextBlock Grid.Row="5" Text="Gölge rengi" VerticalAlignment="Center" />
           <ColorPicker Grid.Row="5" Grid.Column="1" Color="{Binding ShadowColor}" HorizontalAlignment="Left" />
@@ -145,7 +142,7 @@
 
       <!-- Background box: drawn by libass in the preview and in burn-in alike (AssScriptBuilder). -->
       <Expander Header="Arka plan kutusu" IsExpanded="True" HorizontalAlignment="Stretch">
-        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
           <TextBlock Text="Tür" VerticalAlignment="Center" />
           <ComboBox Grid.Column="1" ItemsSource="{Binding BackgroundChoices}" SelectedItem="{Binding SelectedBackground}" HorizontalAlignment="Stretch">
             <ComboBox.ItemTemplate>
@@ -159,33 +156,35 @@
           </ComboBox>
 
           <TextBlock Grid.Row="1" Text="Kutu rengi" VerticalAlignment="Center" IsVisible="{Binding HasBackground}" />
-          <ColorPicker Grid.Row="1" Grid.Column="1" Color="{Binding BoxColor}" HorizontalAlignment="Left" IsVisible="{Binding HasBackground}"
-                       ToolTip.Tip="Saydamlığı renk seçicinin alfa (A) değeriyle ayarlayın." />
+          <ColorPicker Grid.Row="1" Grid.Column="1" Color="{Binding BoxColor}" HorizontalAlignment="Left" IsVisible="{Binding HasBackground}" />
 
-          <TextBlock Grid.Row="2" Text="Yatay iç boşluk" VerticalAlignment="Center" IsVisible="{Binding HasSideBox}" />
-          <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding BoxPaddingX}" Minimum="0" Maximum="400" Increment="2" FormatString="0" IsVisible="{Binding HasSideBox}" />
+          <views:NumberSlider Grid.Row="2" Grid.ColumnSpan="2" Header="Opaklık (%)" Value="{Binding BoxOpacity}"
+                              DefaultValue="{Binding Defaults.BoxOpacity}" IsVisible="{Binding HasBackground}" />
 
-          <TextBlock Grid.Row="3" Text="Dikey iç boşluk" VerticalAlignment="Center" IsVisible="{Binding HasBackground}" />
-          <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding BoxPaddingY}" Minimum="0" Maximum="400" Increment="2" FormatString="0" IsVisible="{Binding HasBackground}" />
+          <views:NumberSlider Grid.Row="3" Grid.ColumnSpan="2" Header="Yatay iç boşluk" Value="{Binding BoxPaddingX}" Maximum="400" SliderMaximum="100"
+                              DefaultValue="{Binding Defaults.BoxPaddingX}" IsVisible="{Binding HasSideBox}" />
 
-          <TextBlock Grid.Row="4" Text="Çerçeve kalınlığı" VerticalAlignment="Center" IsVisible="{Binding HasBackground}" />
-          <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding FrameWidth}" Minimum="0" Maximum="40" Increment="1" FormatString="0.#" IsVisible="{Binding HasBackground}" />
+          <views:NumberSlider Grid.Row="4" Grid.ColumnSpan="2" Header="Dikey iç boşluk" Value="{Binding BoxPaddingY}" Maximum="400" SliderMaximum="60"
+                              DefaultValue="{Binding Defaults.BoxPaddingY}" IsVisible="{Binding HasBackground}" />
 
-          <TextBlock Grid.Row="5" Text="Çerçeve rengi" VerticalAlignment="Center" IsVisible="{Binding HasFrame}" />
-          <ColorPicker Grid.Row="5" Grid.Column="1" Color="{Binding FrameColor}" HorizontalAlignment="Left" IsVisible="{Binding HasFrame}" />
+          <views:NumberSlider Grid.Row="5" Grid.ColumnSpan="2" Header="Çerçeve kalınlığı" Value="{Binding FrameWidth}" Maximum="40" SliderMaximum="12" Step="0.5"
+                              DefaultValue="{Binding Defaults.FrameWidth}" IsVisible="{Binding HasBackground}" />
 
-          <TextBlock Grid.Row="6" Text="Köşe yuvarlaklığı" VerticalAlignment="Center" IsVisible="{Binding HasBlockBox}" />
-          <NumericUpDown Grid.Row="6" Grid.Column="1" Value="{Binding CornerRadius}" Minimum="0" Maximum="200" Increment="2" FormatString="0" IsVisible="{Binding HasBlockBox}"
-                         ToolTip.Tip="0 = köşeli. Yuvarlak kutu yazının genişliği font dosyasından ölçülerek çizilir; ölçülemeyen ya da otomatik kaydırılacak kadar uzun satırlarda köşeli kutu kullanılır." />
+          <TextBlock Grid.Row="6" Text="Çerçeve rengi" VerticalAlignment="Center" IsVisible="{Binding HasFrame}" />
+          <ColorPicker Grid.Row="6" Grid.Column="1" Color="{Binding FrameColor}" HorizontalAlignment="Left" IsVisible="{Binding HasFrame}" />
 
-          <TextBlock Grid.Row="7" Grid.ColumnSpan="2" Text="{Binding BackgroundInfo}" Classes="muted" TextWrapping="Wrap"
+          <views:NumberSlider Grid.Row="7" Grid.ColumnSpan="2" Header="Köşe yuvarlaklığı" Value="{Binding CornerRadius}" Maximum="200" SliderMaximum="60"
+                              DefaultValue="{Binding Defaults.CornerRadius}" IsVisible="{Binding HasBlockBox}"
+                              ToolTip.Tip="0 = köşeli. Yuvarlak kutu yazının genişliği font dosyasından ölçülerek çizilir; ölçülemeyen ya da otomatik kaydırılacak kadar uzun satırlarda köşeli kutu kullanılır." />
+
+          <TextBlock Grid.Row="8" Grid.ColumnSpan="2" Text="{Binding BackgroundInfo}" Classes="muted" TextWrapping="Wrap"
                      IsVisible="{Binding BackgroundInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
         </Grid>
       </Expander>
 
       <!-- Position: a 3×3 grid laid out like the screen (numpad numbering of ASS). -->
       <Expander Header="Konum" IsExpanded="True" HorizontalAlignment="Stretch">
-        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="8">
           <TextBlock Text="Hizalama" VerticalAlignment="Top" Margin="0,6,0,0" />
           <UniformGrid Grid.Column="1" Columns="3" Rows="3" Width="132" HorizontalAlignment="Left">
             <RadioButton Classes="align" GroupName="align" Content="↖" ToolTip.Tip="Üst sol" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=7}" />
@@ -199,27 +198,29 @@
             <RadioButton Classes="align" GroupName="align" Content="↘" ToolTip.Tip="Alt sağ" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=3}" />
           </UniformGrid>
 
-          <TextBlock Grid.Row="1" Text="Alt/üst boşluk" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding MarginV}" Minimum="0" Maximum="1500" Increment="5" FormatString="0" />
+          <views:NumberSlider Grid.Row="1" Grid.ColumnSpan="2" Header="Alt/üst boşluk" Value="{Binding MarginV}" Maximum="1500" SliderMaximum="500"
+                              DefaultValue="{Binding Defaults.MarginV}" />
 
-          <TextBlock Grid.Row="2" Text="Sol boşluk" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding MarginL}" Minimum="0" Maximum="1500" Increment="5" FormatString="0" />
+          <views:NumberSlider Grid.Row="2" Grid.ColumnSpan="2" Header="Sol boşluk" Value="{Binding MarginL}" Maximum="1500" SliderMaximum="600"
+                              DefaultValue="{Binding Defaults.MarginL}" />
 
-          <TextBlock Grid.Row="3" Text="Sağ boşluk" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="3" Grid.Column="1" Value="{Binding MarginR}" Minimum="0" Maximum="1500" Increment="5" FormatString="0" />
+          <views:NumberSlider Grid.Row="3" Grid.ColumnSpan="2" Header="Sağ boşluk" Value="{Binding MarginR}" Maximum="1500" SliderMaximum="600"
+                              DefaultValue="{Binding Defaults.MarginR}" />
 
           <CheckBox Grid.Row="4" Grid.Column="1" Content="Güvenli alan kılavuzlarını göster" IsChecked="{Binding ShowSafeArea}"
                     ToolTip.Tip="Beyaz: aksiyon güvenli alanı (%93), sarı: başlık güvenli alanı (%90). Yalnızca önizlemede görünür, videoya yazılmaz." />
+          <TextBlock Grid.Row="5" Grid.ColumnSpan="2" TextWrapping="Wrap" Classes="muted"
+                     Text="Altyazıyı videonun üstünde tutup taşıyabilir, köşesinden büyütebilirsiniz. Ortaya ve güvenli alana kendisi oturur; Alt tuşu bunu kapatır." />
         </Grid>
       </Expander>
 
       <!-- Effects -->
       <Expander Header="Efektler" HorizontalAlignment="Stretch">
         <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="8">
-          <TextBlock Text="Belirme (ms)" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Column="1" Value="{Binding FadeIn}" Minimum="0" Maximum="5000" Increment="50" FormatString="0" />
-          <TextBlock Grid.Row="1" Text="Kaybolma (ms)" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding FadeOut}" Minimum="0" Maximum="5000" Increment="50" FormatString="0" />
+          <views:NumberSlider Grid.ColumnSpan="2" Header="Belirme (ms)" Value="{Binding FadeIn}" Maximum="5000" SliderMaximum="1000" Step="10"
+                              DefaultValue="{Binding Defaults.FadeIn}" />
+          <views:NumberSlider Grid.Row="1" Grid.ColumnSpan="2" Header="Kaybolma (ms)" Value="{Binding FadeOut}" Maximum="5000" SliderMaximum="1000" Step="10"
+                              DefaultValue="{Binding Defaults.FadeOut}" />
         </Grid>
       </Expander>
 
@@ -261,12 +262,12 @@
               </DataTemplate>
             </ComboBox.ItemTemplate>
           </ComboBox>
-          <TextBlock Grid.Row="2" Text="Boyut" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding SecondaryFontSize}" Minimum="8" Maximum="300" Increment="2" FormatString="0.#" />
+          <views:NumberSlider Grid.Row="2" Grid.ColumnSpan="2" Header="Boyut" Value="{Binding SecondaryFontSize}" Minimum="8" Maximum="300" SliderMinimum="20" SliderMaximum="160"
+                              DefaultValue="{Binding Defaults.SecondaryFontSize}" />
           <TextBlock Grid.Row="3" Text="Renk" VerticalAlignment="Center" />
           <ColorPicker Grid.Row="3" Grid.Column="1" Color="{Binding SecondaryColor}" HorizontalAlignment="Left" />
-          <TextBlock Grid.Row="4" Text="Aradaki boşluk" VerticalAlignment="Center" />
-          <NumericUpDown Grid.Row="4" Grid.Column="1" Value="{Binding Gap}" Minimum="0" Maximum="300" Increment="2" FormatString="0" />
+          <views:NumberSlider Grid.Row="4" Grid.ColumnSpan="2" Header="Aradaki boşluk" Value="{Binding Gap}" Maximum="300" SliderMaximum="60"
+                              DefaultValue="{Binding Defaults.Gap}" />
           <TextBlock Grid.Row="5" Grid.ColumnSpan="2" Text="{Binding BilingualInfo}" Classes="muted" TextWrapping="Wrap"
                      IsVisible="{Binding BilingualInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
         </Grid>

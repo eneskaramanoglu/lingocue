@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- UI tests without a screen: Avalonia.Headless lays the controls out and takes real pointer and key input. -->
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LingoCue.App\LingoCue.App.csproj" />
+  </ItemGroup>
+
+</Project>
