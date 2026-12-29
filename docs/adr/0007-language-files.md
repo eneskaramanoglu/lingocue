@@ -15,8 +15,12 @@ every text in two languages, and a third language later must not mean touching t
   class with one property per text (`Strings.Save`), so a missing or misspelled key is a compile error.
 - Views use `{x:Static s:Strings.Save}`, code uses `Strings.Save` and `Strings.SavedAs.With(path)`.
   `With` is `string.Format` plus a choice of word by number: `{0} {0|line|lines}`.
-- **The language is chosen at start-up.** Texts are read once by the views, so changing it restarts the app.
-  Live switching would need a binding for every text, for something done once.
+- **The language is chosen at start-up** (`InterfaceCulture`, before the first text is read). Texts are read once by the
+  views, so changing it restarts the app. Live switching would need a binding for every text, for something done once.
+- "System" is Turkish on a Turkish computer and English on any other. Numbers and dates follow the same choice, so
+  code formats for people with the current culture and for files with the invariant one.
+- On macOS the app must list its languages in `Info.plist` (`CFBundleLocalizations`); otherwise macOS says "English"
+  when the app asks for the computer's language.
 - A whole sentence is one text. Pieces joined in code cannot be translated, because word order differs.
 
 ## What stays in the code

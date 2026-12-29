@@ -6,6 +6,19 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+- **English interface.** Tercihler → Genel → "Uygulamanın dili (Language)": Sistem, Türkçe or English. "Sistem" is Turkish
+  on a Turkish computer and English on any other. Changing it restarts the app, which asks about unsaved work first and
+  opens the same file again. Numbers and dates follow the language; the subtitles, their rules and old projects do not change.
+
+### Fixed
+- The spoken language chosen in the preferences was ignored: the Transkribe window always started with Turkish. It now
+  starts with that choice, and remembers "Otomatik algıla" too.
+- Find follows the language of each line. In an English track "it" did not find "It", because Turkish I and i are
+  different letters.
+- The glossary window cut off some of its headings and showed the type of a term in English.
+- Help texts pointed to "Ayarlar → …" for what is under Tercihler.
+
 ### Changed
 - **The Mac app needs macOS 15 or newer**, and says so. It claimed macOS 13, but the preview and FFmpeg libraries in it are
   built for macOS 15; on an older Mac the app could quit without a message. macOS now explains it instead.
