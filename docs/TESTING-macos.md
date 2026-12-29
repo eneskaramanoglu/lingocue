@@ -23,7 +23,7 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
-## Unreleased — FFmpeg comes with the app
+## v1.7.0 — FFmpeg comes with the app
 
 Best on a Mac (or a user account) without Homebrew. With Homebrew installed, the log tells which FFmpeg is used.
 
