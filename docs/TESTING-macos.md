@@ -23,6 +23,16 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
+## Unreleased — Command box, style tabs, next step bar
+
+- [ ] ⌘K opens the command box, Esc and a click beside it close it. The shortcuts in the list use Mac signs (⌘T, ⇧⌘S).
+- [ ] Type "cevir": "Çevir…" comes first. Type "kontur", press Enter: the Yazı tab opens and the arrow keys change the outline.
+- [ ] Type two words of a subtitle line, press Enter: the line is selected and the video goes there.
+- [ ] Transcribe a short clip: the bar names the lines and warnings; "Şimdi düzelt…" opens the dialog and the bar goes away.
+- [ ] Export a subtitle file: "Klasörde göster" shows it in Finder.
+- [ ] With several tracks, click through the track buttons; the lines and the preview follow.
+- [ ] Stil: all six tabs in the light and the dark theme; a color swatch changes the text on the video.
+
 ## v1.5.0 — Style sliders and dragging the subtitle
 
 - [ ] Stil tab: drag the Boyut slider; the text on the video grows while you drag. Drag the number sideways, then

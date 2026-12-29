@@ -300,6 +300,20 @@ track cues ──► LineItem(id, text, duration, speaker, locked)
 - **UI tests.** `tests/LingoCue.App.Tests` runs controls in `Avalonia.Headless` with real pointer and key input.
   It uses `HeadlessUnitTestSession` directly, because `Avalonia.Headless.XUnit` is built for another xUnit version.
 
+## Command box and next step
+
+- **`CommandBoxViewModel`** knows nothing about the app: it gets its entries and a line search as functions.
+  `MainViewModel.CommandBox.cs` lists them. An entry runs an existing command, so its `CanExecute` also greys it out here.
+- **`QuickSearch`** (Core) folds case and accents (İ, I, ı and i are one letter) and ranks: start of the title, start of
+  a word, inside the title, keywords.
+- **Opening a style setting:** `StyleEditorViewModel.Reveal(section, label)` selects the tab; the view finds the row by its
+  label and focuses it. The titles in `s_styleSettings` must therefore match the labels in `StyleEditorView`.
+- **While the box is open** `MainWindow` leaves the keyboard to it (its other shortcuts would take Enter and the arrows).
+- **`NextStep`** is built by plain functions from the numbers of a finished job, so the wording is tested without a window.
+  It disappears when a button is used, another job starts or another project opens.
+- **Style rows:** `NumberSlider`, `ColorField` and `Grid.row` share a 130 px label column (`Styles/StylePanel.axaml`), so rows
+  line up without one grid with row numbers.
+
 ## Editor polish (M8)
 
 - **Undo/redo:** `ProjectHistory` (Core) keeps up to 100 JSON snapshots of the project, without the

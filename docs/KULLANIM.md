@@ -7,6 +7,7 @@ altyazıyı istediğiniz görünümle videoya gömer ya da ayrı dosya olarak ve
 - [İlk açılış](#ilk-açılış)
 - [Adım adım: videodan altyazıya](#adım-adım-videodan-altyazıya)
 - [Altyazıyı düzenlemek](#altyazıyı-düzenlemek)
+- [Ara ya da komut (Ctrl+K)](#ara-ya-da-komut-ctrlk)
 - [Stil ve arka plan kutusu](#stil-ve-arka-plan-kutusu)
 - [Dışa aktarma](#dışa-aktarma)
 - [Yapay zekâ motorları ve maliyet](#yapay-zekâ-motorları-ve-maliyet)
@@ -129,11 +130,28 @@ macOS Anahtar Zinciri'nde saklanır; proje dosyalarına yazılmaz.
 Okuma kuralları (satır başına karakter, saniyedeki karakter) **Tercihler → Altyazı kuralları**'ndadır.
 Korece için Netflix kuralları (satırda 16 karakter) otomatik uygulanır.
 
+## Ara ya da komut (Ctrl+K)
+
+**Ctrl+K** (Mac'te ⌘K) ya da üst çubuktaki **Ara ya da komut** her şeyi tek kutuda arar:
+
+- **Komut:** "çevir", "dışa aktar", "tema koyu" yazıp Enter'a basın.
+- **Stil ayarı:** "boyut" ya da "kontur" yazınca ilgili sekme açılır; değeri ok tuşlarıyla hemen değiştirebilirsiniz.
+- **Altyazı satırı:** satırdan bir iki kelime yazın; seçince video o satıra gider.
+- **İz ve son dosyalar:** adını yazmanız yeterlidir.
+
+Türkçe harf ve büyük/küçük harf fark etmez ("cevir" de olur). Soluk görünen komutlar o anda kullanılamaz.
+
+Bir iş bitince üstte bir çubuk çıkar: ne olduğunu söyler ve sıradaki adımı düğme olarak sunar. Düğmeler yalnızca ilgili
+pencereyi ya da sekmeyi açar; **yeniden dene** düğmesi ise başarısız satırları yapay zekâya hemen tekrar gönderir.
+
 ## Stil ve arka plan kutusu
 
 **Stil** sekmesi altyazının görünümünü değiştirir; önizleme anında güncellenir ve dışa aktarılan videoyla
 birebir aynıdır.
 
+- **Sekmeler:** Ayarlar altı sekmededir: **Şablon**, **Yazı** (font, boyut, renk, kontur, gölge), **Kutu**, **Konum**,
+  **Efekt** (belirme, karaoke) ve **Diller** (iki dilli mod, dile göre altyazı).
+- **Renkler:** Sık kullanılan renkler tek tıkla seçilir; yanındaki kutu her rengi seçtirir. Hazır renk saydamlığı değiştirmez.
 - **Sürgüler:** Her sayı bir sürgüyle değişir; siz sürüklerken önizleme de değişir.
   - Sayının kendisini de sağa sola sürükleyebilirsiniz (**Shift** ile daha ince). Kesin bir değer için sayıya tıklayıp yazın.
   - Sürgü sık kullanılan aralığı gösterir; daha büyük değerleri yazarak girebilirsiniz.
