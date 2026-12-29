@@ -1,0 +1,84 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:LingoCue.App.Views">
+
+  <!-- Rows of the Stil panel. Every row has the same 130 px label column (NumberSlider, ColorField and
+       Grid.row), so the controls line up without one big grid. -->
+  <Style Selector="Grid.row > TextBlock.label">
+    <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.issues">
+    <Setter Property="Foreground" Value="{DynamicResource WarningForegroundBrush}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <!-- A card of related rows. -->
+  <Style Selector="Border.group">
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="Background" Value="{DynamicResource SunkenBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource StrongBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Border.group TextBlock.title">
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+  </Style>
+
+  <Style Selector="views|ColorField">
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="130,*" ColumnSpacing="10" Background="Transparent">
+          <TextBlock Text="{TemplateBinding Header}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" VerticalAlignment="Center" />
+          <WrapPanel Grid.Column="1" ItemSpacing="10" LineSpacing="6" VerticalAlignment="Center">
+            <StackPanel Name="PART_Swatches" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" />
+            <ColorPicker Color="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                         VerticalAlignment="Center" Height="28" ToolTip.Tip="Başka bir renk seç" />
+          </WrapPanel>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="views|ColorField Button.swatch">
+    <Setter Property="Width" Value="22" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource StrongBorderBrush}" />
+  </Style>
+  <!-- On the template part, or Fluent's hover state would paint over the color and the mark. -->
+  <Style Selector="views|ColorField Button.swatch:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+  </Style>
+  <Style Selector="views|ColorField Button.swatch.selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="BorderThickness" Value="3" />
+  </Style>
+
+  <!-- Bold / italic / underline. -->
+  <Style Selector="ToggleButton.format">
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Padding" Value="12,3" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="CornerRadius" Value="7" />
+  </Style>
+  <Style Selector="ToggleSwitch.compact">
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- The sections of the Stil panel: smaller tabs inside the panel's own tab. -->
+  <Style Selector="TabControl.segmented.sections > TabItem">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="11,0" />
+    <Setter Property="Margin" Value="0,0,2,4" />
+  </Style>
+</Styles>

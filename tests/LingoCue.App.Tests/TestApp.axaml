@@ -6,5 +6,6 @@
     <FluentTheme />
     <StyleInclude Source="avares://LingoCue/Styles/Shell.axaml" />
     <StyleInclude Source="avares://LingoCue/Styles/NumberSlider.axaml" />
+    <StyleInclude Source="avares://LingoCue/Styles/StylePanel.axaml" />
   </Application.Styles>
 </Application>

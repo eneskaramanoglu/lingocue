@@ -6,6 +6,19 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+- **Command box** (Ctrl+K / ⌘K, or "Ara ya da komut" in the app bar): one place to run a command, open a style
+  setting, switch the track, open a recent file or jump to a subtitle line. Accents and case do not matter
+  ("cevir" finds "Çevir"). Picking a style setting opens its tab and puts the keyboard on it.
+- **Next step bar.** When a transcription, correction, translation or export ends, a bar says what came out of it
+  and offers what usually comes next ("Uyarıları göster", "Şimdi düzelt…", "Klasörde göster").
+- **Color swatches** beside every color in the Stil panel. A swatch keeps the transparency.
+
+### Changed
+- **The Stil panel has tabs** (Şablon, Yazı, Kutu, Konum, Efekt, Diller) instead of one long list of eight sections.
+  Bold, italic and underline are buttons, on/off settings are switches.
+- **Tracks are buttons** in the right panel: one click switches, no list to open.
+
 ## [1.5.0] - 2026-12-29
 
 ### Added

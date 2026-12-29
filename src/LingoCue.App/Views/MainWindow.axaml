@@ -18,6 +18,8 @@
         DragDrop.AllowDrop="True">
 
   <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+K" Command="{Binding CommandBox.ToggleCommand}" />
+    <KeyBinding Gesture="Meta+K" Command="{Binding CommandBox.ToggleCommand}" />
     <KeyBinding Gesture="Ctrl+O" Command="{Binding OpenVideoCommand}" />
     <KeyBinding Gesture="Meta+O" Command="{Binding OpenVideoCommand}" />
     <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveProjectCommand}" />
@@ -41,6 +43,8 @@
     <KeyBinding Gesture="Meta+Shift+L" Command="{Binding Editor.CycleLanguageCommand}" />
   </Window.KeyBindings>
 
+  <!-- The command box is the last child, so it lies over everything (the mpv view included). -->
+  <Panel>
   <DockPanel>
 
     <!-- App bar: logo + compact menu + document on the left, the Transkribe → Düzelt → Çevir workflow
@@ -170,6 +174,17 @@
       </Border>
 
       <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <!-- The words leave when the window is narrow (code-behind); the icon stays. -->
+        <Button Classes="search" Command="{Binding CommandBox.ToggleCommand}" Focusable="False" ToolTip.Tip="{Binding CommandBoxTip}"
+                AutomationProperties.Name="Ara ya da komut">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Data="{StaticResource IconSearch}" Width="14" Height="14" />
+            <StackPanel x:Name="SearchWords" Orientation="Horizontal" Spacing="14">
+              <TextBlock Text="Ara ya da komut" FontSize="12" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding CommandBoxShortcut}" FontSize="11" VerticalAlignment="Center" />
+            </StackPanel>
+          </StackPanel>
+        </Button>
         <Button Classes="icon" Command="{Binding UndoCommand}" Focusable="False" ToolTip.Tip="Geri al (Ctrl+Z / ⌘Z)">
           <PathIcon Data="{StaticResource IconUndo}" />
         </Button>
@@ -262,6 +277,28 @@
           <PathIcon Data="{StaticResource IconLogo}" Width="16" Height="16" Foreground="{DynamicResource AccentBrush}" />
           <TextBlock Text="{Binding UpdateText}" TextWrapping="Wrap" VerticalAlignment="Center" />
         </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- Next step: shown when a job ends, gone when the user goes on in any way. -->
+    <Border DockPanel.Dock="Top" Classes="info" Padding="14,6" Margin="12,10,12,0" IsVisible="{Binding NextStep, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Classes="ghost small" Content="Kapat" Command="{Binding DismissNextStepCommand}" Focusable="False" Margin="6,0,0,0" />
+        <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding NextStep.Actions, FallbackValue={x:Null}}" VerticalAlignment="Center">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="6" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:NextStepAction">
+              <Button Classes="small" Classes.accent="{Binding IsPrimary}" Content="{Binding Label}" Focusable="False"
+                      Command="{Binding $parent[ItemsControl].((vm:MainViewModel)DataContext).TakeNextStepCommand}" CommandParameter="{Binding}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <PathIcon Data="{StaticResource IconCheck}" Width="15" Height="15" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+        <TextBlock Text="{Binding NextStep.Text, FallbackValue=''}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="10,0" />
       </DockPanel>
     </Border>
 
@@ -445,22 +482,26 @@
       <!-- Right panel: track row, segmented tabs (Satırlar / Stil / Kontrol). -->
       <Border Grid.Column="2" Classes="panel" Padding="0" ClipToBounds="True">
        <DockPanel>
-        <!-- Track selector; "İzler…" opens track management. -->
+        <!-- Tracks as buttons: one click switches; "İzler…" opens track management. Wraps with many tracks. -->
         <DockPanel DockPanel.Dock="Top" Margin="12,12,12,0" IsVisible="{Binding HasProject}">
-          <Button DockPanel.Dock="Right" Content="İzler…" Command="{Binding ManageTracksCommand}" Margin="8,0,0,0" Focusable="False"
+          <Button DockPanel.Dock="Right" Content="İzler…" Command="{Binding ManageTracksCommand}" Margin="8,0,0,0" Focusable="False" VerticalAlignment="Top"
                   ToolTip.Tip="İzleri yönet: ad, dil, sıra, çoğalt, sil, zamanlamayı kaynaktan al" />
-          <ComboBox ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack}" HorizontalAlignment="Stretch" Focusable="False"
-                    ToolTip.Tip="Düzenlenen iz">
-            <ComboBox.ItemTemplate>
+          <ListBox Classes="tracks" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack}" SelectionMode="AlwaysSelected" Focusable="False"
+                   MaxHeight="110" VerticalAlignment="Center" AutomationProperties.Name="Düzenlenen iz">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
               <DataTemplate x:DataType="sub:SubtitleTrack">
-                <TextBlock>
-                  <Run Text="{Binding Name, Mode=OneWay}" />
-                  <Run Text="{Binding Language, StringFormat=' · {0}', Mode=OneWay}" Foreground="{DynamicResource MutedTextBrush}" />
-                  <Run Text="{Binding Cues.Count, StringFormat=' · {0} satır', Mode=OneWay}" Foreground="{DynamicResource MutedTextBrush}" />
-                </TextBlock>
+                <StackPanel Orientation="Horizontal" Spacing="6" ToolTip.Tip="{Binding Cues.Count, StringFormat='{}{0} satır'}">
+                  <TextBlock Text="{Binding Name}" MaxWidth="190" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                  <TextBlock Text="{Binding Language}" Classes="muted small" VerticalAlignment="Center" />
+                </StackPanel>
               </DataTemplate>
-            </ComboBox.ItemTemplate>
-          </ComboBox>
+            </ListBox.ItemTemplate>
+          </ListBox>
         </DockPanel>
         <!-- Lines / Style / QA tabs: the video stays visible while styling. -->
         <TabControl Classes="segmented" SelectedIndex="{Binding SelectedPanel}">
@@ -738,4 +779,6 @@
     </Grid>
     </Panel>
   </DockPanel>
+  <views:CommandBoxView DataContext="{Binding CommandBox}" />
+  </Panel>
 </Window>

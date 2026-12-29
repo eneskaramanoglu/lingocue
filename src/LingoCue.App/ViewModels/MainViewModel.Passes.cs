@@ -240,6 +240,9 @@ public partial class MainViewModel
             : string.Create(tr, $"{total - failed} satır çevrildi, {review} kontrol bekliyor, {failed} başarısız");
         StatusText = string.Create(tr,
             $"{(kind == TrackPassKind.Correction ? "Düzeltme" : "Çeviri")} bitti ({track.Name}): {counts} · {usage.InputTokens:N0}+{usage.OutputTokens:N0} token{cost}{suggestions}");
+        NextStep = kind == TrackPassKind.Correction
+            ? NextStep.AfterCorrection(changed, review, failed, new RelayCommand(ShowLinesToReview), RetryFailedLinesCommand, TranslateCommand)
+            : NextStep.AfterTranslation(track.Name, total - failed, review, failed, new RelayCommand(ShowLinesToReview), RetryFailedLinesCommand, ExportCommand);
         if (failed > 0)
         {
             ErrorText = $"{failed} satır işlenemedi (✕) ve kaynak metniyle bırakıldı. Altyazı → Başarısız satırları yeniden dene ile yalnızca bu satırları tekrar gönderebilirsiniz" +

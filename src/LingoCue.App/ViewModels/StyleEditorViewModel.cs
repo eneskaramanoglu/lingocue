@@ -15,6 +15,17 @@ public sealed record KaraokeChoice(KaraokeMode Mode, string Label);
 
 public sealed record BackgroundChoice(BackgroundKind Kind, string Label, string Hint);
 
+/// <summary>Tabs of the Stil panel, in the order shown.</summary>
+public enum StyleSection
+{
+    Templates,
+    Text,
+    Box,
+    Position,
+    Effects,
+    Languages,
+}
+
 /// <summary>
 /// The "Stil" panel. Every edit is written to the project at once (style and presentation
 /// options) and raises <see cref="Changed"/>, so the preview — the real libass output — follows.
@@ -64,6 +75,20 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial bool HasProject { get; private set; }
+
+    /// <summary>The open tab of the panel (<see cref="StyleSection"/>); kept while the app runs.</summary>
+    [ObservableProperty]
+    public partial int SelectedSection { get; set; }
+
+    /// <summary>Raised to put the keyboard on a setting; the argument is its label.</summary>
+    public event EventHandler<string>? RevealRequested;
+
+    /// <summary>Opens the tab of a setting and focuses it (command box).</summary>
+    public void Reveal(StyleSection section, string header)
+    {
+        SelectedSection = (int)section;
+        RevealRequested?.Invoke(this, header);
+    }
 
     public ObservableCollection<StyleTemplate> Templates { get; } = [];
 
