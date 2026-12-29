@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LingoCue.App.ViewModels"
+             x:Class="LingoCue.App.Views.CommandBoxView"
+             x:DataType="vm:CommandBoxViewModel"
+             IsVisible="{Binding IsOpen}">
+  <!-- A sheet over the whole window: the dimmed part closes the box, the card holds the query and the rows.
+       The text box keeps the focus all the time; arrows and Enter are handled in code-behind. -->
+  <Panel>
+    <Border x:Name="Backdrop" Background="#70000000" />
+    <Border Classes="commandbox" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="16,64,16,16" Width="560">
+      <StackPanel>
+        <DockPanel Margin="14,4,14,4">
+          <PathIcon Data="{StaticResource IconSearch}" Width="16" Height="16" Foreground="{DynamicResource MutedTextBrush}" />
+          <TextBox x:Name="QueryBox" Classes="query" Text="{Binding Query}" PlaceholderText="Ara ya da komut yaz: çevir, boyut, bir altyazı satırı…"
+                   AutomationProperties.Name="Ara ya da komut yaz" />
+        </DockPanel>
+        <ListBox x:Name="RowList" Classes="commands" ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" Focusable="False">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:CommandBoxRow">
+              <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Classes.off="{Binding !IsEnabled}">
+                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                <Border Grid.Column="1" Classes="keycap" IsVisible="{Binding Shortcut, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <TextBlock Text="{Binding Shortcut}" />
+                </Border>
+                <TextBlock Grid.Column="2" Text="{Binding Group}" Classes="muted small" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Text="Eşleşen bir şey yok. Daha kısa bir kelime deneyin." Classes="muted" Margin="16,10,16,14" IsVisible="{Binding HasNoResults}" />
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>

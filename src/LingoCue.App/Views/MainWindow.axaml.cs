@@ -36,6 +36,8 @@ public partial class MainWindow : Window
         : this()
     {
         DataContext = viewModel;
+        viewModel.ShowShortcuts = () => OnShowShortcuts(this, new RoutedEventArgs());
+        viewModel.ShowAbout = () => OnShowAbout(this, new RoutedEventArgs());
         if (viewModel.Editor is { } editor)
         {
             SyncGridSelection(editor);
@@ -53,6 +55,15 @@ public partial class MainWindow : Window
     }
 
     private MainViewModel? ViewModel => DataContext as MainViewModel;
+
+    /// <summary>Window width from which the search button has room for its words beside the menu and the workflow.</summary>
+    private const double WideAppBar = 1360;
+
+    protected override void OnSizeChanged(SizeChangedEventArgs e)
+    {
+        base.OnSizeChanged(e);
+        SearchWords.IsVisible = e.NewSize.Width >= WideAppBar;
+    }
 
     /// <summary>
     /// Keeps the grid's selection and <see cref="SubtitleEditorViewModel.SelectedCue"/> in step. Not a
@@ -128,6 +139,12 @@ public partial class MainWindow : Window
 
     private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
     {
+        // The command box is open: it has the keyboard to itself.
+        if (ViewModel?.CommandBox.IsOpen == true)
+        {
+            return;
+        }
+
         // The find box: Enter = next match, Shift+Enter = previous, Esc = close.
         if (ReferenceEquals(e.Source, FindBox) && ViewModel?.Editor is { } editor)
         {

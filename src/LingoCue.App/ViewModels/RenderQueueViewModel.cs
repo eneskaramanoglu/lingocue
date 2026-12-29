@@ -109,6 +109,9 @@ public sealed partial class RenderQueueViewModel : ViewModelBase
     /// <summary>Raised when a job finishes, with a one-line Turkish summary for the status bar.</summary>
     public event EventHandler<string>? JobFinished;
 
+    /// <summary>Raised when an export succeeded, with the path of the new file.</summary>
+    public event EventHandler<string>? Exported;
+
     public ObservableCollection<RenderJobViewModel> Jobs { get; } = [];
 
     public bool HasJobs => Jobs.Count > 0;
@@ -193,6 +196,7 @@ public sealed partial class RenderQueueViewModel : ViewModelBase
             job.Progress = 1;
             job.State = RenderJobState.Done;
             JobFinished?.Invoke(this, $"Dışa aktarıldı: {job.OutputPath}");
+            Exported?.Invoke(this, job.OutputPath);
         }
         catch (OperationCanceledException)
         {

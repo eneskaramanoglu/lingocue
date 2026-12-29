@@ -127,6 +127,8 @@ public partial class MainViewModel : ViewModelBase
         StyleEditor.GestureStarted += (_, _) => BeginHistoryGesture();
         StyleEditor.GestureEnded += (_, _) => EndHistoryGesture();
         SubtitleHandles = new SubtitleHandlesViewModel(StyleEditor, CurrentSubtitleBlock);
+        CommandBox = new CommandBoxViewModel(CommandBoxEntries, CommandBoxLines);
+        RenderQueue.Exported += (_, path) => SuggestAfterExport(path);
         Player.PropertyChanged += (_, e) =>
         {
             if (IsStylePanel && e.PropertyName == nameof(PlayerViewModel.PositionText))
@@ -151,6 +153,7 @@ public partial class MainViewModel : ViewModelBase
     {
         _logger = NullLogger<MainViewModel>.Instance;
         PlatformText = "design";
+        CommandBox = new CommandBoxViewModel(CommandBoxEntries, CommandBoxLines);
     }
 
     public static MainViewModel CreateDesignInstance() => new();
@@ -287,7 +290,14 @@ public partial class MainViewModel : ViewModelBase
     private readonly ISleepBlocker? _sleepBlocker;
     private IDisposable? _sleepHold;
 
-    partial void OnIsBusyChanged(bool value) => UpdateSleepHold();
+    partial void OnIsBusyChanged(bool value)
+    {
+        UpdateSleepHold();
+        if (value)
+        {
+            NextStep = null; // the user went on by other means
+        }
+    }
 
     /// <summary>Keeps the computer awake while a pass or a render runs; an idle sleep would pause Whisper and Ollama.</summary>
     private void UpdateSleepHold()
@@ -384,6 +394,7 @@ public partial class MainViewModel : ViewModelBase
     {
         Project = project;
         ProjectPath = projectPath;
+        NextStep = null;
         UpdateFontsDirectory();
         IsDirty = false;
         _historyPending = false;

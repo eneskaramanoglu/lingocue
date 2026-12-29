@@ -154,6 +154,7 @@ public partial class MainViewModel
         StatusText = written.Count == 1
             ? $"Dışa aktarıldı ({format.Name}): {written[0]}"
             : $"{written.Count} altyazı dosyası dışa aktarıldı ({format.Name}): {folder}";
+        SuggestAfterExport(written[^1]);
     }
 
     private async Task QueueVideoExportAsync(Project project, ExportChoice choice)

@@ -152,6 +152,7 @@ public partial class MainViewModel
         MarkDirty();
         RefreshPreview(immediate: true);
         StatusText += $" · {track.Cues.Count} satır oluşturuldu ({track.Name})" + (doubtful > 0 ? $" · {doubtful} satır kontrol için işaretlendi (!)" : string.Empty);
+        SuggestAfterTranscription(track, doubtful);
     }
 
     private static string StageText(TranscriptionStage stage) => stage switch
