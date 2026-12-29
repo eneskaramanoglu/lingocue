@@ -1,6 +1,7 @@
 using LingoCue.Core.Fonts;
 using LingoCue.Core.Projects;
 using LingoCue.Core.Subtitles;
+using LingoCue.Core.Text;
 
 namespace LingoCue.Core.Formats;
 
@@ -186,7 +187,7 @@ public static class SubtitlePlacement
             var text = SubtitleText.StripTags(cue.Text);
             if (upperCase)
             {
-                text = text.ToUpper(AssScriptBuilder.CultureFor(cue.Language));
+                text = text.ToUpper(LanguageCodes.CultureFor(cue.Language));
             }
 
             var measured = measurer?.LongestLineWidth(text, style)

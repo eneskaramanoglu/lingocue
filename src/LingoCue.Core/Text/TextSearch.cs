@@ -7,14 +7,14 @@ namespace LingoCue.Core.Text;
 public sealed record TextMatch(Cue Cue, int Index, int Length);
 
 /// <summary>
-/// Find and replace in a track's cue texts. Matching ignores case with Turkish rules (I/ı and İ/i are
-/// different letters; "istanbul" finds "İSTANBUL" but not "ISTANBUL"), never across tags.
+/// Find and replace in a track's cue texts. Matching ignores case with the rules of the line's language: in
+/// Turkish I/ı and İ/i are different letters ("istanbul" finds "İSTANBUL" but not "ISTANBUL"), in English "it"
+/// finds "It". Never across tags.
 /// </summary>
 public static class TextSearch
 {
-    private static readonly CompareInfo s_compare = TurkishText.Culture.CompareInfo;
-
-    public static IReadOnlyList<TextMatch> FindAll(IEnumerable<Cue> cues, string query, bool matchCase = false, bool wholeWord = false)
+    /// <param name="language">The track's language, for lines that have none of their own; null = Turkish.</param>
+    public static IReadOnlyList<TextMatch> FindAll(IEnumerable<Cue> cues, string query, bool matchCase = false, bool wholeWord = false, string? language = null)
     {
         ArgumentNullException.ThrowIfNull(cues);
         if (string.IsNullOrEmpty(query))
@@ -27,10 +27,11 @@ public static class TextSearch
         foreach (var cue in cues)
         {
             var text = cue.Text;
+            var compare = LanguageCodes.CultureFor(cue.Language ?? language).CompareInfo;
             var start = 0;
             while (start <= text.Length - 1)
             {
-                var index = s_compare.IndexOf(text, query, start, options);
+                var index = compare.IndexOf(text, query, start, options);
                 if (index < 0)
                 {
                     break;
@@ -58,10 +59,10 @@ public static class TextSearch
     }
 
     /// <summary>Replaces every match; returns how many were replaced.</summary>
-    public static int ReplaceAll(IEnumerable<Cue> cues, string query, string replacement, bool matchCase = false, bool wholeWord = false)
+    public static int ReplaceAll(IEnumerable<Cue> cues, string query, string replacement, bool matchCase = false, bool wholeWord = false, string? language = null)
     {
         ArgumentNullException.ThrowIfNull(replacement);
-        var matches = FindAll(cues, query, matchCase, wholeWord);
+        var matches = FindAll(cues, query, matchCase, wholeWord, language);
 
         // Back to front so earlier indexes in the same cue stay valid.
         foreach (var match in matches.OrderByDescending(m => m.Index))

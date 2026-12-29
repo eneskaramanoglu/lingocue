@@ -49,10 +49,10 @@ public static class AssScriptBuilder
         var presentation = project.Presentation;
         var main = project.Style with { Name = MainStyleName };
 
-        var culture = CultureFor(track.Language);
+        var culture = LanguageCodes.CultureFor(track.Language);
         var (cues, secondCues) = ShownCues(project, track, allowBilingual);
         var secondCulture = !SubtitlePlans.AppliesTo(project, track) && SecondaryTrackFor(project, track) is { } secondaryTrack
-            ? CultureFor(secondaryTrack.Language)
+            ? LanguageCodes.CultureFor(secondaryTrack.Language)
             : culture;
         var sink = new EventSink(x, y, measurer);
         var styles = new List<SubtitleStyle>(StylesFor(main, measurer));
@@ -550,27 +550,9 @@ public static class AssScriptBuilder
             ? string.Create(CultureInfo.InvariantCulture, $@"{{\fad({Math.Max(0, inMs)},{Math.Max(0, outMs)})}}")
             : string.Empty;
 
-    /// <summary>Culture for casing a track's text; Turkish rules for <c>tr</c> (i → İ).</summary>
     /// <summary>A line in its own language (mixed tracks) is cased by that language: "this" stays "THIS", not "THİS".</summary>
     private static CultureInfo CultureOf(Cue cue, CultureInfo trackCulture)
-        => string.IsNullOrWhiteSpace(cue.Language) ? trackCulture : CultureFor(cue.Language);
-
-    internal static CultureInfo CultureFor(string? language)
-    {
-        if (string.IsNullOrWhiteSpace(language) || language.StartsWith("tr", StringComparison.OrdinalIgnoreCase))
-        {
-            return TurkishText.Culture;
-        }
-
-        try
-        {
-            return CultureInfo.GetCultureInfo(language);
-        }
-        catch (CultureNotFoundException)
-        {
-            return TurkishText.Culture;
-        }
-    }
+        => string.IsNullOrWhiteSpace(cue.Language) ? trackCulture : LanguageCodes.CultureFor(cue.Language);
 
     private static Cue Event(Cue source, string text, TimeSpan start, TimeSpan end, CueFormatData format)
         => new(source.Id, start, end, text) { Speaker = source.Speaker, Marks = source.Marks, Format = format };

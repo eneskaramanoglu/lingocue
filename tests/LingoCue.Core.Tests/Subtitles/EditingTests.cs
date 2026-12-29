@@ -199,6 +199,15 @@ public class QualityCheckTests
 
 public class TextSearchTests
 {
+    [Fact]
+    public void English_lines_are_searched_with_English_letters()
+    {
+        List<Cue> cues = [new(1, TimeSpan.Zero, TimeSpan.FromSeconds(1), "It is in ISTANBUL"), new(2, TimeSpan.Zero, TimeSpan.FromSeconds(1), "ISTANBUL") { Language = "tr" }];
+
+        TextSearch.FindAll(cues, "it", language: "en").Count.ShouldBe(1);
+        TextSearch.FindAll(cues, "istanbul", language: "en").ShouldHaveSingleItem().Cue.Id.ShouldBe(1); // the second line is Turkish: I is ı
+    }
+
     private static List<Cue> Cues(params string[] texts)
         => [.. texts.Select((t, i) => new Cue(i + 1, TimeSpan.FromSeconds(i), TimeSpan.FromSeconds(i + 1), t))];
 
