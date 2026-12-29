@@ -58,11 +58,11 @@ public sealed partial class RenderJobViewModel : ObservableObject
 
     public string StateText => State switch
     {
-        RenderJobState.Waiting => "Sırada",
-        RenderJobState.Running => Detail ?? "Çalışıyor",
-        RenderJobState.Done => "Bitti",
-        RenderJobState.Cancelled => "İptal edildi",
-        _ => "Hata: " + Detail,
+        RenderJobState.Waiting => Strings.Queued,
+        RenderJobState.Running => Detail ?? Strings.Running,
+        RenderJobState.Done => Strings.Done,
+        RenderJobState.Cancelled => Strings.Canceled,
+        _ => Strings.ErrorLabel + Detail,
     };
 
     [RelayCommand(CanExecute = nameof(IsActive))]
@@ -76,7 +76,7 @@ public sealed partial class RenderJobViewModel : ObservableObject
         Progress = p.Fraction;
         var culture = CultureInfo.GetCultureInfo("tr-TR");
         var speed = p.Speed is { } s ? string.Create(culture, $" · {s:0.0}x") : string.Empty;
-        var left = p.Remaining is { } r && p.Fraction < 1 ? $" · kalan {(r.TotalHours >= 1 ? r.ToString(@"h\:mm\:ss", culture) : r.ToString(@"m\:ss", culture))}" : string.Empty;
+        var left = p.Remaining is { } r && p.Fraction < 1 ? Strings.TimeLeft.With(r.TotalHours >= 1 ? r.ToString(@"h\:mm\:ss", culture) : r.ToString(@"m\:ss", culture)) : string.Empty;
         Detail = string.Create(culture, $"%{p.Fraction * 100:0}{speed}{left}");
     }
 }
@@ -120,7 +120,7 @@ public sealed partial class RenderQueueViewModel : ViewModelBase
 
     public bool IsBusy => ActiveCount > 0;
 
-    public string Summary => ActiveCount > 0 ? $"İşler ({ActiveCount})" : "İşler";
+    public string Summary => ActiveCount > 0 ? Strings.JobsWithCount.With(ActiveCount) : Strings.Jobs;
 
     public void Enqueue(RenderJob job)
     {
@@ -195,13 +195,13 @@ public sealed partial class RenderQueueViewModel : ViewModelBase
             await renderer.RenderAsync(job.Job.Command, job.Job.Duration, progress, job.Cancellation.Token);
             job.Progress = 1;
             job.State = RenderJobState.Done;
-            JobFinished?.Invoke(this, $"Dışa aktarıldı: {job.OutputPath}");
+            JobFinished?.Invoke(this, Strings.Exported.With(job.OutputPath));
             Exported?.Invoke(this, job.OutputPath);
         }
         catch (OperationCanceledException)
         {
             job.State = RenderJobState.Cancelled;
-            JobFinished?.Invoke(this, $"Dışa aktarma iptal edildi: {Path.GetFileName(job.OutputPath)}");
+            JobFinished?.Invoke(this, Strings.ExportCanceled.With(Path.GetFileName(job.OutputPath)));
         }
         catch (Exception ex) when (ex is RenderException or MediaToolNotFoundException or IOException or UnauthorizedAccessException)
         {
@@ -210,9 +210,9 @@ public sealed partial class RenderQueueViewModel : ViewModelBase
                 LogFailed(_logger, ex, job.OutputPath);
             }
 
-            job.Detail = ex is MediaToolNotFoundException ? "FFmpeg bulunamadı." : ex.Message;
+            job.Detail = ex is MediaToolNotFoundException ? Strings.FfmpegNotFound : ex.Message;
             job.State = RenderJobState.Failed;
-            JobFinished?.Invoke(this, $"Dışa aktarma başarısız: {Path.GetFileName(job.OutputPath)}");
+            JobFinished?.Invoke(this, Strings.ExportFailed.With(Path.GetFileName(job.OutputPath)));
         }
         finally
         {

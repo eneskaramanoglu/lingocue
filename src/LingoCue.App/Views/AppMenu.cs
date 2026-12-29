@@ -33,69 +33,69 @@ public static class AppMenu
         var editor = vm.Editor;
         IReadOnlyList<MenuEntry> themes =
         [
-            new("Sistem", vm.SetThemeCommand, Parameter: AppTheme.System),
-            new("Açık", vm.SetThemeCommand, Parameter: AppTheme.Light),
-            new("Koyu", vm.SetThemeCommand, Parameter: AppTheme.Dark),
+            new(Strings.System, vm.SetThemeCommand, Parameter: AppTheme.System),
+            new(Strings.Light, vm.SetThemeCommand, Parameter: AppTheme.Light),
+            new(Strings.Dark, vm.SetThemeCommand, Parameter: AppTheme.Dark),
         ];
 
-        MenuEntry file = new("_Dosya", Children: () =>
+        MenuEntry file = new(Strings.MenuFile, Children: () =>
         [
-            new("_Video veya Ses Aç…", vm.OpenVideoCommand, "Ctrl+O"),
-            new("_Proje Aç…", vm.OpenProjectCommand),
-            new("_Son açılanlar", Children: () => [.. vm.RecentFiles.Select(f => new MenuEntry(f.Header.Replace("_", "__", StringComparison.Ordinal), f.Open, Parameter: f.Path, Tip: f.Path))]),
+            new(Strings.MenuOpenVideo, vm.OpenVideoCommand, "Ctrl+O"),
+            new(Strings.MenuOpenProject, vm.OpenProjectCommand),
+            new(Strings.MenuRecentFiles, Children: () => [.. vm.RecentFiles.Select(f => new MenuEntry(f.Header.Replace("_", "__", StringComparison.Ordinal), f.Open, Parameter: f.Path, Tip: f.Path))]),
             MenuEntry.Separator,
-            new("_Kaydet", vm.SaveProjectCommand, "Ctrl+S"),
-            new("_Farklı Kaydet…", vm.SaveProjectAsCommand, "Ctrl+Shift+S"),
+            new(Strings.MenuSave, vm.SaveProjectCommand, "Ctrl+S"),
+            new(Strings.MenuSaveAs, vm.SaveProjectAsCommand, "Ctrl+Shift+S"),
             MenuEntry.Separator,
-            new("Altyazı _İçe Aktar…", vm.ImportSubtitleCommand, "Ctrl+I"),
-            new("_Dışa Aktar…", vm.ExportCommand, "Ctrl+E"),
+            new(Strings.MenuImport, vm.ImportSubtitleCommand, "Ctrl+I"),
+            new(Strings.MenuExport, vm.ExportCommand, "Ctrl+E"),
         ]);
 
-        MenuEntry edit = new("_Düzen", Children: () =>
+        MenuEntry edit = new(Strings.MenuEdit, Children: () =>
         [
-            new("_Geri al", undo ?? vm.UndoCommand, "Ctrl+Z"),
-            new("_Yinele", redo ?? vm.RedoCommand, mac ? "Ctrl+Shift+Z" : "Ctrl+Y"),
+            new(Strings.MenuUndo, undo ?? vm.UndoCommand, "Ctrl+Z"),
+            new(Strings.MenuRedo, redo ?? vm.RedoCommand, mac ? "Ctrl+Shift+Z" : "Ctrl+Y"),
             MenuEntry.Separator,
-            new("_Ara ya da komut…", vm.CommandBox.ToggleCommand, "Ctrl+K"),
-            new("_Bul ve değiştir…", editor?.OpenFindCommand, "Ctrl+F"),
+            new(Strings.MenuCommandBox, vm.CommandBox.ToggleCommand, "Ctrl+K"),
+            new(Strings.MenuFind, editor?.OpenFindCommand, "Ctrl+F"),
             MenuEntry.Separator,
-            new("Yeni satır", editor?.AddCueCommand, "Ctrl+Enter"),
-            new("Satırı _böl", editor?.SplitCueCommand, "Ctrl+B"),
-            new("Sonrakiyle _birleştir", editor?.MergeWithNextCommand, "Ctrl+M"),
+            new(Strings.NewLine, editor?.AddCueCommand, "Ctrl+Enter"),
+            new(Strings.MenuSplit, editor?.SplitCueCommand, "Ctrl+B"),
+            new(Strings.MenuMerge, editor?.MergeWithNextCommand, "Ctrl+M"),
             MenuEntry.Separator,
-            new("100 ms geri kaydır", editor?.NudgeBackCommand, "Alt+Left"),
-            new("100 ms ileri kaydır", editor?.NudgeForwardCommand, "Alt+Right"),
-            new("Başlangıcı oynatma konumuna al   [", editor?.SetStartToPlayheadCommand),
-            new("Bitişi oynatma konumuna al   ]", editor?.SetEndToPlayheadCommand),
+            new(Strings.MoveLineBack, editor?.NudgeBackCommand, "Alt+Left"),
+            new(Strings.MoveLineForward, editor?.NudgeForwardCommand, "Alt+Right"),
+            new(Strings.MenuSetStart, editor?.SetStartToPlayheadCommand),
+            new(Strings.MenuSetEnd, editor?.SetEndToPlayheadCommand),
         ]);
 
-        MenuEntry subtitle = new("_Altyazı", Children: () =>
+        MenuEntry subtitle = new(Strings.MenuSubtitle, Children: () =>
         [
-            new("_Transkribe Et…", vm.TranscribeCommand, "Ctrl+T"),
-            new("_Düzelt…", vm.CorrectCommand),
-            new("Çe_vir…", vm.TranslateCommand),
-            new("Başarısız satırları _yeniden dene", vm.RetryFailedLinesCommand,
-                Tip: "Yapay zekânın yanıt vermediği satırları (✕) yeniden gönderir; biten satırlar tekrar ücretlendirilmez."),
+            new(Strings.MenuTranscribe, vm.TranscribeCommand, "Ctrl+T"),
+            new(Strings.MenuCorrect, vm.CorrectCommand),
+            new(Strings.MenuTranslate, vm.TranslateCommand),
+            new(Strings.MenuRetry, vm.RetryFailedLinesCommand,
+                Tip: Strings.MenuRetryTip),
             MenuEntry.Separator,
-            new("_İzler…", vm.ManageTracksCommand),
-            new("_Sözlük ve Bağlam…", vm.EditGlossaryCommand),
-            new("S_til", vm.ShowStyleCommand),
+            new(Strings.MenuTracks, vm.ManageTracksCommand),
+            new(Strings.MenuGlossary, vm.EditGlossaryCommand),
+            new(Strings.MenuStyle, vm.ShowStyleCommand),
         ]);
 
         MenuEntry view = mac
-            ? new("_Görünüm", Children: () => themes)
-            : new("A_yarlar", Children: () => [new("_Tercihler…", vm.PreferencesCommand, "Ctrl+OemComma"), new("Te_ma", Children: () => themes)]);
+            ? new(Strings.MenuView, Children: () => themes)
+            : new(Strings.MenuSettings, Children: () => [new(Strings.MenuPreferences, vm.PreferencesCommand, "Ctrl+OemComma"), new("Te_ma", Children: () => themes)]);
 
-        MenuEntry help = new("_Yardım", Children: () =>
+        MenuEntry help = new(Strings.MenuHelp, Children: () =>
         [
-            new("_Kullanım kılavuzu", vm.OpenUserGuideCommand),
-            new("_Klavye kısayolları…", vm.OpenShortcutsCommand),
+            new(Strings.MenuGuide, vm.OpenUserGuideCommand),
+            new(Strings.MenuShortcuts, vm.OpenShortcutsCommand),
             MenuEntry.Separator,
-            .. mac ? Array.Empty<MenuEntry>() : [new("_Güncellemeleri denetle", vm.CheckForUpdatesCommand), MenuEntry.Separator],
-            new("_Tanılama paketi oluştur…", vm.CreateDiagnosticsCommand),
-            new("_Log klasörünü aç", vm.OpenLogFolderCommand),
-            new("_Hata bildir (GitHub)", vm.ReportIssueCommand),
-            .. mac ? Array.Empty<MenuEntry>() : [MenuEntry.Separator, new("LingoCue _hakkında", vm.OpenAboutCommand)],
+            .. mac ? Array.Empty<MenuEntry>() : [new(Strings.MenuUpdates, vm.CheckForUpdatesCommand), MenuEntry.Separator],
+            new(Strings.MenuDiagnostics, vm.CreateDiagnosticsCommand),
+            new(Strings.MenuLogs, vm.OpenLogFolderCommand),
+            new(Strings.MenuBug, vm.ReportIssueCommand),
+            .. mac ? Array.Empty<MenuEntry>() : [MenuEntry.Separator, new(Strings.MenuAbout, vm.OpenAboutCommand)],
         ]);
 
         return [file, edit, subtitle, view, help];
@@ -188,10 +188,10 @@ public static class AppMenu
     public static NativeMenu CreateApplicationMenu()
     {
         var menu = new NativeMenu();
-        menu.Items.Add(new NativeMenuItem("LingoCue Hakkında"));
-        menu.Items.Add(new NativeMenuItem("Güncellemeleri Denetle…"));
+        menu.Items.Add(new NativeMenuItem(Strings.MacAbout));
+        menu.Items.Add(new NativeMenuItem(Strings.MacUpdates));
         menu.Items.Add(new NativeMenuItemSeparator());
-        menu.Items.Add(new NativeMenuItem("Tercihler…") { Gesture = MacGesture("Ctrl+OemComma") });
+        menu.Items.Add(new NativeMenuItem(Strings.PreferencesEllipsis) { Gesture = MacGesture("Ctrl+OemComma") });
         return menu;
     }
 

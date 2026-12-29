@@ -1,10 +1,11 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:LingoCue.App.Resources"
         xmlns:vm="using:LingoCue.App.ViewModels"
         xmlns:tr="using:LingoCue.Transcription"
         x:Class="LingoCue.App.Views.TranscribeDialog"
         x:DataType="vm:TranscribeDialogViewModel"
-        Title="Transkribe Et"
+        Title="{x:Static s:Strings.TranscribeWindowTitle}"
         Width="560" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
 
@@ -13,21 +14,21 @@
   <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="20,18,20,4">
     <Border Classes="dlgicon"><PathIcon Data="{StaticResource IconMic}" /></Border>
     <StackPanel Grid.Column="1" Spacing="2">
-      <TextBlock Text="Transkribe et" Classes="h1" />
-      <TextBlock Text="Konuşma kelime zamanlarıyla tanınır ve okunur satırlara bölünür; sonuç yeni bir “Kaynak” izi olur."
+      <TextBlock Text="{x:Static s:Strings.TranscribeTitle}" Classes="h1" />
+      <TextBlock Text="{x:Static s:Strings.TranscribeInfo}"
                  TextWrapping="Wrap" Classes="muted small" />
     </StackPanel>
   </Grid>
   <Border DockPanel.Dock="Bottom" Classes="dlgfooter">
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-      <Button Content="Vazgeç" IsCancel="True" Click="OnCancel" MinWidth="90" />
-      <Button Content="Başlat" Classes="accent" IsDefault="True" IsEnabled="{Binding CanStart}" Click="OnStart" MinWidth="90" />
+      <Button Content="{x:Static s:Strings.Cancel}" IsCancel="True" Click="OnCancel" MinWidth="90" />
+      <Button Content="{x:Static s:Strings.Start}" Classes="accent" IsDefault="True" IsEnabled="{Binding CanStart}" Click="OnStart" MinWidth="90" />
     </StackPanel>
   </Border>
   <StackPanel Margin="20,12,20,18" Spacing="12">
 
     <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
-      <TextBlock Grid.Row="0" Text="Motor" VerticalAlignment="Center" />
+      <TextBlock Grid.Row="0" Text="{x:Static s:Strings.Engine}" VerticalAlignment="Center" />
       <ComboBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch"
                 ItemsSource="{Binding Engines}" SelectedItem="{Binding SelectedEngine}">
         <ComboBox.ItemTemplate>
@@ -37,7 +38,7 @@
         </ComboBox.ItemTemplate>
       </ComboBox>
 
-      <TextBlock Grid.Row="1" Text="Model" VerticalAlignment="Center" />
+      <TextBlock Grid.Row="1" Text="{x:Static s:Strings.Model}" VerticalAlignment="Center" />
       <ComboBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch"
                 ItemsSource="{Binding Models}" SelectedItem="{Binding SelectedModel}">
         <ComboBox.ItemTemplate>
@@ -47,7 +48,7 @@
         </ComboBox.ItemTemplate>
       </ComboBox>
 
-      <TextBlock Grid.Row="2" Text="Konuşma dili" VerticalAlignment="Center" />
+      <TextBlock Grid.Row="2" Text="{x:Static s:Strings.SpokenLanguage}" VerticalAlignment="Center" />
       <ComboBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch"
                 ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" />
 
@@ -68,9 +69,9 @@
 
       <!-- Speaker separation: a local engine also needs the number of people (a ComboBox of 2–8). -->
       <StackPanel Grid.Row="4" Grid.Column="1" Spacing="4">
-        <CheckBox Content="Konuşmacıları ayır" IsChecked="{Binding Diarize}" IsEnabled="{Binding CanDiarize}" />
+        <CheckBox Content="{x:Static s:Strings.TellSpeakersApart}" IsChecked="{Binding Diarize}" IsEnabled="{Binding CanDiarize}" />
         <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding NeedsSpeakerCount}">
-          <TextBlock Text="Kişi sayısı" VerticalAlignment="Center" />
+          <TextBlock Text="{x:Static s:Strings.NumberOfSpeakers}" VerticalAlignment="Center" />
           <ComboBox ItemsSource="{Binding SpeakerCounts}" SelectedItem="{Binding SelectedSpeakerCount}" MinWidth="70" />
         </StackPanel>
         <TextBlock Text="{Binding DiarizeHint}" TextWrapping="Wrap" Classes="muted small" IsVisible="{Binding Diarize}" />
@@ -90,7 +91,7 @@
     </Border>
 
     <StackPanel IsVisible="{Binding HasCachedRun}" Spacing="4">
-      <CheckBox Content="Projedeki önceki sonucu kullan (ücretsiz, anında)" IsChecked="{Binding UseCache}" />
+      <CheckBox Content="{x:Static s:Strings.UseCachedResult}" IsChecked="{Binding UseCache}" />
       <TextBlock Text="{Binding CachedRunText}" TextWrapping="Wrap" Classes="muted" />
     </StackPanel>
 

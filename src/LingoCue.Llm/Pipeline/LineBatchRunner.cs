@@ -56,7 +56,7 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
         {
             if (Volatile.Read(ref consecutiveFailures) >= MaxConsecutiveFailures)
             {
-                MarkFailed(batch, "Model yanıt vermediği için atlandı; daha sonra yeniden deneyin.");
+                MarkFailed(batch, CoreStrings.LineSkipped);
                 return;
             }
 
@@ -88,7 +88,7 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
 
                 Interlocked.Increment(ref consecutiveFailures);
                 Interlocked.Increment(ref failedBatches);
-                MarkFailed(batch, "Model zamanında yanıt vermedi; daha sonra yeniden deneyin.");
+                MarkFailed(batch, CoreStrings.LineTimedOut);
             }
         }
 
@@ -120,8 +120,8 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
                 catch (Exception ex) when (!cancellationToken.IsCancellationRequested && (ex is LlmException { IsUnanswered: true } || IsTransient(ex)))
                 {
                     // The review is optional: keep the first drafts.
-                    LogBatchUnanswered(task.Name + " (gözden geçirme)", batch[0].Id, batch.Length, ex.Message);
-                    Report(task.Name + " (gözden geçirme)");
+                    LogBatchUnanswered(task.Name + CoreStrings.ReviewPassSuffix, batch[0].Id, batch.Length, ex.Message);
+                    Report(task.Name + CoreStrings.ReviewPassSuffix);
                     return;
                 }
 
@@ -132,7 +132,7 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
                     results[r.Id] = r with { Status = status, Note = r.Note ?? first.Note };
                 }
 
-                Report(task.Name + " (gözden geçirme)");
+                Report(task.Name + CoreStrings.ReviewPassSuffix);
             }, cancellationToken);
         }
 
@@ -164,15 +164,15 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
                     foreach (var r in outcome.Results.Where(r => r.Status is LineStatus.Changed or LineStatus.NeedsReview))
                     {
                         var before = results[r.Id];
-                        results[r.Id] = before with { Text = r.Text, Status = before.Status == LineStatus.Unchanged ? LineStatus.Changed : before.Status, Note = "Okuma hızı için kısaltıldı" };
+                        results[r.Id] = before with { Text = r.Text, Status = before.Status == LineStatus.Unchanged ? LineStatus.Changed : before.Status, Note = CoreStrings.ShortenedForSpeed };
                     }
                 }
             }
 
-            Report("Kısaltma");
+            Report(CoreStrings.Shortening);
         }
 
-        var ordered = lines.Select(l => results.TryGetValue(l.Id, out var r) ? r : new LineResult(l.Id, l.Text, LineStatus.Failed, "İşlenemedi")).ToList();
+        var ordered = lines.Select(l => results.TryGetValue(l.Id, out var r) ? r : new LineResult(l.Id, l.Text, LineStatus.Failed, CoreStrings.NotProcessed)).ToList();
         var changed = ordered.Count(r => r.Status is LineStatus.Changed or LineStatus.NeedsReview);
         var totals = usage.Value;
         LogFinished(task.Name, ordered.Count, changed, failedBatches, totals.InputTokens, totals.OutputTokens);
@@ -320,7 +320,7 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
         var results = batch.Select(l =>
             lastParsed is not null && lastParsed.TryGetValue(l.Id, out var text) && task.Validate(l, Normalize(text, context, options), context, options) is null
                 ? Accept(task, l, Normalize(text, context, options), options)
-                : new LineResult(l.Id, l.Text, LineStatus.Failed, "Model geçerli bir yanıt vermedi; orijinal metin korundu.")).ToList();
+                : new LineResult(l.Id, l.Text, LineStatus.Failed, CoreStrings.NoValidAnswer)).ToList();
         return new BatchOutcome(results, Failed: true);
     }
 
@@ -357,7 +357,7 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
         }
 
         return task.NeedsReview(source, output, options)
-            ? new LineResult(source.Id, output, LineStatus.NeedsReview, "Büyük değişiklik; gözden geçirin.")
+            ? new LineResult(source.Id, output, LineStatus.NeedsReview, CoreStrings.LargeChange)
             : new LineResult(source.Id, output, LineStatus.Changed);
     }
 

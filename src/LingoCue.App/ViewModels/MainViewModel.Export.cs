@@ -58,7 +58,7 @@ public partial class MainViewModel
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             LogFailed(ex, path);
-            ErrorText = $"Proje kaydedilemedi: {ex.Message}";
+            ErrorText = Strings.ProjectNotSaved.With(ex.Message);
             return false;
         }
 
@@ -69,7 +69,7 @@ public partial class MainViewModel
         _history.MarkSaved(Project!);
         IsDirty = false;
         OnPropertyChanged(nameof(DocumentName));
-        StatusText = $"Kaydedildi: {path}";
+        StatusText = Strings.SavedAs.With(path);
         RememberRecent(path);
         return true;
     }
@@ -107,7 +107,7 @@ public partial class MainViewModel
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
             LogFailed(ex, ProjectPath ?? project.VideoPath ?? "export");
-            ErrorText = $"Dışa aktarılamadı: {ex.Message}";
+            ErrorText = Strings.NotExported.With(ex.Message);
         }
     }
 
@@ -129,7 +129,7 @@ public partial class MainViewModel
             singlePath = path;
             folder = Path.GetDirectoryName(path)!;
         }
-        else if (await _files!.PickFolderAsync("Altyazı dosyalarının klasörü") is { } picked)
+        else if (await _files!.PickFolderAsync(Strings.SubtitleFilesFolder) is { } picked)
         {
             folder = picked;
         }
@@ -152,8 +152,8 @@ public partial class MainViewModel
         }
 
         StatusText = written.Count == 1
-            ? $"Dışa aktarıldı ({format.Name}): {written[0]}"
-            : $"{written.Count} altyazı dosyası dışa aktarıldı ({format.Name}): {folder}";
+            ? Strings.ExportedOne.With(format.Name, written[0])
+            : Strings.ExportedFiles.With(written.Count, format.Name, folder);
         SuggestAfterExport(written[^1]);
     }
 
@@ -168,7 +168,7 @@ public partial class MainViewModel
         var overlay = choice.Kind == ExportKind.Overlay;
         var extension = overlay || (burnIn && choice.VideoFormat == VideoFormat.ProRes422Hq) ? ".mov"
             : burnIn || choice.Container == SoftSubContainer.Mp4 ? ".mp4" : ".mkv";
-        var suffix = overlay ? "altyazi-katmani" : burnIn ? "altyazili" : "altyazi-izli";
+        var suffix = overlay ? Strings.FileSuffixOverlay : burnIn ? Strings.FileSuffixBurnIn : Strings.FileSuffixSoftSubtitles;
         if (await _files!.SaveVideoAsync($"{ExportBaseName()}.{suffix}", extension) is not { } output)
         {
             return;
@@ -182,7 +182,7 @@ public partial class MainViewModel
             ? await ExportJobs.PrepareBurnInAsync(project, choice.Tracks[0], media, output, choice.Encoder, choice.Quality, fonts, jobsRoot, Measurer(), choice.VideoFormat)
             : await ExportJobs.PrepareSoftSubAsync(project, choice.Tracks, media, output, choice.Container, fonts, jobsRoot, Measurer());
         RenderQueue.Enqueue(job);
-        StatusText = $"Kuyruğa eklendi: {Path.GetFileName(output)} — ilerlemeyi sağ alttaki İşler'den izleyebilirsiniz.";
+        StatusText = Strings.AddedToQueue.With(Path.GetFileName(output));
     }
 
     /// <summary>Before the window closes: running exports and unsaved changes. False keeps the window open.</summary>
@@ -190,7 +190,7 @@ public partial class MainViewModel
     {
         if (RenderQueue is { IsBusy: true } queue && _dialogs is not null)
         {
-            if (!await _dialogs.ConfirmAsync("Dışa aktarma sürüyor", $"{queue.ActiveCount} dışa aktarma işi bitmedi. Kapatırsanız iptal edilecek.", "İptal et ve kapat"))
+            if (!await _dialogs.ConfirmAsync(Strings.ExportRunningTitle, Strings.ExportsRunning.With(queue.ActiveCount), Strings.CancelAndClose))
             {
                 return false;
             }

@@ -37,55 +37,55 @@ public interface IFilePickerService
 
 internal sealed class FilePickerService : IFilePickerService
 {
-    private static readonly FilePickerFileType s_video = new("Video veya ses")
+    private static readonly FilePickerFileType s_video = new(Strings.VideoOrAudio)
     {
         Patterns = [.. SupportedMedia.MediaExtensions.Select(e => "*" + e)],
         AppleUniformTypeIdentifiers = ["public.movie", "public.audio"],
         MimeTypes = ["video/*", "audio/*"],
     };
 
-    private static readonly FilePickerFileType s_project = new("LingoCue projesi")
+    private static readonly FilePickerFileType s_project = new(Strings.LingoCueProject)
     {
         Patterns = ["*" + AppInfo.ProjectFileExtension],
         AppleUniformTypeIdentifiers = ["public.json", "public.data"],
     };
 
-    private static readonly FilePickerFileType s_subtitles = new("Altyazı (SRT, VTT, ASS)")
+    private static readonly FilePickerFileType s_subtitles = new(Strings.SubtitlesSRTVTTASS)
     {
         Patterns = [.. SubtitleFormats.AllExtensions.Select(e => "*" + e)],
         AppleUniformTypeIdentifiers = ["public.text", "public.data"],
     };
 
-    private static readonly FilePickerFileType s_template = new("LingoCue stil şablonu (JSON)")
+    private static readonly FilePickerFileType s_template = new(Strings.LingoCueStyleTemplateJSON)
     {
         Patterns = ["*.json"],
         AppleUniformTypeIdentifiers = ["public.json"],
         MimeTypes = ["application/json"],
     };
 
-    private static readonly FilePickerFileType s_font = new("Font (TTF, OTF)")
+    private static readonly FilePickerFileType s_font = new(Strings.FontTTFOTF)
     {
         Patterns = ["*.ttf", "*.otf", "*.ttc"],
         AppleUniformTypeIdentifiers = ["public.truetype-ttf-font", "public.opentype-font", "public.font"],
     };
 
-    public Task<string?> PickVideoAsync() => OpenAsync("Video veya ses aç", s_video);
+    public Task<string?> PickVideoAsync() => OpenAsync(Strings.OpenVideoOrAudio, s_video);
 
-    public Task<string?> PickStyleTemplateAsync() => OpenAsync("Stil şablonu içe aktar", s_template);
+    public Task<string?> PickStyleTemplateAsync() => OpenAsync(Strings.ImportAStyleTemplate, s_template);
 
     public Task<string?> SaveStyleTemplateAsync(string suggestedName)
-        => SaveAsync("Stil şablonunu dışa aktar", suggestedName, ".json", s_template);
+        => SaveAsync(Strings.ExportTheStyleTemplate, suggestedName, ".json", s_template);
 
-    public Task<string?> PickFontAsync() => OpenAsync("Font dosyası ekle", s_font);
+    public Task<string?> PickFontAsync() => OpenAsync(Strings.AddAFontFile, s_font);
 
     public Task<string?> SaveVideoAsync(string suggestedName, string extension)
     {
-        var type = new FilePickerFileType(extension switch { ".mkv" => "Matroska video (MKV)", ".mov" => "QuickTime video (MOV)", _ => "MP4 video" })
+        var type = new FilePickerFileType(extension switch { ".mkv" => Strings.MatroskaVideoMKV, ".mov" => "QuickTime video (MOV)", _ => "MP4 video" })
         {
             Patterns = ["*" + extension],
             AppleUniformTypeIdentifiers = [extension switch { ".mkv" => "public.movie", ".mov" => "com.apple.quicktime-movie", _ => "public.mpeg-4" }],
         };
-        return SaveAsync("Videoyu dışa aktar", suggestedName, extension, type);
+        return SaveAsync(Strings.ExportTheVideo, suggestedName, extension, type);
     }
 
     public async Task<string?> PickFolderAsync(string title)
@@ -99,12 +99,12 @@ internal sealed class FilePickerService : IFilePickerService
         return folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
     }
 
-    public Task<string?> PickProjectAsync() => OpenAsync("Proje aç", s_project);
+    public Task<string?> PickProjectAsync() => OpenAsync(Strings.OpenProject, s_project);
 
-    public Task<string?> PickSubtitleAsync() => OpenAsync("Altyazı içe aktar", s_subtitles);
+    public Task<string?> PickSubtitleAsync() => OpenAsync(Strings.ImportSubtitles, s_subtitles);
 
     public Task<string?> SaveProjectAsync(string suggestedName)
-        => SaveAsync("Projeyi kaydet", suggestedName, AppInfo.ProjectFileExtension, s_project);
+        => SaveAsync(Strings.SaveTheProject, suggestedName, AppInfo.ProjectFileExtension, s_project);
 
     public Task<string?> SaveSubtitleAsync(ISubtitleFormat format, string suggestedName)
     {
@@ -115,7 +115,7 @@ internal sealed class FilePickerService : IFilePickerService
             Patterns = ["*" + extension],
             AppleUniformTypeIdentifiers = ["public.text"],
         };
-        return SaveAsync("Altyazıyı dışa aktar", suggestedName, extension, type);
+        return SaveAsync(Strings.ExportTheSubtitles, suggestedName, extension, type);
     }
 
     private static async Task<string?> OpenAsync(string title, FilePickerFileType type)

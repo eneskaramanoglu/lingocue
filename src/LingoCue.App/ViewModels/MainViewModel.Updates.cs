@@ -39,9 +39,9 @@ public partial class MainViewModel
     public string? UpdateText => Update switch
     {
         null => null,
-        _ when IsUpdateReady => $"LingoCue {Update.Version} indirildi; uygulama yeniden başlatılınca kurulur.",
-        { CanInstallInPlace: true } => $"LingoCue {Update.Version} indiriliyor… %{UpdateDownloadPercent ?? 0}",
-        _ => $"LingoCue {Update.Version} çıktı (şu an {_updates?.CurrentVersion}). Yeni sürümü sürüm sayfasından indirebilirsiniz.",
+        _ when IsUpdateReady => Strings.UpdateDownloaded.With(Update.Version),
+        { CanInstallInPlace: true } => Strings.UpdateDownloading.With(Update.Version, UpdateDownloadPercent ?? 0),
+        _ => Strings.UpdateAvailable.With(Update.Version, _updates?.CurrentVersion),
     };
 
     /// <summary>Called once the main window is shown; never throws.</summary>
@@ -86,7 +86,7 @@ public partial class MainViewModel
             {
                 if (manual && _dialogs is not null)
                 {
-                    await _dialogs.ShowMessageAsync("Güncel", $"En güncel sürümü kullanıyorsunuz (LingoCue {_updates.CurrentVersion}).");
+                    await _dialogs.ShowMessageAsync(Strings.UpToDate, Strings.UsingLatestVersion.With(_updates.CurrentVersion));
                 }
 
                 return;
@@ -111,7 +111,7 @@ public partial class MainViewModel
 
             if (manual && _dialogs is not null)
             {
-                await _dialogs.ShowMessageAsync("Güncelleme denetlenemedi", $"GitHub'a ulaşılamadı: {ex.Message}");
+                await _dialogs.ShowMessageAsync(Strings.UpdateCheckFailed, Strings.GitHubNotReached.With(ex.Message));
             }
         }
         finally

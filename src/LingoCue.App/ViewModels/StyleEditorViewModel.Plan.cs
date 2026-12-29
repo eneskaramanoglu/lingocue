@@ -72,8 +72,8 @@ public sealed partial class StyleEditorViewModel
     public Func<Task>? FillPlanTranslations { get; set; }
 
     public string PlanInfo => _activeTrack?.Kind == TrackKind.Translation
-        ? "Plan, kaynak veya düzeltilmiş izde uygulanır; şu an bir çeviri izi seçili."
-        : "Her konuşma dili için üstte ve altta ne gösterileceğini seçin. Alt satır ikinci dil stilini kullanır. Plan açıkken \"İki dilli\" ayarı kullanılmaz.";
+        ? Strings.PlanNeedsSourceTrack
+        : Strings.PlanHelp;
 
     [RelayCommand(CanExecute = nameof(HasPlanMissing))]
     private async Task FillPlanTranslationsAsync()
@@ -109,10 +109,10 @@ public sealed partial class StyleEditorViewModel
         foreach (var language in spoken)
         {
             var translations = targets.Where(t => t != language)
-                .Select(t => new PlanChoice(PlanLine.TranslationTo(t), $"{LanguageName(t)} çeviri"))
+                .Select(t => new PlanChoice(PlanLine.TranslationTo(t), Strings.TranslationInto.With(LanguageName(t))))
                 .ToList();
-            List<PlanChoice> top = [new(PlanLine.None, "Gösterme"), new(PlanLine.Original, "Orijinal (konuşulan)"), .. translations];
-            List<PlanChoice> bottom = [new(PlanLine.None, "Yok"), new(PlanLine.Original, "Orijinal (konuşulan)"), .. translations];
+            List<PlanChoice> top = [new(PlanLine.None, Strings.DoNotShow), new(PlanLine.Original, Strings.OriginalSpoken), .. translations];
+            List<PlanChoice> bottom = [new(PlanLine.None, Strings.None), new(PlanLine.Original, Strings.OriginalSpoken), .. translations];
             PlanRows.Add(new PlanRuleRow(language, top, bottom, plan.RuleFor(language), OnPlanRowChanged));
         }
 
@@ -165,21 +165,21 @@ public sealed partial class StyleEditorViewModel
         PlanMissingText = missing.Count == 0
             ? null
             : string.Join("\n", missing.Select(m =>
-                $"{LanguageName(m.SpokenLanguage)} satırlar için {LanguageName(m.TargetLanguage).ToLower(TurkishText.Culture)} çeviri yok ({m.SourceCueIds.Count} satır)."));
+                Strings.PlanMissing.With(LanguageName(m.SpokenLanguage), LanguageName(m.TargetLanguage).ToLower(TurkishText.Culture), m.SourceCueIds.Count)));
     }
 
     private static string LanguageName(string code) => code switch
     {
-        "tr" => "Türkçe",
-        "en" => "İngilizce",
-        "ko" => "Korece",
-        "de" => "Almanca",
-        "fr" => "Fransızca",
-        "es" => "İspanyolca",
-        "ar" => "Arapça",
-        "ru" => "Rusça",
-        "ja" => "Japonca",
-        "it" => "İtalyanca",
+        "tr" => Strings.Turkish,
+        "en" => Strings.English,
+        "ko" => Strings.Korean,
+        "de" => Strings.German,
+        "fr" => Strings.French,
+        "es" => Strings.Spanish,
+        "ar" => Strings.Arabic,
+        "ru" => Strings.Russian,
+        "ja" => Strings.Japanese,
+        "it" => Strings.Italian,
         _ => LanguageCodes.DisplayName(code),
     };
 }

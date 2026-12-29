@@ -72,7 +72,7 @@ public sealed class ModelResolver
         var picked = settings.UseQualityModel ? ModelCatalog.PickQuality(models) : ModelCatalog.PickFast(models);
         return picked?.Id ?? throw new LlmException("No suitable model found in the provider's model list.")
         {
-            Remedy = "Ayarlar → LLM bölümünden bir model seçin.",
+            Remedy = CoreStrings.ChooseModel,
         };
     }
 
@@ -86,7 +86,7 @@ public sealed class ModelResolver
                 ? settings.LocalModel
                 : throw new LlmException($"Local model {settings.LocalModel} is not installed.")
                 {
-                    Remedy = $"\"{settings.LocalModel}\" Ollama'da yok. Terminalde indirin: ollama pull {settings.LocalModel} ya da Tercihler'den başka bir yerel model seçin.",
+                    Remedy = CoreStrings.LocalModelMissing.With(settings.LocalModel),
                 };
         }
 
@@ -95,11 +95,11 @@ public sealed class ModelResolver
             1 => models[0].Id,
             0 => throw new LlmException("No local model installed.")
             {
-                Remedy = "Ollama'da indirilmiş model yok. Terminalde bir model indirin (ör. ollama pull gemma3:12b) ve Tercihler'den seçin.",
+                Remedy = CoreStrings.NoLocalModel,
             },
             _ => throw new LlmException("Several local models; none chosen.")
             {
-                Remedy = "Tercihler → Dil modeli bölümünden hangi yerel modelin kullanılacağını seçin.",
+                Remedy = CoreStrings.ChooseLocalModel,
             },
         };
     }

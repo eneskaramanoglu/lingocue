@@ -25,7 +25,7 @@ public static class AsrTracks
         var doubtful = AsrReview.FlagDoubtful(cues) + AsrReview.FlagOverlaps(cues, run.Overlaps);
         var track = new SubtitleTrack
         {
-            Name = $"Kaynak · {engineName.Split(' ')[0]} {run.Model}",
+            Name = CoreStrings.SourceTrackName.With(engineName.Split(' ')[0], run.Model),
             Language = language,
             Kind = TrackKind.Source,
             Cues = [.. cues],

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EmptyLine" xml:space="preserve">
+    <value>Boş satır</value>
+  </data>
+  <data name="LineLongerThanCharacters" xml:space="preserve">
+    <value>Satır {0} karakterden uzun</value>
+  </data>
+  <data name="MoreThanLines" xml:space="preserve">
+    <value>{0} satırdan fazla</value>
+  </data>
+  <data name="ShorterThan" xml:space="preserve">
+    <value>{0:0.0} sn'den kısa</value>
+  </data>
+  <data name="LongerThan" xml:space="preserve">
+    <value>{0:0} sn'den uzun</value>
+  </data>
+  <data name="LocalOllama" xml:space="preserve">
+    <value>Yerel (Ollama)</value>
+  </data>
+  <data name="Correction" xml:space="preserve">
+    <value>Düzeltme</value>
+  </data>
+  <data name="Translation" xml:space="preserve">
+    <value>Çeviri</value>
+  </data>
+  <data name="TranslationTrackName" xml:space="preserve">
+    <value>Çeviri · {0}</value>
+  </data>
+  <data name="Corrected" xml:space="preserve">
+    <value>Düzeltilmiş</value>
+  </data>
+  <data name="Subtitles" xml:space="preserve">
+    <value>Altyazı</value>
+  </data>
+  <data name="SharedMemory" xml:space="preserve">
+    <value>{0} · {1} GB ortak bellek</value>
+  </data>
+  <data name="GraphicsCard" xml:space="preserve">
+    <value>Ekran kartı</value>
+  </data>
+  <data name="NoGraphicsCard" xml:space="preserve">
+    <value>Ayrı ekran kartı bulunamadı (işlemci kullanılır)</value>
+  </data>
+  <data name="TemplateYouTube" xml:space="preserve">
+    <value>YouTube klasik</value>
+  </data>
+  <data name="NetflixStyle" xml:space="preserve">
+    <value>Netflix tarzı</value>
+  </data>
+  <data name="TemplateShorts" xml:space="preserve">
+    <value>Shorts / Reels (9:16)</value>
+  </data>
+  <data name="TemplateDocumentary" xml:space="preserve">
+    <value>Belgesel</value>
+  </data>
+  <data name="NewsBand" xml:space="preserve">
+    <value>Haber şeridi</value>
+  </data>
+  <data name="CopySuffix" xml:space="preserve">
+    <value> (kopya)</value>
+  </data>
+  <data name="SourceTrackName" xml:space="preserve">
+    <value>Kaynak · {0} {1}</value>
+  </data>
+  <data name="ReadingSpeedError" xml:space="preserve">
+    <value>Okuma hızı çok yüksek ({0:0.0} CPS &gt; {1})</value>
+  </data>
+  <data name="ReadingSpeedWarning" xml:space="preserve">
+    <value>Okuma hızı yüksek ({0:0.0} CPS &gt; {1})</value>
+  </data>
+  <data name="OverlapsNextLine" xml:space="preserve">
+    <value>Sonraki satırla {0:0} ms çakışıyor</value>
+  </data>
+  <data name="GapTooShort" xml:space="preserve">
+    <value>Sonraki satırla arası çok kısa ({0:0} ms)</value>
+  </data>
+  <data name="JobBurnIn" xml:space="preserve">
+    <value>Gömülü video · {0}</value>
+  </data>
+  <data name="JobOverlay" xml:space="preserve">
+    <value>Altyazı katmanı · {0}</value>
+  </data>
+  <data name="JobSoftSubtitles" xml:space="preserve">
+    <value>Altyazılı video · {0}</value>
+  </data>
+  <data name="HdrWarning" xml:space="preserve">
+    <value>Kaynak video HDR/10-bit. Çıktı 8-bit SDR H.264 olur; renkler biraz soluk görünebilir.</value>
+  </data>
+  <data name="NvidiaDriverTooOld" xml:space="preserve">
+    <value>NVIDIA sürücüsü eski: NVENC için en az {0} sürümü gerekiyor. Sürücüyü güncelleyin (nvidia.com/drivers veya GeForce Experience).</value>
+  </data>
+  <data name="HardwareEncoderFailed" xml:space="preserve">
+    <value>Donanım kodlayıcı açılamadı; CPU (x264) kullanılacak.</value>
+  </data>
+  <data name="SpeakerNumber" xml:space="preserve">
+    <value>Konuşmacı {0}</value>
+  </data>
+  <data name="GeminiKeyInvalid" xml:space="preserve">
+    <value>Gemini API anahtarı geçersiz. Ayarlar'dan doğru anahtarı girin.</value>
+  </data>
+  <data name="GeminiKeyRefused" xml:space="preserve">
+    <value>Gemini API anahtarı geçersiz ya da bu model için yetkisiz. Ayarlar'dan anahtarı kontrol edin.</value>
+  </data>
+  <data name="GeminiQuota" xml:space="preserve">
+    <value>Gemini kotası doldu. Biraz bekleyip tekrar deneyin veya Google AI Studio'da kotanızı kontrol edin.</value>
+  </data>
+  <data name="GeminiUnavailable" xml:space="preserve">
+    <value>Gemini hizmetinde geçici bir sorun var. Birazdan tekrar deneyin.</value>
+  </data>
+  <data name="GeminiEngineName" xml:space="preserve">
+    <value>Gemini 3.5 Transcribe (bulut)</value>
+  </data>
+  <data name="GeminiEngineInfo" xml:space="preserve">
+    <value>Bulut; kelime zaman damgası ve konuşmacı ayrımı. ~0,005 $/dk.</value>
+  </data>
+  <data name="NoGeminiKeyEntered" xml:space="preserve">
+    <value>Gemini API anahtarı girilmemiş.</value>
+  </data>
+  <data name="EnterGeminiKeyWithSource" xml:space="preserve">
+    <value>Ayarlar → API anahtarları bölümünden Gemini anahtarınızı girin (Google AI Studio'dan alınır).</value>
+  </data>
+  <data name="EnterGeminiKey" xml:space="preserve">
+    <value>Ayarlar → API anahtarları bölümünden Gemini anahtarınızı girin.</value>
+  </data>
+  <data name="AudioPart" xml:space="preserve">
+    <value>Parça {0}/{1}</value>
+  </data>
+  <data name="DownloadDamaged" xml:space="preserve">
+    <value>İndirme bozuk geldi; tekrar deneyin. Sorun sürerse internet bağlantınızı veya proxy ayarlarınızı kontrol edin.</value>
+  </data>
+  <data name="WhisperLargeInfo" xml:space="preserve">
+    <value>Türkçe için önerilen; tam modele çok yakın. ~1,1 GB, 4 GB GPU'ya sığar.</value>
+  </data>
+  <data name="WhisperLargeFullName" xml:space="preserve">
+    <value>large-v3 (tam)</value>
+  </data>
+  <data name="WhisperLargeFullInfo" xml:space="preserve">
+    <value>Sıkıştırılmamış model; en yüksek isabet. ~3,1 GB, 6 GB ve üstü GPU ister.</value>
+  </data>
+  <data name="WhisperTurboInfo" xml:space="preserve">
+    <value>Yaklaşık 3-4 kat hızlı, Türkçede biraz daha az isabetli. ~0,6 GB; GPU'suz bilgisayarlar için.</value>
+  </data>
+  <data name="WhisperEngineName" xml:space="preserve">
+    <value>Whisper (yerel)</value>
+  </data>
+  <data name="NeuralEngineEncoder" xml:space="preserve">
+    <value>Neural Engine kodlayıcısı (~1,2 GB, bir kez)</value>
+  </data>
+  <data name="PreparingNeuralEngine" xml:space="preserve">
+    <value>Neural Engine hazırlanıyor (ilk seferde birkaç dakika sürebilir)</value>
+  </data>
+  <data name="WhisperModelNotLoaded" xml:space="preserve">
+    <value>Model yüklenemedi. GPU belleği yetmiyor olabilir: daha küçük 'large-v3-turbo' modelini deneyin. Sorun sürerse ekran kartı sürücünüzü güncelleyin.</value>
+  </data>
+  <data name="DetectingLanguage" xml:space="preserve">
+    <value>Dil algılanıyor ({0}/{1})</value>
+  </data>
+  <data name="CudaHint" xml:space="preserve">
+    <value> — NVIDIA CUDA için CUDA Toolkit 13 kurulabilir (daha hızlı)</value>
+  </data>
+  <data name="LineSkipped" xml:space="preserve">
+    <value>Model yanıt vermediği için atlandı; daha sonra yeniden deneyin.</value>
+  </data>
+  <data name="LineTimedOut" xml:space="preserve">
+    <value>Model zamanında yanıt vermedi; daha sonra yeniden deneyin.</value>
+  </data>
+  <data name="ReviewPassSuffix" xml:space="preserve">
+    <value> (gözden geçirme)</value>
+  </data>
+  <data name="ShortenedForSpeed" xml:space="preserve">
+    <value>Okuma hızı için kısaltıldı</value>
+  </data>
+  <data name="Shortening" xml:space="preserve">
+    <value>Kısaltma</value>
+  </data>
+  <data name="NotProcessed" xml:space="preserve">
+    <value>İşlenemedi</value>
+  </data>
+  <data name="NoValidAnswer" xml:space="preserve">
+    <value>Model geçerli bir yanıt vermedi; orijinal metin korundu.</value>
+  </data>
+  <data name="LargeChange" xml:space="preserve">
+    <value>Büyük değişiklik; gözden geçirin.</value>
+  </data>
+  <data name="ModelTimedOut" xml:space="preserve">
+    <value>Dil modeli zamanında yanıt vermedi; Google şu an yoğun olabilir. Birkaç dakika sonra tekrar deneyin ya da Tercihler'den başka bir model seçin.</value>
+  </data>
+  <data name="ChooseModel" xml:space="preserve">
+    <value>Ayarlar → LLM bölümünden bir model seçin.</value>
+  </data>
+  <data name="LocalModelMissing" xml:space="preserve">
+    <value>"{0}" Ollama'da yok. Terminalde indirin: ollama pull {0} ya da Tercihler'den başka bir yerel model seçin.</value>
+  </data>
+  <data name="NoLocalModel" xml:space="preserve">
+    <value>Ollama'da indirilmiş model yok. Terminalde bir model indirin (ör. ollama pull gemma3:12b) ve Tercihler'den seçin.</value>
+  </data>
+  <data name="ChooseLocalModel" xml:space="preserve">
+    <value>Tercihler → Dil modeli bölümünden hangi yerel modelin kullanılacağını seçin.</value>
+  </data>
+  <data name="OllamaNotRunning" xml:space="preserve">
+    <value>Yerel model için Ollama çalışmıyor. Kurun (Windows: winget install Ollama.Ollama, macOS: brew install ollama), uygulamayı açın ve bir model indirin (ör. ollama pull gemma3:12b). Adres Tercihler'deki ile aynı olmalı.</value>
+  </data>
+  <data name="OllamaModelMissing" xml:space="preserve">
+    <value>"{0}" modeli Ollama'da yok. Terminalde indirin: ollama pull {0}</value>
+  </data>
+  <data name="WorkingOutContext" xml:space="preserve">
+    <value>Bağlam çıkarılıyor</value>
+  </data>
+</root>

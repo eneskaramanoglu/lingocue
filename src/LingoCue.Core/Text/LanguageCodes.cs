@@ -60,7 +60,7 @@ public static class LanguageCodes
         "ja" => "日本語",
         "it" => "Italiano",
         "az" => "Azərbaycanca",
-        null or "" => "Altyazı",
+        null or "" => CoreStrings.Subtitles,
         var other => other,
     };
 }

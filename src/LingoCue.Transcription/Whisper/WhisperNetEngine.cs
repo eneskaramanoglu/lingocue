@@ -65,7 +65,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
 
     public string Id => "whisper";
 
-    public string DisplayName => "Whisper (yerel)";
+    public string DisplayName => CoreStrings.WhisperEngineName;
 
     public bool IsCloud => false;
 
@@ -103,7 +103,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
                 if (request.UseNeuralEngine)
                 {
                     await CoreMlEncoder.EnsureAsync(ModelDirectory, request.ModelId, _downloader,
-                        Scale(progress, TranscriptionStage.DownloadingModel, 0, 0.2, "Neural Engine kodlayıcısı (~1,2 GB, bir kez)"), cancellationToken);
+                        Scale(progress, TranscriptionStage.DownloadingModel, 0, 0.2, CoreStrings.NeuralEngineEncoder), cancellationToken);
                 }
                 else
                 {
@@ -118,7 +118,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
             var speech = await DetectSpeechAsync(vadPath, wav, cancellationToken);
             // Core ML compiles the encoder for this Mac on its first use; that can take minutes.
             progress?.Report(new(TranscriptionStage.Recognizing, 0.32,
-                request.UseNeuralEngine && _platform.Platform == OsPlatform.MacOS ? "Neural Engine hazırlanıyor (ilk seferde birkaç dakika sürebilir)" : null));
+                request.UseNeuralEngine && _platform.Platform == OsPlatform.MacOS ? CoreStrings.PreparingNeuralEngine : null));
 
             // whisper.cpp picks its backend while the model and state load; its log says which one.
             var nativeLog = new List<string>();
@@ -216,8 +216,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
         {
             throw new TranscriptionException($"Whisper could not run: {ex.Message}", ex)
             {
-                Remedy = "Model yüklenemedi. GPU belleği yetmiyor olabilir: daha küçük 'large-v3-turbo' modelini deneyin. " +
-                         "Sorun sürerse ekran kartı sürücünüzü güncelleyin.",
+                Remedy = CoreStrings.WhisperModelNotLoaded,
             };
         }
         finally
@@ -259,7 +258,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
                 var language = LanguageCodes.Primary(guess.language);
                 detectedRegions.Add(new DetectedRegion(region, candidates.Contains(language) ? language : candidates[0], candidates.Contains(language) ? guess.probability : 0));
                 LogRegion(region.Start, region.End, language, guess.probability);
-                job.Report(0.32 + (0.1 * (i + 1) / regions.Count), $"Dil algılanıyor ({i + 1}/{regions.Count})");
+                job.Report(0.32 + (0.1 * (i + 1) / regions.Count), CoreStrings.DetectingLanguage.With(i + 1, regions.Count));
             }
         }
         finally
@@ -559,7 +558,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
         if (_platform.Platform == OsPlatform.Windows && loaded is not (RuntimeLibrary.Cuda or RuntimeLibrary.Cuda12) &&
             File.Exists(Path.Combine(Environment.SystemDirectory, "nvcuda.dll")))
         {
-            text += " — NVIDIA CUDA için CUDA Toolkit 13 kurulabilir (daha hızlı)";
+            text += CoreStrings.CudaHint;
         }
 
         return text;

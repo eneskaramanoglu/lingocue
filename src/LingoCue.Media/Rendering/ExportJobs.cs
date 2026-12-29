@@ -31,7 +31,7 @@ public static class ExportJobs
         CopyFonts(projectFontDirectory, Path.Combine(work, FfmpegCommands.FontsFolderName));
 
         var command = FfmpegCommands.BurnIn(new BurnInRequest(media.FilePath, outputPath, media, work, encoder, quality, format));
-        return new RenderJob($"Gömülü video · {Path.GetFileName(outputPath)}", command, media.Duration, work, Warnings(media));
+        return new RenderJob(CoreStrings.JobBurnIn.With(Path.GetFileName(outputPath)), command, media.Duration, work, Warnings(media));
     }
 
     /// <summary>
@@ -57,7 +57,7 @@ public static class ExportJobs
         CopyFonts(projectFontDirectory, Path.Combine(work, FfmpegCommands.FontsFolderName));
 
         var command = FfmpegCommands.Overlay(new OverlayRequest(outputPath, video.DisplayWidth, video.DisplayHeight, video.RateForFfmpeg, media.Duration, work, codec));
-        return new RenderJob($"Altyazı katmanı · {Path.GetFileName(outputPath)}", command, media.Duration, work, []);
+        return new RenderJob(CoreStrings.JobOverlay.With(Path.GetFileName(outputPath)), command, media.Duration, work, []);
     }
 
     /// <summary>
@@ -142,7 +142,7 @@ public static class ExportJobs
 
         var fonts = container == SoftSubContainer.Mkv ? ProjectFontFiles(projectFontDirectory) : [];
         var command = FfmpegCommands.SoftSub(new SoftSubRequest(media.FilePath, outputPath, media, container, files, work, fonts));
-        return new RenderJob($"Altyazılı video · {Path.GetFileName(outputPath)}", command, media.Duration, work, []);
+        return new RenderJob(CoreStrings.JobSoftSubtitles.With(Path.GetFileName(outputPath)), command, media.Duration, work, []);
     }
 
     /// <summary>Removes the job's work folder (best effort).</summary>
@@ -171,7 +171,7 @@ public static class ExportJobs
 
     public static IReadOnlyList<string> Warnings(MediaInfo media)
         => media.Video is { } video && (video.IsHdr || video.IsHighBitDepth)
-            ? ["Kaynak video HDR/10-bit. Çıktı 8-bit SDR H.264 olur; renkler biraz soluk görünebilir."]
+            ? [CoreStrings.HdrWarning]
             : [];
 
     private static string CreateWorkDirectory(string jobsRoot)

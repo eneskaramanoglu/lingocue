@@ -40,13 +40,13 @@ public partial class MainViewModel
         if (_toolLocator is not null)
         {
             var ffmpeg = _toolLocator.TryLocate(out _);
-            Readiness.Add(new ReadinessItem("FFmpeg", ffmpeg ? "hazır" : "eksik — LingoCue'yu yeniden kurun", ffmpeg));
+            Readiness.Add(new ReadinessItem("FFmpeg", ffmpeg ? Strings.ToolReady : Strings.ToolMissing, ffmpeg));
         }
 
         if (_keys is not null)
         {
             var key = _keys.HasGeminiKey;
-            Readiness.Add(new ReadinessItem("Gemini anahtarı", key ? "kayıtlı" : "yok — düzeltme ve çeviri için", key));
+            Readiness.Add(new ReadinessItem(Strings.GeminiKey, key ? Strings.KeySaved : Strings.NoGeminiKey, key));
         }
 
         if (_settings is not null && _engines.OfType<Transcription.Whisper.WhisperNetEngine>().FirstOrDefault() is { } whisper)
@@ -54,7 +54,7 @@ public partial class MainViewModel
             var model = _settings.Current.Transcription.WhisperModel;
             var ready = whisper.IsModelDownloaded(model);
             var size = Transcription.Whisper.WhisperModels.All.FirstOrDefault(m => m.Id == model)?.SizeBytes ?? 0;
-            Readiness.Add(new ReadinessItem("Whisper modeli", ready ? model : $"ilk transkripsiyonda iner (~{size / 1e9:0.#} GB)", ready));
+            Readiness.Add(new ReadinessItem(Strings.WhisperModel, ready ? model : Strings.ModelDownloadsLater.With(size / 1e9), ready));
         }
 
         if (_hardware is not null)
@@ -64,9 +64,9 @@ public partial class MainViewModel
             var suggested = Transcription.Whisper.WhisperModels.For(advice.Whisper);
             var current = _settings?.Current.Transcription.WhisperModel;
             var detail = HardwareAdvisor.Describe(info) + (suggested == current
-                ? " · ayarlar bu donanıma uygun"
-                : $" · önerilen Whisper modeli: {suggested} (Ayarlar → Genel → Önerilen ayarları uygula)");
-            Readiness.Add(new ReadinessItem("Donanım", detail, IsReady: true));
+                ? Strings.SettingsSuitHardware
+                : Strings.RecommendedWhisperModel.With(suggested));
+            Readiness.Add(new ReadinessItem(Strings.Hardware, detail, IsReady: true));
         }
 
         _ = AddOllamaReadinessAsync();
@@ -87,14 +87,14 @@ public partial class MainViewModel
         {
             var models = await ollama.ListModelsAsync(timeout.Token);
             ok = models.Count > 0;
-            detail = ok ? $"çalışıyor · {models.Count} model" : "çalışıyor, model indirilmemiş (ollama pull gemma3:12b)";
+            detail = ok ? Strings.OllamaRunning.With(models.Count) : Strings.OllamaWithoutModel;
         }
         catch (Exception ex) when (ex is LlmException or HttpRequestException or OperationCanceledException)
         {
             ok = false;
-            detail = "yok — isteğe bağlı: ücretsiz, çevrimdışı çeviri için";
+            detail = Strings.NoOllama;
         }
 
-        Readiness.Add(new ReadinessItem("Yerel model (Ollama)", detail, ok));
+        Readiness.Add(new ReadinessItem(Strings.LocalModelOllama, detail, ok));
     }
 }

@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:LingoCue.App.Resources"
         xmlns:views="using:LingoCue.App.Views">
 
   <!-- NumberSlider: label | slider | number. The number looks like text you can grab (left-right
@@ -20,17 +21,17 @@
             <CornerRadius x:Key="SliderThumbCornerRadius">8</CornerRadius>
           </Grid.Resources>
           <DockPanel VerticalAlignment="Center">
-            <Button Name="PART_Reset" DockPanel.Dock="Right" Classes="reset" Focusable="False" ToolTip.Tip="Varsayılana dön">
+            <Button Name="PART_Reset" DockPanel.Dock="Right" Classes="reset" Focusable="False" ToolTip.Tip="{x:Static s:Strings.BackToDefault}">
               <PathIcon Data="{DynamicResource IconUndo}" Width="11" Height="11" />
             </Button>
-            <Border Name="PART_Header" Background="Transparent" ToolTip.Tip="Çift tıkla: varsayılana dön">
+            <Border Name="PART_Header" Background="Transparent" ToolTip.Tip="{x:Static s:Strings.DoubleClickResets}">
               <TextBlock Text="{TemplateBinding Header}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12"
                          TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
             </Border>
           </DockPanel>
           <Slider Name="PART_Slider" Grid.Column="1" VerticalAlignment="Center" />
           <TextBox Name="PART_Number" Grid.Column="2" Classes="number" VerticalAlignment="Center"
-                   ToolTip.Tip="Sağa sola sürükle (Shift: ince ayar) ya da tıklayıp yaz" />
+                   ToolTip.Tip="{x:Static s:Strings.NumberSliderTip}" />
         </Grid>
       </ControlTemplate>
     </Setter>

@@ -47,7 +47,7 @@ public static class TrackOperations
         ArgumentNullException.ThrowIfNull(track);
         var copy = new SubtitleTrack
         {
-            Name = track.Name + " (kopya)",
+            Name = track.Name + CoreStrings.CopySuffix,
             Language = track.Language,
             Kind = track.Kind,
             SourceTrackId = track.SourceTrackId,

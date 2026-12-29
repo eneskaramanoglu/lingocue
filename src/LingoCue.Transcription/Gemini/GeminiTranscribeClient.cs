@@ -206,10 +206,10 @@ public sealed partial class GeminiTranscribeClient(HttpClient http, ILogger<Gemi
         {
             Remedy = status switch
             {
-                400 when message.Contains("API key", StringComparison.OrdinalIgnoreCase) => "Gemini API anahtarı geçersiz. Ayarlar'dan doğru anahtarı girin.",
-                401 or 403 => "Gemini API anahtarı geçersiz ya da bu model için yetkisiz. Ayarlar'dan anahtarı kontrol edin.",
-                429 => "Gemini kotası doldu. Biraz bekleyip tekrar deneyin veya Google AI Studio'da kotanızı kontrol edin.",
-                >= 500 => "Gemini hizmetinde geçici bir sorun var. Birazdan tekrar deneyin.",
+                400 when message.Contains("API key", StringComparison.OrdinalIgnoreCase) => CoreStrings.GeminiKeyInvalid,
+                401 or 403 => CoreStrings.GeminiKeyRefused,
+                429 => CoreStrings.GeminiQuota,
+                >= 500 => CoreStrings.GeminiUnavailable,
                 _ => null,
             },
         };

@@ -10,7 +10,7 @@ namespace LingoCue.Llm.Pipeline;
 /// </summary>
 public sealed class CorrectionTask(bool keepCircumflex = false) : LineTaskBase
 {
-    public override string Name => "Düzeltme";
+    public override string Name => CoreStrings.Correction;
 
     public override string SystemPrompt(TaskContext context)
     {
@@ -97,7 +97,7 @@ public sealed class CorrectionTask(bool keepCircumflex = false) : LineTaskBase
 /// </summary>
 public sealed class TranslationTask : LineTaskBase
 {
-    public override string Name => "Çeviri";
+    public override string Name => CoreStrings.Translation;
 
     public override string SystemPrompt(TaskContext context)
     {
@@ -182,7 +182,7 @@ public sealed class TranslationTask : LineTaskBase
 /// <summary>Shortens lines that read too fast, keeping the meaning (subtitle condensation).</summary>
 public sealed class ShortenTask : LineTaskBase
 {
-    public override string Name => "Kısaltma";
+    public override string Name => CoreStrings.Shortening;
 
     public override string SystemPrompt(TaskContext context)
     {

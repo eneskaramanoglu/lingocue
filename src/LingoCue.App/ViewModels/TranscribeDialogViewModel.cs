@@ -49,16 +49,16 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
         Engines = [.. engines];
         Languages =
         [
-            new("tr", "Türkçe"),
-            new(null, "Otomatik algıla"),
-            new("en", "İngilizce"),
-            new("de", "Almanca"),
-            new("fr", "Fransızca"),
-            new("es", "İspanyolca"),
-            new("ar", "Arapça"),
-            new("ru", "Rusça"),
-            new("ko", "Korece"),
-            new(MixedCode, "Karışık (birden çok dil)"),
+            new("tr", Strings.Turkish),
+            new(null, Strings.DetectAutomatically),
+            new("en", Strings.English),
+            new("de", Strings.German),
+            new("fr", Strings.French),
+            new("es", Strings.Spanish),
+            new("ar", Strings.Arabic),
+            new("ru", Strings.Russian),
+            new("ko", Strings.Korean),
+            new(MixedCode, Strings.MixedSeveralLanguages),
         ];
         MixedChoices = [.. Languages.Where(l => l.Code is not (null or MixedCode)).Select(l => new MixedLanguageChoice(l.Code!, l.Name))];
         foreach (var choice in MixedChoices)
@@ -120,8 +120,8 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
         : SelectedLanguage.Code;
 
     public string MixedHint => MixedChoices.Count(c => c.IsChecked) < 2
-        ? "Videoda konuşulan dilleri seçin (en az 2, en çok 3)."
-        : "Her konuşma bölümünün dili seçilen diller arasından algılanır ve satırlar dil etiketi alır. Aynı cümle içindeki dil geçişleri ayrılmaz.";
+        ? Strings.ChooseSpokenLanguages
+        : Strings.MixedLanguageHelp;
 
     [ObservableProperty]
     public partial ITranscriptionEngine? SelectedEngine { get; set; }
@@ -152,8 +152,8 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
     private int? EffectiveSpeakerCount => NeedsSpeakerCount ? SelectedSpeakerCount : null;
 
     public string DiarizeHint => SelectedEngine is { IsCloud: false }
-        ? "Kimin konuştuğu bu bilgisayarda bulunur (ilk kullanımda ~36 MB indirilir). Kişi sayısını doğru seçmek sonucu belirgin iyileştirir; aynı anda konuşulan satırlar kontrol için işaretlenir."
-        : "Konuşmacıları bulut motoru ayırır.";
+        ? Strings.DiarizationHelp
+        : Strings.CloudDiarizationHelp;
 
     [ObservableProperty]
     public partial bool UseCache { get; set; } = true;
@@ -173,7 +173,7 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
     public bool HasCachedRun => CachedRun is not null;
 
     public string CachedRunText => CachedRun is { } run
-        ? $"Bu ayarlarla {run.CreatedAt.ToLocalTime().ToString("g", s_tr)} tarihinde yapılmış sonuç projede kayıtlı ({run.Words.Count} kelime). Yeniden tanıma yapmadan kullanılabilir."
+        ? Strings.CachedResultInfo.With(run.CreatedAt.ToLocalTime().ToString("g", s_tr), run.Words.Count)
         : string.Empty;
 
     public string ModelInfo
@@ -189,13 +189,13 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
             if (SelectedEngine is WhisperNetEngine whisper && SelectedModel.SizeBytes is { } size)
             {
                 info += whisper.IsModelDownloaded(SelectedModel.Id)
-                    ? " · Model bilgisayarda yüklü."
-                    : $" · İlk kullanımda {size / 1_000_000_000d:0.0} GB indirilecek.";
+                    ? Strings.ModelInstalled
+                    : Strings.ModelToDownload.With(size / 1_000_000_000d);
             }
 
             if (SelectedEngine is GeminiTranscribeEngine)
             {
-                info += $" · Bu video için tahmini maliyet: ~{GeminiTranscribeEngine.EstimateCost(_duration).ToString("0.000", CultureInfo.InvariantCulture)} $.";
+                info += Strings.TranscriptionCost.With(GeminiTranscribeEngine.EstimateCost(_duration).ToString("0.000", CultureInfo.InvariantCulture));
             }
 
             return info;
@@ -260,7 +260,7 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
                 Engines.FirstOrDefault(e => e.Id == FallbackEngineId) is { } fallback)
             {
                 _fallBackWhenUnavailable = false;
-                Note = $"{availability.Problem} Yerel Whisper seçildi; Gemini için {availability.Remedy}";
+                Note = Strings.FellBackToWhisper.With(availability.Problem, availability.Remedy);
                 SelectedEngine = fallback;
                 return;
             }

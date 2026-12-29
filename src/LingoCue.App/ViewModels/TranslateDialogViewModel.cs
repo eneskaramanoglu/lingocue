@@ -79,9 +79,9 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
 
     public static IReadOnlyList<LanguageChoice> Languages { get; } =
     [
-        new("en", "İngilizce"), new("ko", "Korece"), new("tr", "Türkçe"), new("de", "Almanca"), new("fr", "Fransızca"),
-        new("es", "İspanyolca"), new("it", "İtalyanca"), new("ar", "Arapça"), new("ru", "Rusça"), new("ja", "Japonca"),
-        new("az", "Azerbaycan Türkçesi"),
+        new("en", Strings.English), new("ko", Strings.Korean), new("tr", Strings.Turkish), new("de", Strings.German), new("fr", Strings.French),
+        new("es", Strings.Spanish), new("it", Strings.Italian), new("ar", Strings.Arabic), new("ru", Strings.Russian), new("ja", Strings.Japanese),
+        new("az", Strings.Azerbaijani),
     ];
 
     /// <summary>Target language chips; several can be selected (e.g. English and Korean in one run).</summary>
@@ -104,7 +104,7 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
     public partial string? ModelId { get; private set; }
 
     [ObservableProperty]
-    public partial string EstimateText { get; private set; } = "Model belirleniyor…";
+    public partial string EstimateText { get; private set; } = Strings.FindingTheModel;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanStart))]
@@ -117,8 +117,8 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
 
     public string SourceInfo => Source is null
         ? string.Empty
-        : string.Create(s_tr, $"{Source.Cues.Count} satır · {LanguageCodes.DisplayName(Source.Language)} · sözlükte {GlossaryCount} terim") +
-          (HasReference ? " · orijinal konuşma metni referans olarak eklenir" : string.Empty);
+        : Strings.TranslateSourceInfo.With(s_tr, Source.Cues.Count, LanguageCodes.DisplayName(Source.Language), GlossaryCount) +
+          (HasReference ? Strings.OriginalAsReference : string.Empty);
 
     /// <summary>No target language is selected (the source's own language cannot be picked).</summary>
     public bool NoTarget => SelectedTargets.Count == 0;
@@ -166,7 +166,7 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
         try
         {
             ModelId = null;
-            EstimateText = "Model belirleniyor…";
+            EstimateText = Strings.FindingTheModel;
             ModelId = await _resolver.ResolveAsync(_settings with { Provider = Engine.Id });
             UpdateEstimate();
         }
@@ -179,7 +179,7 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
         catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException)
         {
             ModelId = null;
-            Problem = $"Model listesi alınamadı: {ex.Message}";
+            Problem = Strings.ModelListFailed.With(ex.Message);
             EstimateText = string.Empty;
         }
     }
@@ -207,9 +207,9 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
         var runs = Math.Max(1, SelectedTargets.Count);
         var input = estimate.InputTokens * runs;
         var output = estimate.OutputTokens * runs;
-        var money = estimate.Usd is { } usd ? $"~{(usd * runs).ToString("0.000", CultureInfo.InvariantCulture)} $ (ücretli anahtarla)" : "fiyat bilinmiyor";
-        var free = estimate.FreeTierAvailable ? " · ücretsiz katmanda 0 $ (sınırlı hız)" : " · bu modelin ücretsiz katmanı yok";
-        var languages = runs > 1 ? string.Create(s_tr, $"{runs} dil · ") : string.Empty;
-        EstimateText = string.Create(s_tr, $"Model: {ModelId} · {languages}tahmini {input:N0} giriş + {output:N0} çıkış token · {money}{free}");
+        var money = estimate.Usd is { } usd ? Strings.PriceWithPaidKey.With((usd * runs).ToString("0.000", CultureInfo.InvariantCulture)) : Strings.PriceUnknown;
+        var free = estimate.FreeTierAvailable ? Strings.FreeTierPrice : Strings.NoFreeTier;
+        var languages = runs > 1 ? Strings.LanguagesPart.With(s_tr, runs) : string.Empty;
+        EstimateText = Strings.TranslationEstimate.With(s_tr, ModelId, languages, input, output, money, free);
     }
 }

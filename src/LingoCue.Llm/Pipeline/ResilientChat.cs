@@ -40,7 +40,7 @@ internal static class ResilientChat
                 {
                     throw new LlmException($"The model did not answer within {policy.RequestTimeout.TotalSeconds.ToString("0", CultureInfo.InvariantCulture)} s, {attempt + 1} attempts.")
                     {
-                        Remedy = "Dil modeli zamanında yanıt vermedi; Google şu an yoğun olabilir. Birkaç dakika sonra tekrar deneyin ya da Tercihler'den başka bir model seçin.",
+                        Remedy = CoreStrings.ModelTimedOut,
                         IsUnanswered = true,
                     };
                 }
