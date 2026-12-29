@@ -6,7 +6,7 @@ Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Decisions: [docs/adr
 
 The owner is an experienced C# backend developer, less experienced in UI: explain UI/XAML
 choices briefly in PRs. Conversation language with the owner is Turkish; code, comments,
-commit messages and identifiers are English. User-facing UI strings are Turkish.
+commit messages and identifiers are English. What the app says is in the language files, Turkish first (see Rules).
 
 ## Commands
 
@@ -66,6 +66,9 @@ dotnet publish src/LingoCue.App -c Release -r win-x64 --self-contained -o publis
 - **Platform code:** only `LingoCue.Infrastructure` may call `OperatingSystem.IsWindows()/IsMacOS()`;
   everything else goes through interfaces in `LingoCue.Core.Platform`. Use `Path.Combine`;
   macOS file systems may be case-sensitive.
+- **Texts:** everything people read goes into `App/Resources/Strings.resx` (libraries: `Core/Resources/CoreStrings.resx`), never into
+  XAML or code: `{x:Static s:Strings.Save}`, `Strings.SavedAs.With(path)`. Whole sentences, not pieces joined in code.
+  `{0} {0|line|lines}` chooses a word by number (not in a `StringFormat`). `LanguageFileTests` enforces it (ADR 0007).
 - **Turkish text:** casing via `TurkishText` / `CultureInfo("tr-TR")`, never invariant casing.
   Files are UTF-8 (SRT has an optional BOM).
 - **Async:** long work never blocks the UI thread; take a `CancellationToken` and report `IProgress<T>`.

@@ -24,3 +24,4 @@ Template:
 | [0004](0004-premiere-overlay-and-master-formats.md) | Subtitles for Premiere Pro: transparent overlay, master burn-in formats | accepted |
 | [0005](0005-local-speaker-separation.md) | Local speaker separation: sherpa-onnx, a given speaker count, one speaker per phrase | accepted |
 | [0006](0006-bundled-ffmpeg.md) | FFmpeg ships with the app, as a separate GPL program | accepted |
+| [0007](0007-language-files.md) | What the app says lives in language files | accepted |
