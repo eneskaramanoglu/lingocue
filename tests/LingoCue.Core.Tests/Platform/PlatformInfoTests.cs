@@ -72,4 +72,17 @@ public class PlatformInfoToolTests
             .ShouldBeLessThan(info.ToolSearchDirectories.ToList().IndexOf("/opt/homebrew/bin"));
         info.ToolSearchDirectories[0].ShouldBe(AppContext.BaseDirectory);
     }
+
+    [Theory]
+    [InlineData(OsPlatform.Windows)]
+    [InlineData(OsPlatform.MacOS)]
+    public void The_bundled_ffmpeg_wins_over_an_installed_one(OsPlatform platform)
+    {
+        var directories = new PlatformInfo(platform, s_home).ToolSearchDirectories;
+
+        var bundled = platform == OsPlatform.MacOS
+            ? Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "Resources", "ffmpeg"))
+            : Path.Combine(AppContext.BaseDirectory, "ffmpeg");
+        directories[1].ShouldBe(bundled); // after the app folder itself, before every package manager
+    }
 }

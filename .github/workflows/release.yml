@@ -52,10 +52,15 @@ jobs:
           path: build/native/win-x64
           key: libmpv-win-x64-${{ hashFiles('build/fetch-libmpv.ps1') }}
 
-      - name: Install FFmpeg (Windows)
+      # The tests run with the FFmpeg that goes into the package, not with one from the runner image.
+      - name: Fetch the bundled FFmpeg (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { choco install ffmpeg -y --no-progress }
+        run: |
+          ./build/fetch-ffmpeg.ps1
+          $dir = Join-Path $env:GITHUB_WORKSPACE 'build/native/win-x64/ffmpeg'
+          $dir | Out-File $env:GITHUB_PATH -Append -Encoding utf8
+          "LINGOCUE_FFMPEG_DIR=$dir" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Install FFmpeg, mpv and dylibbundler (macOS)
         if: runner.os == 'macOS'
@@ -74,6 +79,11 @@ jobs:
           -p:Version=${{ steps.ver.outputs.version }}
           -p:PublishSingleFile=false
           -o publish/${{ matrix.rid }}
+
+      - name: Check the packaged FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: bash build/check-ffmpeg.sh publish/${{ matrix.rid }}/ffmpeg
 
       # Windows: Velopack Setup.exe (per-user, no admin), portable zip and the update feed. The previous
       # release's feed and full package are fetched first so this version gets a small delta package.

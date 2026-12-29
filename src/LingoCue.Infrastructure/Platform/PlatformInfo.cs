@@ -85,10 +85,14 @@ public sealed class PlatformInfo : IPlatformInfo
 
     private static string[] ResolveToolDirectories(OsPlatform platform, string userHome, string appData)
     {
-        // Tools shipped next to the app or downloaded by the app come first.
+        // The FFmpeg shipped with the app comes first, so every installation gives the same result; an
+        // installed one is used by development builds, which have none of their own.
         var dirs = new List<string>
         {
             AppContext.BaseDirectory,
+            platform == OsPlatform.MacOS
+                ? Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "Resources", "ffmpeg")) // Contents/MacOS → Contents/Resources
+                : Path.Combine(AppContext.BaseDirectory, "ffmpeg"),
             Path.Combine(appData, "tools", "ffmpeg"),
         };
 
@@ -108,8 +112,6 @@ public sealed class PlatformInfo : IPlatformInfo
                 break;
 
             case OsPlatform.MacOS:
-                // .app bundle: Contents/MacOS is the base directory; Contents/Resources may hold tools.
-                dirs.Add(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "Resources")));
                 // Homebrew's plain "ffmpeg" has no libass (no subtitle burn-in); the keg-only
                 // "ffmpeg-full" does, so it wins when both are installed.
                 dirs.Add("/opt/homebrew/opt/ffmpeg-full/bin");
