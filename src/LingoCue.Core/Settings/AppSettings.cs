@@ -1,3 +1,4 @@
+using System.Globalization;
 using LingoCue.Core.Subtitles;
 
 namespace LingoCue.Core.Settings;
@@ -18,6 +19,9 @@ public sealed record AppSettings
 
     public UpdateSettings Updates { get; init; } = new();
 
+    /// <summary>What the app speaks: System, tr or en (see <see cref="Settings.InterfaceLanguage"/>). Read at start-up.</summary>
+    public string InterfaceLanguage { get; init; } = "System";
+
     /// <summary>System, Light or Dark.</summary>
     public string Theme { get; init; } = "System";
 
@@ -25,6 +29,10 @@ public sealed record AppSettings
     public IReadOnlyList<string> RecentFiles { get; init; } = [];
 
     public const int MaxRecentFiles = 10;
+
+    /// <summary>Settings of a new installation: people outside Turkey do not start with Turkish speech selected.</summary>
+    public static AppSettings ForNewUser(CultureInfo culture)
+        => Settings.InterfaceLanguage.IsTurkish(culture) ? new() : new() { Transcription = new() { Language = null } };
 
     /// <summary>Puts <paramref name="path"/> first (case-insensitive de-duplication), keeping at most <see cref="MaxRecentFiles"/>.</summary>
     public AppSettings WithRecentFile(string path)

@@ -30,6 +30,9 @@ public partial class LanguageFileTests
         "MP4, MOV, MKV · WAV, MP3, M4A, FLAC · SRT, VTT, ASS · .lingocue",
     };
 
+    /// <summary>English texts that name something Turkish.</summary>
+    private static readonly HashSet<string> s_turkishInEnglish = new(StringComparer.Ordinal) { "UppercaseTip", "FontLacksTurkish" };
+
     [Fact]
     public void Views_take_their_texts_from_the_language_file()
     {
@@ -56,6 +59,10 @@ public partial class LanguageFileTests
     }
 
     [Fact]
+    public void Menu_entries_take_their_texts_from_the_language_file()
+        => Files("AppMenu.cs").SelectMany(File.ReadLines).Where(l => MenuText().IsMatch(l)).ShouldBeEmpty();
+
+    [Fact]
     public void Every_text_in_a_language_file_is_used()
     {
         var used = Files("*.cs").Concat(Files("*.axaml"))
@@ -70,7 +77,44 @@ public partial class LanguageFileTests
         unused.ShouldBeEmpty();
     }
 
-    private static IEnumerable<string> Keys(string languageFile)
+    [Fact]
+    public void Every_translation_has_the_same_texts_with_the_same_values()
+    {
+        var problems = new List<string>();
+        foreach (var file in LanguageFiles().Where(f => Path.GetFileName(f).Count(c => c == '.') == 2))
+        {
+            var name = Path.GetFileName(file);
+            var original = Texts(Path.Combine(Path.GetDirectoryName(file)!, name.Split('.')[0] + ".resx"));
+            var translated = Texts(file);
+            problems.AddRange(original.Keys.Except(translated.Keys).Select(key => $"{name}: {key} is missing"));
+            problems.AddRange(translated.Keys.Except(original.Keys).Select(key => $"{name}: {key} is not in the Turkish file"));
+            foreach (var (key, text) in translated)
+            {
+                if (original.TryGetValue(key, out var turkish) && !Values(turkish).SetEquals(Values(text)))
+                {
+                    problems.Add($"{name}: {key} uses other values: {turkish} / {text}");
+                }
+            }
+        }
+
+        problems.ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void English_texts_have_no_Turkish_left()
+        => LanguageFiles().Where(f => f.EndsWith(".en.resx", StringComparison.Ordinal))
+            .SelectMany(Texts)
+            .Where(t => TurkishLetter().IsMatch(t.Value) && !s_turkishInEnglish.Contains(t.Key))
+            .Select(t => $"{t.Key}: {t.Value}")
+            .ShouldBeEmpty();
+
+    private static Dictionary<string, string> Texts(string languageFile)
+        => XDocument.Load(languageFile).Root!.Elements("data").ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")!.Value);
+
+    private static HashSet<string> Values(string text) => [.. Placeholder().Matches(text).Select(m => m.Groups[1].Value)];
+
+    private static IEnumerable<string> Keys(
+string languageFile)
         => XDocument.Load(languageFile).Root!.Elements("data").Select(d => d.Attribute("name")!.Value);
 
     private static List<string> LanguageFiles()
@@ -109,6 +153,15 @@ public partial class LanguageFileTests
 
     [GeneratedRegex(""""["][^"]*[çğıöşüÇĞİÖŞÜâîû][^"]*["]"""")]
     private static partial Regex TurkishText();
+
+    [GeneratedRegex(@"\{(\d+)[:}]")]
+    private static partial Regex Placeholder();
+
+    [GeneratedRegex("""new\("[_\p{L}]""")]
+    private static partial Regex MenuText();
+
+    [GeneratedRegex("[çğışÇĞİŞ]")]
+    private static partial Regex TurkishLetter();
 
     [GeneratedRegex(@"\b(?:Core)?Strings\.\w+")]
     private static partial Regex Use();

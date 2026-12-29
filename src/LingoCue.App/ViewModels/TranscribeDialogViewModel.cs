@@ -34,14 +34,16 @@ public sealed record TranscribeOptions(ITranscriptionEngine Engine, string Model
 /// <summary>Choices for a transcription run: engine, model, language, speakers, cache reuse.</summary>
 public sealed partial class TranscribeDialogViewModel : ViewModelBase
 {
-    private static readonly CultureInfo s_tr = CultureInfo.GetCultureInfo("tr-TR");
     private readonly Project _project;
     private readonly TimeSpan _duration;
 
     /// <summary>Code of the "several languages" entry; the real selection is built from <see cref="MixedChoices"/>.</summary>
     public const string MixedCode = "mixed";
 
-    /// <param name="lastLanguage">The language selection of the previous run in this session (may be mixed).</param>
+    /// <summary>Automatic detection, where null would mean "nothing chosen yet".</summary>
+    public const string AutoCode = "auto";
+
+    /// <param name="lastLanguage">The previous run's language in this session (may be mixed), or the preferred one; <see cref="AutoCode"/> for detection.</param>
     public TranscribeDialogViewModel(IEnumerable<ITranscriptionEngine> engines, Project project, TimeSpan duration, string? lastEngineId = null, string? lastLanguage = null)
     {
         _project = project;
@@ -85,7 +87,7 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
         }
         else
         {
-            SelectedLanguage = Languages.FirstOrDefault(l => l.Code == initial) ?? Languages[0];
+            SelectedLanguage = Languages.FirstOrDefault(l => l.Code == (initial == AutoCode ? null : initial)) ?? Languages[0];
         }
         _fallBackWhenUnavailable = lastEngineId is null;
         SelectedEngine = Engines.FirstOrDefault(e => e.Id == (lastEngineId ?? DefaultEngineId)) ?? (Engines.Count > 0 ? Engines[0] : null);
@@ -173,7 +175,7 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
     public bool HasCachedRun => CachedRun is not null;
 
     public string CachedRunText => CachedRun is { } run
-        ? Strings.CachedResultInfo.With(run.CreatedAt.ToLocalTime().ToString("g", s_tr), run.Words.Count)
+        ? Strings.CachedResultInfo.With(run.CreatedAt.ToLocalTime().ToString("g", CultureInfo.CurrentCulture), run.Words.Count)
         : string.Empty;
 
     public string ModelInfo

@@ -182,7 +182,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
 
     /// <summary>The language filter's entries: all languages, then each language of the track.</summary>
     public IReadOnlyList<LanguageOption> LanguageFilterOptions =>
-        [new(null, Strings.AllLanguages), .. (_track?.SpokenLanguages() ?? []).Select(l => new LanguageOption(LanguageCodes.Primary(l), $"{LanguageCodes.Badge(l)} · {LanguageCodes.DisplayName(l)}"))];
+        [new(null, Strings.AllLanguages), .. (_track?.SpokenLanguages() ?? []).Select(l => new LanguageOption(LanguageCodes.Primary(l), $"{LanguageCodes.Badge(l)} · {LanguageNames.Of(l)}"))];
 
     public LanguageOption? SelectedLanguageFilter
     {
@@ -522,7 +522,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
     private List<Core.Text.TextMatch> Matches()
         => _track is null || FindText.Length == 0
             ? []
-            : [.. Core.Text.TextSearch.FindAll(Cues.Select(c => c.Model), FindText, MatchCase, WholeWord)];
+            : [.. Core.Text.TextSearch.FindAll(Cues.Select(c => c.Model), FindText, MatchCase, WholeWord, _track.Language)];
 
     [RelayCommand]
     private void FindNext() => Step(+1);

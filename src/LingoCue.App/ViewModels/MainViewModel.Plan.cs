@@ -41,7 +41,7 @@ public partial class MainViewModel
         for (var i = 0; i < byTarget.Count; i++)
         {
             var (target, ids) = byTarget[i];
-            var label = Strings.PlanRunLabel.With(LanguageCodes.DisplayName(target), ids.Count, byTarget.Count > 1 ? $" ({i + 1}/{byTarget.Count})" : string.Empty);
+            var label = Strings.PlanRunLabel.With(LanguageNames.Of(target), ids.Count, byTarget.Count > 1 ? $" ({i + 1}/{byTarget.Count})" : string.Empty);
             var ok = await RunTrackPassAsync(project, shown, TrackPassKind.Translation, modelId, reflect: false, refreshContext: false, target, label,
                 onlySourceCueIds: ids,
                 onResult: result =>

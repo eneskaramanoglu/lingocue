@@ -74,10 +74,10 @@ public sealed partial class RenderJobViewModel : ObservableObject
     internal void Report(RenderProgress p)
     {
         Progress = p.Fraction;
-        var culture = CultureInfo.GetCultureInfo("tr-TR");
+        var culture = CultureInfo.CurrentCulture;
         var speed = p.Speed is { } s ? string.Create(culture, $" · {s:0.0}x") : string.Empty;
         var left = p.Remaining is { } r && p.Fraction < 1 ? Strings.TimeLeft.With(r.TotalHours >= 1 ? r.ToString(@"h\:mm\:ss", culture) : r.ToString(@"m\:ss", culture)) : string.Empty;
-        Detail = string.Create(culture, $"%{p.Fraction * 100:0}{speed}{left}");
+        Detail = CoreStrings.Percent.With(p.Fraction * 100) + speed + left;
     }
 }
 
@@ -106,7 +106,7 @@ public sealed partial class RenderQueueViewModel : ViewModelBase
 
     public static RenderQueueViewModel CreateDesignInstance() => new();
 
-    /// <summary>Raised when a job finishes, with a one-line Turkish summary for the status bar.</summary>
+    /// <summary>Raised when a job finishes, with a one-line summary for the status bar.</summary>
     public event EventHandler<string>? JobFinished;
 
     /// <summary>Raised when an export succeeded, with the path of the new file.</summary>

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Avalonia.Data.Converters;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LingoCue.Core.Projects;
@@ -70,8 +71,7 @@ public sealed partial class GlossaryViewModel : ViewModelBase
 
     public ObservableCollection<GlossaryRowViewModel> Rows { get; }
 
-    public IReadOnlyList<GlossaryKind> Kinds { get; } = Enum.GetValues<GlossaryKind>();
-
+    /// <summary>Saved in the project and given to the model as they are; <see cref="GlossaryTexts"/> has what the list shows.</summary>
     public IReadOnlyList<string> Addresses { get; } = [string.Empty, "sen", "siz", "karışık"];
 
     [ObservableProperty]
@@ -144,8 +144,24 @@ public sealed partial class GlossaryViewModel : ViewModelBase
     }
 }
 
-/// <summary>Values for the glossary kind editor (bound with x:Static).</summary>
-public static class GlossaryKinds
+/// <summary>The kinds, and how the window shows values that are saved in a fixed form (bound with x:Static).</summary>
+public static class GlossaryTexts
 {
-    public static IReadOnlyList<GlossaryKind> All { get; } = Enum.GetValues<GlossaryKind>();
+    public static IReadOnlyList<GlossaryKind> Kinds { get; } = Enum.GetValues<GlossaryKind>();
+
+    public static IValueConverter Kind { get; } = new FuncValueConverter<GlossaryKind, string>(kind => kind switch
+    {
+        GlossaryKind.ProperNoun => Strings.KindProperNoun,
+        GlossaryKind.Term => Strings.KindTerm,
+        _ => Strings.KindOther,
+    });
+
+    public static IValueConverter Address { get; } = new FuncValueConverter<string?, string?>(address => address switch
+    {
+        "sen" => Strings.AddressInformal,
+        "siz" => Strings.AddressFormal,
+        "karışık" => Strings.AddressMixed,
+        _ => address,
+    });
 }
+

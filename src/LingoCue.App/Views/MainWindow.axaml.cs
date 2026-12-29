@@ -39,6 +39,11 @@ public partial class MainWindow : Window
         DataContext = viewModel;
         viewModel.ShowShortcuts = () => OnShowShortcuts(this, new RoutedEventArgs());
         viewModel.ShowAbout = () => OnShowAbout(this, new RoutedEventArgs());
+        viewModel.CloseWindow = () =>
+        {
+            _closeConfirmed = true;
+            Close();
+        };
         SetUpTitleBar(viewModel);
         if (viewModel.Editor is { } editor)
         {

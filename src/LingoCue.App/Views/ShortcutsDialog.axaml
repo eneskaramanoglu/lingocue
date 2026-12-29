@@ -31,7 +31,7 @@
 
     <ScrollViewer>
       <!-- One shared key column, so all groups line up. -->
-      <StackPanel Grid.IsSharedSizeScope="True">
+      <StackPanel Grid.IsSharedSizeScope="True" Margin="0,0,14,0">
         <TextBlock Classes="group" Text="{x:Static s:Strings.Playback}" Margin="0,0,0,4" />
         <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="key" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>

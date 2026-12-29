@@ -1,0 +1,2585 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackToDefault" xml:space="preserve">
+    <value>Back to default</value>
+  </data>
+  <data name="DoubleClickResets" xml:space="preserve">
+    <value>Double-click: back to default</value>
+  </data>
+  <data name="NumberSliderTip" xml:space="preserve">
+    <value>Drag left or right (Shift: fine steps), or click and type</value>
+  </data>
+  <data name="ChooseAnotherColor" xml:space="preserve">
+    <value>Choose another color</value>
+  </data>
+  <data name="AboutLingoCue" xml:space="preserve">
+    <value>About LingoCue</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="GitHubPage" xml:space="preserve">
+    <value>GitHub page</value>
+  </data>
+  <data name="AboutWhatItDoes" xml:space="preserve">
+    <value>AI-assisted subtitle editor: turns speech into text, corrects it, translates it, and burns styled subtitles into the video.</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Open source under the MIT license. The source code, release notes and bug reports are on the GitHub page.</value>
+  </data>
+  <data name="ComponentsUsedHeading" xml:space="preserve">
+    <value>COMPONENTS USED</value>
+  </data>
+  <data name="AboutAvalonia" xml:space="preserve">
+    <value>UI framework · MIT</value>
+  </data>
+  <data name="AboutMpv" xml:space="preserve">
+    <value>Video preview · GPL-2.0-or-later (comes with the app; source: mpv.io)</value>
+  </data>
+  <data name="AboutLibass" xml:space="preserve">
+    <value>Subtitle rendering (inside mpv and FFmpeg) · ISC</value>
+  </data>
+  <data name="AboutFfmpeg" xml:space="preserve">
+    <value>Audio/video processing · GPL-3.0 (comes with the app; license and source: README in the ffmpeg folder)</value>
+  </data>
+  <data name="AboutWhisperNet" xml:space="preserve">
+    <value>Local speech recognition · MIT</value>
+  </data>
+  <data name="OpenAIWhisperModels" xml:space="preserve">
+    <value>OpenAI Whisper models</value>
+  </data>
+  <data name="AboutWhisperModels" xml:space="preserve">
+    <value>Speech recognition models · MIT (downloaded on first use)</value>
+  </data>
+  <data name="AboutSileroVad" xml:space="preserve">
+    <value>Speech detection model · MIT</value>
+  </data>
+  <data name="AboutGoogleGenAI" xml:space="preserve">
+    <value>Gemini access · Apache-2.0</value>
+  </data>
+  <data name="AboutExtensionsAI" xml:space="preserve">
+    <value>Language model interface · MIT</value>
+  </data>
+  <data name="AboutVelopack" xml:space="preserve">
+    <value>Installation and updates · MIT</value>
+  </data>
+  <data name="AboutToolkitAndSerilog" xml:space="preserve">
+    <value>MVVM and logging · MIT / Apache-2.0</value>
+  </data>
+  <data name="AboutFontAndIcons" xml:space="preserve">
+    <value>Font and icons · OFL-1.1 / Apache-2.0</value>
+  </data>
+  <data name="CommandBoxPlaceholder" xml:space="preserve">
+    <value>Search or type a command: translate, size, a subtitle line…</value>
+  </data>
+  <data name="SearchOrTypeACommand" xml:space="preserve">
+    <value>Search or type a command</value>
+  </data>
+  <data name="NothingMatches" xml:space="preserve">
+    <value>Nothing matches. Try a shorter word.</value>
+  </data>
+  <data name="Correct" xml:space="preserve">
+    <value>Correct</value>
+  </data>
+  <data name="CorrectWithAI" xml:space="preserve">
+    <value>Correct with AI</value>
+  </data>
+  <data name="CorrectDialogInfo" xml:space="preserve">
+    <value>track: recognition mistakes, proper names, punctuation and spelling are corrected. Timing is not touched; the result becomes a new “Corrected” track and the original is kept.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="LinesTile" xml:space="preserve">
+    <value>lines</value>
+  </data>
+  <data name="LockedTile" xml:space="preserve">
+    <value>locked, skipped</value>
+  </data>
+  <data name="GlossaryTermsTile" xml:space="preserve">
+    <value>glossary terms</value>
+  </data>
+  <data name="Engine" xml:space="preserve">
+    <value>Engine</value>
+  </data>
+  <data name="OptionsHeading" xml:space="preserve">
+    <value>OPTIONS</value>
+  </data>
+  <data name="RefreshContextForCorrection" xml:space="preserve">
+    <value>First work out the video's context (summary, tone, proper names → glossary suggestions)</value>
+  </data>
+  <data name="UseQualityModel" xml:space="preserve">
+    <value>Use the quality mode model</value>
+  </data>
+  <data name="ReviewPassForCorrection" xml:space="preserve">
+    <value>Review in a second pass (better, costs about twice as much)</value>
+  </data>
+  <data name="ExportTitle" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="ChooseExportKind" xml:space="preserve">
+    <value>Choose what you want to make.</value>
+  </data>
+  <data name="SubtitleFile" xml:space="preserve">
+    <value>Subtitle file</value>
+  </data>
+  <data name="SubtitleFileInfo" xml:space="preserve">
+    <value>SRT, VTT, ASS. For Premiere Pro or YouTube.</value>
+  </data>
+  <data name="BurnIntoTheVideo" xml:space="preserve">
+    <value>Burn into the video</value>
+  </data>
+  <data name="BurnInInfo" xml:space="preserve">
+    <value>The subtitles become part of the picture, just as in the preview. MP4 or MOV.</value>
+  </data>
+  <data name="TurnOnAndOff" xml:space="preserve">
+    <value>Subtitles you can turn off</value>
+  </data>
+  <data name="SoftSubtitlesInfo" xml:space="preserve">
+    <value>The video is not re-encoded, so it is fast. MP4 or MKV.</value>
+  </data>
+  <data name="SubtitleOverlay" xml:space="preserve">
+    <value>Subtitle overlay</value>
+  </data>
+  <data name="OverlayInfo" xml:space="preserve">
+    <value>Transparent video for the track above in Premiere / Resolve. Does not touch the picture quality. MOV.</value>
+  </data>
+  <data name="TracksHeading" xml:space="preserve">
+    <value>TRACKS</value>
+  </data>
+  <data name="SplitByLanguageTip" xml:space="preserve">
+    <value>Example: film.tr.srt, film.en.srt, film.ko.srt; in a video export each language becomes its own subtitle stream</value>
+  </data>
+  <data name="SplitByLanguage" xml:space="preserve">
+    <value>Split a mixed-language track into one file per language</value>
+  </data>
+  <data name="PremiereCompatible" xml:space="preserve">
+    <value>Premiere Pro compatible (UTF-8 BOM)</value>
+  </data>
+  <data name="PremiereSrtHelp" xml:space="preserve">
+    <value>Premiere Pro: choose the SRT with File → Import and drag it to the timeline. The style is set in Premiere; an SRT only carries text and timing. If you choose several tracks, each is written to its own file.</value>
+  </data>
+  <data name="Track" xml:space="preserve">
+    <value>Track</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Encoder" xml:space="preserve">
+    <value>Encoder</value>
+  </data>
+  <data name="Quality" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="IncludeFades" xml:space="preserve">
+    <value>Include the fades in the overlay</value>
+  </data>
+  <data name="OverlayFadeHelp" xml:space="preserve">
+    <value>The style has a fade in/out. If the overlay includes it, the file grows about 10 times (4K, 40 minutes: ~1.7 GB instead of ~160 MB). You can also add the fade in Premiere. The preview and burn-in are not affected.</value>
+  </data>
+  <data name="Codec" xml:space="preserve">
+    <value>Codec</value>
+  </data>
+  <data name="PremiereOverlayHelp" xml:space="preserve">
+    <value>Premiere Pro: import the MOV and put it on track V2 above the video, at 00:00. The overlay has the video's size, frame rate and length, with a transparent background. Premiere does the final export in one go, so the picture is not encoded twice. If you correct the subtitles, export only the overlay again.</value>
+  </data>
+  <data name="Mp4SoftSubtitles" xml:space="preserve">
+    <value>MP4 — plays on every player and phone; carries no style</value>
+  </data>
+  <data name="MkvSoftSubtitles" xml:space="preserve">
+    <value>MKV — keeps style, karaoke and fonts (VLC, mpv, IINA)</value>
+  </data>
+  <data name="FirstTrackIsDefault" xml:space="preserve">
+    <value>The first chosen track is on by default.</value>
+  </data>
+  <data name="GlossaryAndContext" xml:space="preserve">
+    <value>Glossary and context</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="SummaryPlaceholder" xml:space="preserve">
+    <value>What the video is about (context for the language model; filled in on the first correction)</value>
+  </data>
+  <data name="Tone" xml:space="preserve">
+    <value>Tone</value>
+  </data>
+  <data name="TonePlaceholder" xml:space="preserve">
+    <value>e.g. friendly, formal, witty</value>
+  </data>
+  <data name="FormOfAddress" xml:space="preserve">
+    <value>Form of address</value>
+  </data>
+  <data name="Speakers" xml:space="preserve">
+    <value>Speakers</value>
+  </data>
+  <data name="SeparateWithCommas" xml:space="preserve">
+    <value>Separate with commas</value>
+  </data>
+  <data name="AcceptSuggestions" xml:space="preserve">
+    <value>Accept suggestions</value>
+  </data>
+  <data name="AcceptSuggestionsTip" xml:space="preserve">
+    <value>Accept the terms suggested by AI</value>
+  </data>
+  <data name="AddTerm" xml:space="preserve">
+    <value>+ Term</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="GlossaryHelp" xml:space="preserve">
+    <value>The language model uses locked terms exactly. If 'Correct spelling' is empty, the term is kept as it is. If a translation language is set, the row is a translation (e.g. en).</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="Term" xml:space="preserve">
+    <value>Term</value>
+  </data>
+  <data name="CorrectSpelling" xml:space="preserve">
+    <value>Correct spelling / translation</value>
+  </data>
+  <data name="TranslationLanguage" xml:space="preserve">
+    <value>Translation language</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Suggestion" xml:space="preserve">
+    <value>Suggestion</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="UnsavedChangesTip" xml:space="preserve">
+    <value>There are unsaved changes</value>
+  </data>
+  <data name="TranscribeTip" xml:space="preserve">
+    <value>Recognize the speech and create subtitles (Ctrl+T / ⌘T)</value>
+  </data>
+  <data name="Transcribe" xml:space="preserve">
+    <value>Transcribe</value>
+  </data>
+  <data name="CorrectTip" xml:space="preserve">
+    <value>Correct recognition mistakes with AI</value>
+  </data>
+  <data name="TranslateTip" xml:space="preserve">
+    <value>Translates a track into another language with AI (a new track, same timing)</value>
+  </data>
+  <data name="Translate" xml:space="preserve">
+    <value>Translate</value>
+  </data>
+  <data name="SearchOrCommand" xml:space="preserve">
+    <value>Search or command</value>
+  </data>
+  <data name="UndoTip" xml:space="preserve">
+    <value>Undo (Ctrl+Z / ⌘Z)</value>
+  </data>
+  <data name="RedoTip" xml:space="preserve">
+    <value>Redo (Ctrl+Y / ⌘⇧Z)</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Preferences</value>
+  </data>
+  <data name="ExportTip" xml:space="preserve">
+    <value>Subtitle file, video with burned-in subtitles, or video with subtitles that turn on and off (Ctrl/⌘+E)</value>
+  </data>
+  <data name="CancelJob" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ClearFinished" xml:space="preserve">
+    <value>Clear finished</value>
+  </data>
+  <data name="ExportJobs" xml:space="preserve">
+    <value>Export jobs</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="RestartAndUpdate" xml:space="preserve">
+    <value>Restart and update</value>
+  </data>
+  <data name="OpenReleasePage" xml:space="preserve">
+    <value>Open the release page</value>
+  </data>
+  <data name="SkipThisVersion" xml:space="preserve">
+    <value>Skip this version</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="WelcomeInfo" xml:space="preserve">
+    <value>Open a video, turn the speech into text, correct it, translate it, and export it with subtitles.</value>
+  </data>
+  <data name="DropFileHere" xml:space="preserve">
+    <value>Drag a video, audio or project file here</value>
+  </data>
+  <data name="OpenVideoOrAudio" xml:space="preserve">
+    <value>Open video or audio</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Open project</value>
+  </data>
+  <data name="RecentFilesHeading" xml:space="preserve">
+    <value>RECENT FILES</value>
+  </data>
+  <data name="NoFilesOpenedYet" xml:space="preserve">
+    <value>No files opened yet.</value>
+  </data>
+  <data name="SetupHeading" xml:space="preserve">
+    <value>SETUP</value>
+  </data>
+  <data name="SubtitleHandleName" xml:space="preserve">
+    <value>Where the subtitle is; the arrow keys move it</value>
+  </data>
+  <data name="AudioOnlyInfo" xml:space="preserve">
+    <value>♪ Audio file: no picture, the subtitles are previewed here.</value>
+  </data>
+  <data name="EmptyVideoHelp" xml:space="preserve">
+    <value>Choose a file with Open video or audio, or drag it here (MP4, MOV, MKV, WAV, MP3, M4A…).
+You can also drag subtitles (SRT, VTT, ASS) and .lingocue projects.</value>
+  </data>
+  <data name="BackFiveSecondsTip" xml:space="preserve">
+    <value>5 s back (←)</value>
+  </data>
+  <data name="PreviousFrameTip" xml:space="preserve">
+    <value>Previous frame (Shift+←)</value>
+  </data>
+  <data name="PlayPauseTip" xml:space="preserve">
+    <value>Play / Pause (Space)</value>
+  </data>
+  <data name="NextFrameTip" xml:space="preserve">
+    <value>Next frame (Shift+→)</value>
+  </data>
+  <data name="ForwardFiveSecondsTip" xml:space="preserve">
+    <value>5 s forward (→)</value>
+  </data>
+  <data name="TimelineTip" xml:space="preserve">
+    <value>Click: go there · Drag a block: move it · Drag an edge: start/end · Wheel: scroll · Ctrl/⌘+wheel: zoom</value>
+  </data>
+  <data name="TracksEllipsis" xml:space="preserve">
+    <value>Tracks…</value>
+  </data>
+  <data name="ManageTracksTip" xml:space="preserve">
+    <value>Manage tracks: name, language, order, duplicate, delete, take timing from the source</value>
+  </data>
+  <data name="TrackBeingEdited" xml:space="preserve">
+    <value>Track being edited</value>
+  </data>
+  <data name="Lines" xml:space="preserve">
+    <value>Lines</value>
+  </data>
+  <data name="FollowPlayback" xml:space="preserve">
+    <value>Follow playback</value>
+  </data>
+  <data name="AddLine" xml:space="preserve">
+    <value>+ Line</value>
+  </data>
+  <data name="AddLineTip" xml:space="preserve">
+    <value>Add a new line at the playhead (Ctrl+Enter)</value>
+  </data>
+  <data name="Split" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="SplitLineTip" xml:space="preserve">
+    <value>Split the selected line (Ctrl+B)</value>
+  </data>
+  <data name="Merge" xml:space="preserve">
+    <value>Merge</value>
+  </data>
+  <data name="MergeLinesTip" xml:space="preserve">
+    <value>Merge with the next line (Ctrl+M)</value>
+  </data>
+  <data name="DeleteLineTip" xml:space="preserve">
+    <value>Delete the selected line</value>
+  </data>
+  <data name="LanguageFilterTip" xml:space="preserve">
+    <value>Show only the lines in this language</value>
+  </data>
+  <data name="FindPlaceholder" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="PreviousMatchTip" xml:space="preserve">
+    <value>Previous (Shift+Enter)</value>
+  </data>
+  <data name="NextMatchTip" xml:space="preserve">
+    <value>Next (Enter)</value>
+  </data>
+  <data name="CloseFindTip" xml:space="preserve">
+    <value>Close (Esc)</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="ReplaceAllTip" xml:space="preserve">
+    <value>Replace all (undone in one step)</value>
+  </data>
+  <data name="MatchCase" xml:space="preserve">
+    <value>Match case</value>
+  </data>
+  <data name="WholeWord" xml:space="preserve">
+    <value>Whole word</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SetStartTip" xml:space="preserve">
+    <value>Set the start to the playhead ([)</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="SetEndTip" xml:space="preserve">
+    <value>Set the end to the playhead (])</value>
+  </data>
+  <data name="SubtitleTextPlaceholder" xml:space="preserve">
+    <value>Subtitle text (Enter for a new line)</value>
+  </data>
+  <data name="Speaker" xml:space="preserve">
+    <value>Speaker</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Rename…</value>
+  </data>
+  <data name="RenameSpeakersTip" xml:space="preserve">
+    <value>Rename the speakers in all lines</value>
+  </data>
+  <data name="RenameSpeakers" xml:space="preserve">
+    <value>Rename speakers</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language: </value>
+  </data>
+  <data name="LineLanguageTip" xml:space="preserve">
+    <value>Change the line's language (Ctrl+Shift+L: next language)</value>
+  </data>
+  <data name="UncertainWords" xml:space="preserve">
+    <value>Uncertain words:</value>
+  </data>
+  <data name="PlayWordTip" xml:space="preserve">
+    <value>Play from just before this word</value>
+  </data>
+  <data name="BackToOriginal" xml:space="preserve">
+    <value>Back to original</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>Reviewed</value>
+  </data>
+  <data name="OriginalLabel" xml:space="preserve">
+    <value>Original: </value>
+  </data>
+  <data name="SecondsUnit" xml:space="preserve">
+    <value> s</value>
+  </data>
+  <data name="LanguageOfTheLine" xml:space="preserve">
+    <value>Language of the line</value>
+  </data>
+  <data name="ReadingSpeedTip" xml:space="preserve">
+    <value>Reading speed (characters/s)</value>
+  </data>
+  <data name="Style" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Checks" xml:space="preserve">
+    <value>Checks</value>
+  </data>
+  <data name="Errors" xml:space="preserve">
+    <value>errors</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>warnings</value>
+  </data>
+  <data name="LinesWithoutIssues" xml:space="preserve">
+    <value>clean lines</value>
+  </data>
+  <data name="FixOverlapsTip" xml:space="preserve">
+    <value>Ends overlapping lines just before the next one starts</value>
+  </data>
+  <data name="FixOverlaps" xml:space="preserve">
+    <value>Fix overlaps</value>
+  </data>
+  <data name="ExtendForSpeedTip" xml:space="preserve">
+    <value>Gives lines that go by too fast more time, up to the target reading speed, without touching the next line</value>
+  </data>
+  <data name="ExtendForReadingSpeed" xml:space="preserve">
+    <value>Extend for reading</value>
+  </data>
+  <data name="LineLabel" xml:space="preserve">
+    <value>Line </value>
+  </data>
+  <data name="LineCount" xml:space="preserve">
+    <value>{0} {0|line|lines}</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="ThisComputerHeading" xml:space="preserve">
+    <value>THIS COMPUTER</value>
+  </data>
+  <data name="UseRecommendedSettings" xml:space="preserve">
+    <value>Use the recommended settings</value>
+  </data>
+  <data name="DefaultTranscriptionEngine" xml:space="preserve">
+    <value>Default transcription engine</value>
+  </data>
+  <data name="WhisperModel" xml:space="preserve">
+    <value>Whisper model</value>
+  </data>
+  <data name="SpokenLanguage" xml:space="preserve">
+    <value>Spoken language</value>
+  </data>
+  <data name="WhisperAccuracy" xml:space="preserve">
+    <value>Whisper accuracy</value>
+  </data>
+  <data name="GlossaryHintOption" xml:space="preserve">
+    <value>Give Whisper the names in the glossary as a spelling hint (proper names come out better)</value>
+  </data>
+  <data name="NeuralEngineOption" xml:space="preserve">
+    <value>Neural Engine acceleration (Apple Silicon; downloads ~1.2 GB on first use, and the first run can take a few minutes)</value>
+  </data>
+  <data name="EngineHelp" xml:space="preserve">
+    <value>Whisper runs locally and is free. Gemini 3.5 Transcribe is better with noisy videos and many speakers, but costs money (~$0.005/min).</value>
+  </data>
+  <data name="UpdatesHeading" xml:space="preserve">
+    <value>UPDATES</value>
+  </data>
+  <data name="AutoUpdateOption" xml:space="preserve">
+    <value>Check for a new version at start-up (at most once a day)</value>
+  </data>
+  <data name="AutoUpdateHelp" xml:space="preserve">
+    <value>GitHub is only asked for the number of the latest version; your videos, projects and keys are not sent. On Windows, a version installed with Setup downloads the update itself; on macOS the release page opens.</value>
+  </data>
+  <data name="LanguageModel" xml:space="preserve">
+    <value>Language model (LLM)</value>
+  </data>
+  <data name="DefaultEngine" xml:space="preserve">
+    <value>Default engine</value>
+  </data>
+  <data name="LocalModelOllamaHeading" xml:space="preserve">
+    <value>LOCAL MODEL (OLLAMA)</value>
+  </data>
+  <data name="OllamaHelp" xml:space="preserve">
+    <value>Free, nothing leaves the computer, and there is no rate limit. Install Ollama (Windows: winget install Ollama.Ollama · macOS: brew install ollama), download a model (e.g. ollama pull gemma3:12b) and choose it here. A graphics card with 8 GB of memory or more is recommended.</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="ConnectAndList" xml:space="preserve">
+    <value>Connect and list</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="LinesPerRequest" xml:space="preserve">
+    <value>Lines per request</value>
+  </data>
+  <data name="RequestsAtOnce" xml:space="preserve">
+    <value>Requests at once</value>
+  </data>
+  <data name="ParallelHelp" xml:space="preserve">
+    <value>More than 1 needs free memory on the graphics card; OLLAMA_NUM_PARALLEL in Ollama must be at least this too.</value>
+  </data>
+  <data name="ThinkingOption" xml:space="preserve">
+    <value>Thinking mode (for models such as gemma4 and qwen3; much slower, rarely more accurate)</value>
+  </data>
+  <data name="GeminiCloudHeading" xml:space="preserve">
+    <value>GEMINI (CLOUD)</value>
+  </data>
+  <data name="EverydayModel" xml:space="preserve">
+    <value>Everyday model</value>
+  </data>
+  <data name="RefreshModels" xml:space="preserve">
+    <value>Refresh models</value>
+  </data>
+  <data name="QualityModeModel" xml:space="preserve">
+    <value>Quality mode model</value>
+  </data>
+  <data name="UseQualityMode" xml:space="preserve">
+    <value>Use quality mode (slower, more expensive)</value>
+  </data>
+  <data name="ReflectOption" xml:space="preserve">
+    <value>Review in a second pass (reflect; costs about twice as much)</value>
+  </data>
+  <data name="ShortenOption" xml:space="preserve">
+    <value>Shorten lines that exceed the reading speed, keeping their meaning</value>
+  </data>
+  <data name="CircumflexOption" xml:space="preserve">
+    <value>Keep the circumflex in Turkish (rüzgâr, kâr, hâlâ)</value>
+  </data>
+  <data name="FreeTierOption" xml:space="preserve">
+    <value>Free tier (one request at a time, small batches, stay under the requests per minute)</value>
+  </data>
+  <data name="FreeTierHelp" xml:space="preserve">
+    <value>Avoids timeouts and 429 errors with free Gemini keys; translation is slower but does not stop.</value>
+  </data>
+  <data name="MostRequestsPerMinute" xml:space="preserve">
+    <value>Maximum requests per minute</value>
+  </data>
+  <data name="SubtitleRules" xml:space="preserve">
+    <value>Subtitle rules</value>
+  </data>
+  <data name="MostCharactersPerLine" xml:space="preserve">
+    <value>Maximum characters per line</value>
+  </data>
+  <data name="MostLines" xml:space="preserve">
+    <value>Maximum lines</value>
+  </data>
+  <data name="ShortestDuration" xml:space="preserve">
+    <value>Minimum duration (s)</value>
+  </data>
+  <data name="LongestDuration" xml:space="preserve">
+    <value>Maximum duration (s)</value>
+  </data>
+  <data name="TargetReadingSpeed" xml:space="preserve">
+    <value>Target reading speed (characters/s)</value>
+  </data>
+  <data name="HighestReadingSpeed" xml:space="preserve">
+    <value>Maximum reading speed (characters/s)</value>
+  </data>
+  <data name="RulesHelp" xml:space="preserve">
+    <value>These rules affect the warnings, how new transcriptions are split into lines, and how the language model shortens lines.</value>
+  </data>
+  <data name="APIKeys" xml:space="preserve">
+    <value>API keys</value>
+  </data>
+  <data name="KeysKeptIn" xml:space="preserve">
+    <value>Keys are kept only in this computer's secure store:</value>
+  </data>
+  <data name="KeysNeverWritten" xml:space="preserve">
+    <value>. They are never written to project files, settings or logs.</value>
+  </data>
+  <data name="PasteGeminiKey" xml:space="preserve">
+    <value>Paste a new Gemini API key</value>
+  </data>
+  <data name="SaveKey" xml:space="preserve">
+    <value>Save key</value>
+  </data>
+  <data name="DeleteSavedKey" xml:space="preserve">
+    <value>Delete the saved key</value>
+  </data>
+  <data name="KeyboardShortcuts" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="ShortcutsHelp" xml:space="preserve">
+    <value>On macOS use ⌘ instead of Ctrl. While you type in a text box, the line shortcuts (Alt+arrow, [ ]) are off.</value>
+  </data>
+  <data name="Playback" xml:space="preserve">
+    <value>Playback</value>
+  </data>
+  <data name="Space" xml:space="preserve">
+    <value>Space</value>
+  </data>
+  <data name="ShortcutPlayPause" xml:space="preserve">
+    <value>Play / pause</value>
+  </data>
+  <data name="ShortcutFiveSeconds" xml:space="preserve">
+    <value>5 s back / forward</value>
+  </data>
+  <data name="ShortcutOneFrame" xml:space="preserve">
+    <value>One frame back / forward</value>
+  </data>
+  <data name="ShortcutMoveLine" xml:space="preserve">
+    <value>Move the selected line 100 ms back / forward</value>
+  </data>
+  <data name="ShortcutMoveStart" xml:space="preserve">
+    <value>Move only the start by 100 ms</value>
+  </data>
+  <data name="ShortcutSetStartEnd" xml:space="preserve">
+    <value>Set the start / end to the playhead</value>
+  </data>
+  <data name="ShortcutAddLine" xml:space="preserve">
+    <value>Add a new line at the playhead</value>
+  </data>
+  <data name="ShortcutSplit" xml:space="preserve">
+    <value>Split the line (at the cursor in the text box, else at the spoken word or in the middle)</value>
+  </data>
+  <data name="ShortcutMerge" xml:space="preserve">
+    <value>Merge with the next line</value>
+  </data>
+  <data name="EnterInATimeBox" xml:space="preserve">
+    <value>Enter (in a time box)</value>
+  </data>
+  <data name="ConfirmTheValue" xml:space="preserve">
+    <value>Confirm the value</value>
+  </data>
+  <data name="EditAndFile" xml:space="preserve">
+    <value>Edit and file</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="ShortcutFind" xml:space="preserve">
+    <value>Find and replace (Enter: next, Shift+Enter: previous, Esc: close)</value>
+  </data>
+  <data name="ShortcutSave" xml:space="preserve">
+    <value>Save / save as</value>
+  </data>
+  <data name="ImportSubtitles" xml:space="preserve">
+    <value>Import subtitles</value>
+  </data>
+  <data name="TranscribeTitle" xml:space="preserve">
+    <value>Transcribe</value>
+  </data>
+  <data name="ShortcutCommandBox" xml:space="preserve">
+    <value>Search or run a command</value>
+  </data>
+  <data name="TimelineMouse" xml:space="preserve">
+    <value>Timeline (mouse)</value>
+  </data>
+  <data name="ClickDragOnEmptySpace" xml:space="preserve">
+    <value>Click / drag (on empty space)</value>
+  </data>
+  <data name="ShortcutGoToMoment" xml:space="preserve">
+    <value>Go to that moment</value>
+  </data>
+  <data name="DragABlock" xml:space="preserve">
+    <value>Drag a block</value>
+  </data>
+  <data name="ShortcutMoveBlock" xml:space="preserve">
+    <value>Move the line in time (does not run into its neighbors)</value>
+  </data>
+  <data name="DragAnEdge" xml:space="preserve">
+    <value>Drag an edge</value>
+  </data>
+  <data name="ShortcutMoveEdge" xml:space="preserve">
+    <value>Change the start or the end</value>
+  </data>
+  <data name="Wheel" xml:space="preserve">
+    <value>Wheel</value>
+  </data>
+  <data name="ScrollSideways" xml:space="preserve">
+    <value>Scroll sideways</value>
+  </data>
+  <data name="CtrlWheel" xml:space="preserve">
+    <value>Ctrl+wheel</value>
+  </data>
+  <data name="ZoomInOut" xml:space="preserve">
+    <value>Zoom in / out</value>
+  </data>
+  <data name="StyleTabMouse" xml:space="preserve">
+    <value>Style tab (mouse)</value>
+  </data>
+  <data name="DragTheSubtitle" xml:space="preserve">
+    <value>Drag the subtitle</value>
+  </data>
+  <data name="ShortcutMoveSubtitle" xml:space="preserve">
+    <value>Move it on the video (Alt: does not snap to the guides)</value>
+  </data>
+  <data name="DragACorner" xml:space="preserve">
+    <value>Drag a corner</value>
+  </data>
+  <data name="ShortcutResizeText" xml:space="preserve">
+    <value>Make the text larger / smaller</value>
+  </data>
+  <data name="ArrowShiftArrow" xml:space="preserve">
+    <value>Arrow / Shift+arrow</value>
+  </data>
+  <data name="ShortcutMoveInSteps" xml:space="preserve">
+    <value>Move the held subtitle in small / large steps</value>
+  </data>
+  <data name="DragANumber" xml:space="preserve">
+    <value>Drag a number</value>
+  </data>
+  <data name="ShortcutChangeValue" xml:space="preserve">
+    <value>Change the value (Shift: fine steps)</value>
+  </data>
+  <data name="DoubleClickALabel" xml:space="preserve">
+    <value>Double-click a label</value>
+  </data>
+  <data name="ShortcutResetValue" xml:space="preserve">
+    <value>Go back to the default value</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="TemplatesHelp" xml:space="preserve">
+    <value>Each card shows the template on this video. Click to apply it; Ctrl+Z undoes it.</value>
+  </data>
+  <data name="PreparingThePreview" xml:space="preserve">
+    <value>Preparing the preview…</value>
+  </data>
+  <data name="BuiltInMark" xml:space="preserve">
+    <value>· built in</value>
+  </data>
+  <data name="SaveAsTemplateEllipsis" xml:space="preserve">
+    <value>Save as template…</value>
+  </data>
+  <data name="SaveAsTemplateTip" xml:space="preserve">
+    <value>Save the current look to use in all projects</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Import…</value>
+  </data>
+  <data name="ExportEllipsis" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="DeleteTemplateTip" xml:space="preserve">
+    <value>Only your own templates can be deleted</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="AddFromFile" xml:space="preserve">
+    <value>Add from file…</value>
+  </data>
+  <data name="AddFontTip" xml:space="preserve">
+    <value>Copies the TTF/OTF file to the fonts folder next to the project; the preview and the video use this font, and it still works when the project moves to another computer</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="LetterSpacing" xml:space="preserve">
+    <value>Letter spacing</value>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="Italic" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Underline</value>
+  </data>
+  <data name="UppercaseHeading" xml:space="preserve">
+    <value>UPPERCASE</value>
+  </data>
+  <data name="UppercaseTip" xml:space="preserve">
+    <value>Each line is uppercased by the rules of its own language (in Turkish i → İ)</value>
+  </data>
+  <data name="ShowTheSpeakersName" xml:space="preserve">
+    <value>Show the speaker's name</value>
+  </data>
+  <data name="ShowSpeakerTip" xml:space="preserve">
+    <value>When the speaker changes, the name is written before the line (“Enes: …”)</value>
+  </data>
+  <data name="ColorAndOutline" xml:space="preserve">
+    <value>Color and outline</value>
+  </data>
+  <data name="TextColor" xml:space="preserve">
+    <value>Text color</value>
+  </data>
+  <data name="OutlineWidth" xml:space="preserve">
+    <value>Outline width</value>
+  </data>
+  <data name="OutlineColor" xml:space="preserve">
+    <value>Outline color</value>
+  </data>
+  <data name="Shadow" xml:space="preserve">
+    <value>Shadow</value>
+  </data>
+  <data name="ShadowColor" xml:space="preserve">
+    <value>Shadow color</value>
+  </data>
+  <data name="Box" xml:space="preserve">
+    <value>Box</value>
+  </data>
+  <data name="BoxColor" xml:space="preserve">
+    <value>Box color</value>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>Opacity (%)</value>
+  </data>
+  <data name="HorizontalPadding" xml:space="preserve">
+    <value>Horizontal padding</value>
+  </data>
+  <data name="VerticalPadding" xml:space="preserve">
+    <value>Vertical padding</value>
+  </data>
+  <data name="CornerRadius" xml:space="preserve">
+    <value>Corner radius</value>
+  </data>
+  <data name="CornerRadiusHelp" xml:space="preserve">
+    <value>0 = square corners. A rounded box is drawn from the text width measured in the font file; lines that cannot be measured, or are long enough to wrap by themselves, get a square box.</value>
+  </data>
+  <data name="BorderWidth" xml:space="preserve">
+    <value>Border width</value>
+  </data>
+  <data name="BorderColor" xml:space="preserve">
+    <value>Border color</value>
+  </data>
+  <data name="Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="Alignment" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="TopLeft" xml:space="preserve">
+    <value>Top left</value>
+  </data>
+  <data name="TopCenter" xml:space="preserve">
+    <value>Top center</value>
+  </data>
+  <data name="TopRight" xml:space="preserve">
+    <value>Top right</value>
+  </data>
+  <data name="MiddleLeft" xml:space="preserve">
+    <value>Middle left</value>
+  </data>
+  <data name="Center" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="MiddleRight" xml:space="preserve">
+    <value>Middle right</value>
+  </data>
+  <data name="BottomLeft" xml:space="preserve">
+    <value>Bottom left</value>
+  </data>
+  <data name="BottomCenter" xml:space="preserve">
+    <value>Bottom center (most common)</value>
+  </data>
+  <data name="BottomRight" xml:space="preserve">
+    <value>Bottom right</value>
+  </data>
+  <data name="TopBottomMargin" xml:space="preserve">
+    <value>Top/bottom margin</value>
+  </data>
+  <data name="LeftMargin" xml:space="preserve">
+    <value>Left margin</value>
+  </data>
+  <data name="RightMargin" xml:space="preserve">
+    <value>Right margin</value>
+  </data>
+  <data name="ShowTheSafeAreaGuides" xml:space="preserve">
+    <value>Show the safe area guides</value>
+  </data>
+  <data name="SafeAreaHelp" xml:space="preserve">
+    <value>White: action safe area (93%), yellow: title safe area (90%). Only in the preview, never in the video.</value>
+  </data>
+  <data name="DragSubtitleHelp" xml:space="preserve">
+    <value>You can grab the subtitle on the video to move it, and pull its corner to resize it. It snaps to the center and the safe area; Alt turns that off.</value>
+  </data>
+  <data name="Effects" xml:space="preserve">
+    <value>Effects</value>
+  </data>
+  <data name="FadeInAndOut" xml:space="preserve">
+    <value>Fade in and out</value>
+  </data>
+  <data name="FadeInMs" xml:space="preserve">
+    <value>Fade in (ms)</value>
+  </data>
+  <data name="FadeOutMs" xml:space="preserve">
+    <value>Fade out (ms)</value>
+  </data>
+  <data name="WordByWordHighlight" xml:space="preserve">
+    <value>Word-by-word highlight (karaoke)</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="HighlightColor" xml:space="preserve">
+    <value>Highlight color</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="BilingualMode" xml:space="preserve">
+    <value>Bilingual mode</value>
+  </data>
+  <data name="BilingualModeTip" xml:space="preserve">
+    <value>Show a second track below the chosen one</value>
+  </data>
+  <data name="SecondTrack" xml:space="preserve">
+    <value>Second track</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="SpaceBetween" xml:space="preserve">
+    <value>Space between</value>
+  </data>
+  <data name="SubtitlesByLanguage" xml:space="preserve">
+    <value>Subtitles by language</value>
+  </data>
+  <data name="PlanOption" xml:space="preserve">
+    <value>Show different subtitles depending on the spoken language</value>
+  </data>
+  <data name="Above" xml:space="preserve">
+    <value>Above</value>
+  </data>
+  <data name="Below" xml:space="preserve">
+    <value>Below</value>
+  </data>
+  <data name="TranslateWhatIsMissing" xml:space="preserve">
+    <value>Translate what is missing</value>
+  </data>
+  <data name="FillPlanTip" xml:space="preserve">
+    <value>Sends only the missing lines to the AI (a paid API may be used)</value>
+  </data>
+  <data name="Tracks" xml:space="preserve">
+    <value>Tracks</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="AddAnEmptyTrack" xml:space="preserve">
+    <value>Add an empty track</value>
+  </data>
+  <data name="TakeTimingFromTheSource" xml:space="preserve">
+    <value>Copy timing from source</value>
+  </data>
+  <data name="TakeTimingTip" xml:space="preserve">
+    <value>If you fixed the timing in the source track, this copies the same start/end times to this track's lines (the text does not change)</value>
+  </data>
+  <data name="DeleteEllipsis" xml:space="preserve">
+    <value>Delete…</value>
+  </data>
+  <data name="TracksHelp" xml:space="preserve">
+    <value>The order here is the order of the tracks in an export. You can edit names and languages in the list.</value>
+  </data>
+  <data name="LanguageCodeTip" xml:space="preserve">
+    <value>Language code: tr, en, de…</value>
+  </data>
+  <data name="TranscribeWindowTitle" xml:space="preserve">
+    <value>Transcribe</value>
+  </data>
+  <data name="TranscribeInfo" xml:space="preserve">
+    <value>The speech is recognized with word timings and split into readable lines; the result becomes a new “Source” track.</value>
+  </data>
+  <data name="TellSpeakersApart" xml:space="preserve">
+    <value>Tell speakers apart</value>
+  </data>
+  <data name="NumberOfSpeakers" xml:space="preserve">
+    <value>Number of speakers</value>
+  </data>
+  <data name="UseCachedResult" xml:space="preserve">
+    <value>Use the earlier result in the project (free, instant)</value>
+  </data>
+  <data name="TranslateInfo" xml:space="preserve">
+    <value>The chosen track is translated as a new track; the timing is copied exactly and the source track does not change. Your edited text is what gets translated.</value>
+  </data>
+  <data name="SourceTrack" xml:space="preserve">
+    <value>Source track</value>
+  </data>
+  <data name="TargetLanguages" xml:space="preserve">
+    <value>Target languages</value>
+  </data>
+  <data name="NoTargetLanguage" xml:space="preserve">
+    <value>Choose at least one target language (the source track's own language cannot be chosen).</value>
+  </data>
+  <data name="KoreanInfo" xml:space="preserve">
+    <value>Korean: polite spoken style (해요체), names in Hangul; at most 16 characters per line and 12 characters per second. Burning it into the video needs a font with Hangul.</value>
+  </data>
+  <data name="RefreshContextForTranslation" xml:space="preserve">
+    <value>First work out the video's context (summary, tone, speakers → consistent terms and pronouns)</value>
+  </data>
+  <data name="ReviewPassForTranslation" xml:space="preserve">
+    <value>Review in a second pass (more natural and consistent, costs about twice as much)</value>
+  </data>
+  <data name="DiagnosticsFileName" xml:space="preserve">
+    <value>LingoCue-diagnostics-{0:yyyyMMdd-HHmm}.zip</value>
+  </data>
+  <data name="Installation" xml:space="preserve">
+    <value>Installation</value>
+  </data>
+  <data name="InstalledWithSetup" xml:space="preserve">
+    <value>Setup.exe (updates itself)</value>
+  </data>
+  <data name="InstalledOtherwise" xml:space="preserve">
+    <value>portable / macOS / development</value>
+  </data>
+  <data name="OperatingSystem" xml:space="preserve">
+    <value>Operating system</value>
+  </data>
+  <data name="Runtime" xml:space="preserve">
+    <value>Runtime</value>
+  </data>
+  <data name="LanguageAndRegion" xml:space="preserve">
+    <value>Language/region</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="SystemMemory" xml:space="preserve">
+    <value>System memory</value>
+  </data>
+  <data name="Best" xml:space="preserve">
+    <value>best</value>
+  </data>
+  <data name="Fast" xml:space="preserve">
+    <value>fast</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>automatic</value>
+  </data>
+  <data name="LanguageModelProvider" xml:space="preserve">
+    <value>Language model provider</value>
+  </data>
+  <data name="FreeTier" xml:space="preserve">
+    <value>Free tier</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>on</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>off</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Update check</value>
+  </data>
+  <data name="FFmpegVersion" xml:space="preserve">
+    <value>FFmpeg version</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>not found</value>
+  </data>
+  <data name="ModelFolder" xml:space="preserve">
+    <value>Model folder</value>
+  </data>
+  <data name="DownloadedModels" xml:space="preserve">
+    <value>Downloaded models</value>
+  </data>
+  <data name="AddSubtitleQuestion" xml:space="preserve">
+    <value>How should "{0}" be added? The track "{1}" has {2} {2|line|lines}.</value>
+  </data>
+  <data name="AddAsANewTrack" xml:space="preserve">
+    <value>Add as a new track</value>
+  </data>
+  <data name="ReplaceTheCurrentTrack" xml:space="preserve">
+    <value>Replace the current track</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="SaveChangesQuestion" xml:space="preserve">
+    <value>"{0}" has unsaved changes. Do you want to save them?</value>
+  </data>
+  <data name="DontSave" xml:space="preserve">
+    <value>Don't save</value>
+  </data>
+  <data name="VideoOrAudio" xml:space="preserve">
+    <value>Video or audio</value>
+  </data>
+  <data name="LingoCueProject" xml:space="preserve">
+    <value>LingoCue project</value>
+  </data>
+  <data name="SubtitlesSRTVTTASS" xml:space="preserve">
+    <value>Subtitles (SRT, VTT, ASS)</value>
+  </data>
+  <data name="LingoCueStyleTemplateJSON" xml:space="preserve">
+    <value>LingoCue style template (JSON)</value>
+  </data>
+  <data name="FontTTFOTF" xml:space="preserve">
+    <value>Font (TTF, OTF)</value>
+  </data>
+  <data name="ImportAStyleTemplate" xml:space="preserve">
+    <value>Import a style template</value>
+  </data>
+  <data name="ExportTheStyleTemplate" xml:space="preserve">
+    <value>Export the style template</value>
+  </data>
+  <data name="AddAFontFile" xml:space="preserve">
+    <value>Add a font file</value>
+  </data>
+  <data name="MatroskaVideoMKV" xml:space="preserve">
+    <value>Matroska video (MKV)</value>
+  </data>
+  <data name="ExportTheVideo" xml:space="preserve">
+    <value>Export the video</value>
+  </data>
+  <data name="SaveTheProject" xml:space="preserve">
+    <value>Save the project</value>
+  </data>
+  <data name="ExportTheSubtitles" xml:space="preserve">
+    <value>Export the subtitles</value>
+  </data>
+  <data name="MacOSKeychain" xml:space="preserve">
+    <value>macOS Keychain</value>
+  </data>
+  <data name="WindowsCredentialManager" xml:space="preserve">
+    <value>Windows Credential Manager</value>
+  </data>
+  <data name="KeyFromEnvironment" xml:space="preserve">
+    <value>Using the GEMINI_API_KEY environment variable (it takes precedence over the saved key).</value>
+  </data>
+  <data name="AKeyIsSaved" xml:space="preserve">
+    <value>A key is saved.</value>
+  </data>
+  <data name="NoKeyEntered" xml:space="preserve">
+    <value>No key entered.</value>
+  </data>
+  <data name="KeySavedIn" xml:space="preserve">
+    <value>The key was saved in {0}.</value>
+  </data>
+  <data name="KeyNotSaved" xml:space="preserve">
+    <value>Could not be saved: {0}</value>
+  </data>
+  <data name="KeyDeleted" xml:space="preserve">
+    <value>The saved key was deleted.</value>
+  </data>
+  <data name="KeyNotDeleted" xml:space="preserve">
+    <value>Could not be deleted: {0}</value>
+  </data>
+  <data name="FindingTheModel" xml:space="preserve">
+    <value>Finding the model…</value>
+  </data>
+  <data name="ModelListFailed" xml:space="preserve">
+    <value>The model list could not be loaded: {0}</value>
+  </data>
+  <data name="PriceWithPaidKey" xml:space="preserve">
+    <value>~${0} (with a paid key)</value>
+  </data>
+  <data name="PriceUnknown" xml:space="preserve">
+    <value>price unknown</value>
+  </data>
+  <data name="FreeTierPrice" xml:space="preserve">
+    <value> · $0 on the free tier (limited speed)</value>
+  </data>
+  <data name="NoFreeTier" xml:space="preserve">
+    <value> · this model has no free tier</value>
+  </data>
+  <data name="CorrectionEstimate" xml:space="preserve">
+    <value>Model: {0} · about {1:N0} input + {2:N0} output tokens · {3}{4}</value>
+  </data>
+  <data name="LineNotProcessed" xml:space="preserve">
+    <value>The AI could not process this line; the original text was kept.</value>
+  </data>
+  <data name="DoubtfulLine" xml:space="preserve">
+    <value>Speech recognition is unsure about this line (or may have made it up from silence); listen and check.</value>
+  </data>
+  <data name="LineChangedALot" xml:space="preserve">
+    <value>Changed a lot; please check.</value>
+  </data>
+  <data name="LineChanged" xml:space="preserve">
+    <value>Changed by the AI or by you.</value>
+  </data>
+  <data name="CueReadingSpeedError" xml:space="preserve">
+    <value>Reading speed much too high ({0} &gt; {1} CPS)</value>
+  </data>
+  <data name="CueReadingSpeedWarning" xml:space="preserve">
+    <value>Reading speed high ({0} &gt; {1} CPS)</value>
+  </data>
+  <data name="GeminiCloud" xml:space="preserve">
+    <value>Gemini (cloud)</value>
+  </data>
+  <data name="LocalModelEstimate" xml:space="preserve">
+    <value>Local model: {0} · free, nothing leaves the computer · the time depends on the computer and its graphics card (the first request loads the model).</value>
+  </data>
+  <data name="MixedTrackDetails" xml:space="preserve">
+    <value>{0} · mixed ({1}) · {2} {2|line|lines}</value>
+  </data>
+  <data name="TrackWithLanguageDetails" xml:space="preserve">
+    <value>{0} · {1} · {2} {2|line|lines}</value>
+  </data>
+  <data name="FormatSrt" xml:space="preserve">
+    <value>SRT — Premiere Pro, YouTube, most players</value>
+  </data>
+  <data name="FormatVtt" xml:space="preserve">
+    <value>WebVTT — web players</value>
+  </data>
+  <data name="FormatAss" xml:space="preserve">
+    <value>ASS — with style, karaoke and bilingual layout</value>
+  </data>
+  <data name="EncoderX264" xml:space="preserve">
+    <value>Processor (x264) — best quality for its size, works everywhere</value>
+  </data>
+  <data name="EncoderNvenc" xml:space="preserve">
+    <value>NVIDIA graphics card (NVENC) — much faster, slightly larger file</value>
+  </data>
+  <data name="EncoderAmf" xml:space="preserve">
+    <value>AMD graphics card (AMF) — much faster, slightly larger file</value>
+  </data>
+  <data name="EncoderQuickSync" xml:space="preserve">
+    <value>Intel graphics (Quick Sync) — fast, slightly larger file</value>
+  </data>
+  <data name="EncoderVideoToolbox" xml:space="preserve">
+    <value>Apple hardware (VideoToolbox) — much faster, slightly larger file</value>
+  </data>
+  <data name="ExportFontMissing" xml:space="preserve">
+    <value>The font "{0}" is not on this computer; the video will use another one. Add the font file to the project in the Style panel.</value>
+  </data>
+  <data name="ExportFontLacksLetters" xml:space="preserve">
+    <value>The font "{0}" lacks some Turkish letters; those letters are drawn with another font.</value>
+  </data>
+  <data name="BilingualModeAdds" xml:space="preserve">
+    <value>Bilingual mode is on: "{0}" is added below.</value>
+  </data>
+  <data name="CodecQuickTimeAnimation" xml:space="preserve">
+    <value>QuickTime Animation — lossless, very small file</value>
+  </data>
+  <data name="CodecProRes4444" xml:space="preserve">
+    <value>Apple ProRes 4444 — widest compatibility, large file</value>
+  </data>
+  <data name="FormatH264" xml:space="preserve">
+    <value>H.264 · MP4 — for sharing (YouTube, social media), 8 bit</value>
+  </data>
+  <data name="FormatHevc" xml:space="preserve">
+    <value>HEVC 10 bit · MP4 — high quality, for 4K and 10-bit sources</value>
+  </data>
+  <data name="FormatProRes" xml:space="preserve">
+    <value>ProRes 422 HQ · MOV — master copy for editing (~2.6 GB per minute at 4K)</value>
+  </data>
+  <data name="HevcNeedsProcessor" xml:space="preserve">
+    <value>The chosen hardware cannot encode HEVC 10 bit; the processor (x265) is used. It is slower (about twice real time at 4K).</value>
+  </data>
+  <data name="HevcOnProcessor" xml:space="preserve">
+    <value>Uses x265 on the processor: best quality for its size, but slow (about twice real time at 4K).</value>
+  </data>
+  <data name="ProResInfo" xml:space="preserve">
+    <value>ProRes is encoded on the processor and has no quality setting. The picture is still encoded once more; if you want no loss at all, use "Subtitle overlay".</value>
+  </data>
+  <data name="QualityVeryHigh" xml:space="preserve">
+    <value>Very high quality (large file)</value>
+  </data>
+  <data name="QualityHigh" xml:space="preserve">
+    <value>High quality (recommended)</value>
+  </data>
+  <data name="QualityBalanced" xml:space="preserve">
+    <value>Balanced</value>
+  </data>
+  <data name="QualitySmallFile" xml:space="preserve">
+    <value>Small file</value>
+  </data>
+  <data name="SaveEllipsis" xml:space="preserve">
+    <value>Save…</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Add to queue…</value>
+  </data>
+  <data name="NewTerm" xml:space="preserve">
+    <value>new term</value>
+  </data>
+  <data name="CommandBoxTip" xml:space="preserve">
+    <value>Search commands, settings, tracks or lines ({0})</value>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>Command</value>
+  </data>
+  <data name="TranscribeEllipsis" xml:space="preserve">
+    <value>Transcribe…</value>
+  </data>
+  <data name="KeywordsTranscribe" xml:space="preserve">
+    <value>speech to text recognize subtitles whisper</value>
+  </data>
+  <data name="CorrectEllipsis" xml:space="preserve">
+    <value>Correct…</value>
+  </data>
+  <data name="KeywordsCorrect" xml:space="preserve">
+    <value>ai spelling mistakes fix proofread</value>
+  </data>
+  <data name="TranslateEllipsis" xml:space="preserve">
+    <value>Translate…</value>
+  </data>
+  <data name="KeywordsTranslate" xml:space="preserve">
+    <value>translation language english turkish korean</value>
+  </data>
+  <data name="KeywordsExport" xml:space="preserve">
+    <value>srt vtt ass mp4 video burn save</value>
+  </data>
+  <data name="OpenVideoOrAudioEllipsis" xml:space="preserve">
+    <value>Open video or audio…</value>
+  </data>
+  <data name="KeywordsOpenVideo" xml:space="preserve">
+    <value>file mp4 mov wav mp3</value>
+  </data>
+  <data name="OpenProjectEllipsis" xml:space="preserve">
+    <value>Open project…</value>
+  </data>
+  <data name="KeywordsOpenProject" xml:space="preserve">
+    <value>file lingocue</value>
+  </data>
+  <data name="KeywordsTrack" xml:space="preserve">
+    <value>track subtitles {0} {1}</value>
+  </data>
+  <data name="KeywordsSave" xml:space="preserve">
+    <value>project</value>
+  </data>
+  <data name="SaveAs" xml:space="preserve">
+    <value>Save as…</value>
+  </data>
+  <data name="KeywordsSaveAs" xml:space="preserve">
+    <value>project</value>
+  </data>
+  <data name="ImportSubtitlesEllipsis" xml:space="preserve">
+    <value>Import subtitles…</value>
+  </data>
+  <data name="KeywordsImport" xml:space="preserve">
+    <value>srt vtt ass</value>
+  </data>
+  <data name="KeywordsRedo" xml:space="preserve">
+    <value>again</value>
+  </data>
+  <data name="FindAndReplace" xml:space="preserve">
+    <value>Find and replace…</value>
+  </data>
+  <data name="KeywordsFind" xml:space="preserve">
+    <value>search text</value>
+  </data>
+  <data name="NewLine" xml:space="preserve">
+    <value>New line</value>
+  </data>
+  <data name="KeywordsNewLine" xml:space="preserve">
+    <value>add subtitle</value>
+  </data>
+  <data name="SplitLine" xml:space="preserve">
+    <value>Split line</value>
+  </data>
+  <data name="KeywordsSplit" xml:space="preserve">
+    <value>divide cut</value>
+  </data>
+  <data name="MergeWithNext" xml:space="preserve">
+    <value>Merge with next</value>
+  </data>
+  <data name="KeywordsMerge" xml:space="preserve">
+    <value>line join</value>
+  </data>
+  <data name="KeywordsOverlaps" xml:space="preserve">
+    <value>check overlapping lines</value>
+  </data>
+  <data name="KeywordsReadingSpeed" xml:space="preserve">
+    <value>check fast lines duration</value>
+  </data>
+  <data name="RetryFailedLines" xml:space="preserve">
+    <value>Retry failed lines</value>
+  </data>
+  <data name="KeywordsRetry" xml:space="preserve">
+    <value>translation correction error</value>
+  </data>
+  <data name="KeywordsTracks" xml:space="preserve">
+    <value>track manage delete duplicate name</value>
+  </data>
+  <data name="GlossaryAndContextEllipsis" xml:space="preserve">
+    <value>Glossary and context…</value>
+  </data>
+  <data name="KeywordsGlossary" xml:space="preserve">
+    <value>terms</value>
+  </data>
+  <data name="ChecksTab" xml:space="preserve">
+    <value>Checks tab</value>
+  </data>
+  <data name="Go" xml:space="preserve">
+    <value>Go</value>
+  </data>
+  <data name="KeywordsChecks" xml:space="preserve">
+    <value>error warning quality reading speed</value>
+  </data>
+  <data name="KeywordsStyle" xml:space="preserve">
+    <value>style look </value>
+  </data>
+  <data name="PreferencesEllipsis" xml:space="preserve">
+    <value>Preferences…</value>
+  </data>
+  <data name="KeywordsPreferences" xml:space="preserve">
+    <value>settings api key gemini ollama model</value>
+  </data>
+  <data name="ThemeSystem" xml:space="preserve">
+    <value>Theme: System</value>
+  </data>
+  <data name="KeywordsTheme" xml:space="preserve">
+    <value>appearance</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>Theme: Light</value>
+  </data>
+  <data name="KeywordsThemeLight" xml:space="preserve">
+    <value>appearance bright</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>Theme: Dark</value>
+  </data>
+  <data name="KeywordsThemeDark" xml:space="preserve">
+    <value>appearance night</value>
+  </data>
+  <data name="UserGuide" xml:space="preserve">
+    <value>User guide</value>
+  </data>
+  <data name="KeywordsGuide" xml:space="preserve">
+    <value>help</value>
+  </data>
+  <data name="KeyboardShortcutsEllipsis" xml:space="preserve">
+    <value>Keyboard shortcuts…</value>
+  </data>
+  <data name="KeywordsShortcuts" xml:space="preserve">
+    <value>help keys</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="KeywordsUpdates" xml:space="preserve">
+    <value>version new update</value>
+  </data>
+  <data name="CreateADiagnosticsPackageEllipsis" xml:space="preserve">
+    <value>Create a diagnostics package…</value>
+  </data>
+  <data name="KeywordsDiagnostics" xml:space="preserve">
+    <value>help error log</value>
+  </data>
+  <data name="OpenTheLogFolder" xml:space="preserve">
+    <value>Open the log folder</value>
+  </data>
+  <data name="KeywordsLogs" xml:space="preserve">
+    <value>help error</value>
+  </data>
+  <data name="ReportABugGitHub" xml:space="preserve">
+    <value>Report a bug (GitHub)</value>
+  </data>
+  <data name="KeywordsBug" xml:space="preserve">
+    <value>help problem issue</value>
+  </data>
+  <data name="KeywordsAbout" xml:space="preserve">
+    <value>version license</value>
+  </data>
+  <data name="RecentFile" xml:space="preserve">
+    <value>Recent file</value>
+  </data>
+  <data name="KeywordsRecentFile" xml:space="preserve">
+    <value>open </value>
+  </data>
+  <data name="Templates" xml:space="preserve">
+    <value>Templates</value>
+  </data>
+  <data name="KeywordsTemplates" xml:space="preserve">
+    <value>preset youtube netflix shorts</value>
+  </data>
+  <data name="KeywordsSize" xml:space="preserve">
+    <value>text font size points</value>
+  </data>
+  <data name="KeywordsFont" xml:space="preserve">
+    <value>typeface</value>
+  </data>
+  <data name="KeywordsLetterSpacing" xml:space="preserve">
+    <value>text</value>
+  </data>
+  <data name="KeywordsTextColor" xml:space="preserve">
+    <value>colour</value>
+  </data>
+  <data name="KeywordsOutlineWidth" xml:space="preserve">
+    <value>border edge stroke</value>
+  </data>
+  <data name="KeywordsOutlineColor" xml:space="preserve">
+    <value>border colour stroke</value>
+  </data>
+  <data name="BackgroundBox" xml:space="preserve">
+    <value>Background box</value>
+  </data>
+  <data name="KeywordsBox" xml:space="preserve">
+    <value>band strip background</value>
+  </data>
+  <data name="KeywordsOpacity" xml:space="preserve">
+    <value>box transparency</value>
+  </data>
+  <data name="KeywordsCornerRadius" xml:space="preserve">
+    <value>box</value>
+  </data>
+  <data name="KeywordsAlignment" xml:space="preserve">
+    <value>position top bottom middle left right</value>
+  </data>
+  <data name="KeywordsMargin" xml:space="preserve">
+    <value>position edge height</value>
+  </data>
+  <data name="SafeAreaGuides" xml:space="preserve">
+    <value>Safe area guides</value>
+  </data>
+  <data name="KeywordsSafeArea" xml:space="preserve">
+    <value>position</value>
+  </data>
+  <data name="KeywordsFade" xml:space="preserve">
+    <value>effect fade</value>
+  </data>
+  <data name="Karaoke" xml:space="preserve">
+    <value>Karaoke</value>
+  </data>
+  <data name="KeywordsKaraoke" xml:space="preserve">
+    <value>word by word highlight shorts</value>
+  </data>
+  <data name="KeywordsBilingual" xml:space="preserve">
+    <value>second track two languages</value>
+  </data>
+  <data name="KeywordsPlan" xml:space="preserve">
+    <value>plan mixed language</value>
+  </data>
+  <data name="LineAtTime" xml:space="preserve">
+    <value>Line {0} · {1:m\:ss}</value>
+  </data>
+  <data name="SampleSubtitle" xml:space="preserve">
+    <value>Sample subtitle line
+second line</value>
+  </data>
+  <data name="UntitledProject" xml:space="preserve">
+    <value>Untitled project</value>
+  </data>
+  <data name="ReadyToBegin" xml:space="preserve">
+    <value>Ready. To begin, open a video or a project, or drag one here.</value>
+  </data>
+  <data name="AudioOnlyTile" xml:space="preserve">
+    <value>Audio only</value>
+  </data>
+  <data name="Canceling" xml:space="preserve">
+    <value>Canceling…</value>
+  </data>
+  <data name="NoAudioOrVideo" xml:space="preserve">
+    <value>This file has no audio or video stream.</value>
+  </data>
+  <data name="FfmpegNotFoundTitle" xml:space="preserve">
+    <value>FFmpeg was not found</value>
+  </data>
+  <data name="VideoNotOpened" xml:space="preserve">
+    <value>The video could not be opened: {0}</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="AudioTrackCount" xml:space="preserve">
+    <value>{0} audio {0|track|tracks}</value>
+  </data>
+  <data name="NoAudio" xml:space="preserve">
+    <value>no audio</value>
+  </data>
+  <data name="AudioFileStatus" xml:space="preserve">
+    <value>{0} · audio only · {1} · {2}</value>
+  </data>
+  <data name="FfmpegLacksLibass" xml:space="preserve">
+    <value>The FFmpeg in use cannot burn subtitles into a video (it has no libass). Reinstalling LingoCue fixes this; your settings and projects are not deleted.</value>
+  </data>
+  <data name="FfmpegMissingHelp" xml:space="preserve">
+    <value>FFmpeg was not found: one of the app's files is missing. Reinstall LingoCue; your settings and projects are not deleted.</value>
+  </data>
+  <data name="ProjectNotSaved" xml:space="preserve">
+    <value>The project could not be saved: {0}</value>
+  </data>
+  <data name="SavedAs" xml:space="preserve">
+    <value>Saved: {0}</value>
+  </data>
+  <data name="NotExported" xml:space="preserve">
+    <value>Could not be exported: {0}</value>
+  </data>
+  <data name="SubtitleFilesFolder" xml:space="preserve">
+    <value>Folder for the subtitle files</value>
+  </data>
+  <data name="ExportedOne" xml:space="preserve">
+    <value>Exported ({0}): {1}</value>
+  </data>
+  <data name="ExportedFiles" xml:space="preserve">
+    <value>{0} subtitle {0|file|files} exported ({1}): {2}</value>
+  </data>
+  <data name="FileSuffixOverlay" xml:space="preserve">
+    <value>subtitle-overlay</value>
+  </data>
+  <data name="FileSuffixBurnIn" xml:space="preserve">
+    <value>subtitled</value>
+  </data>
+  <data name="FileSuffixSoftSubtitles" xml:space="preserve">
+    <value>subtitle-track</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Added to the queue: {0} — follow it under Jobs at the bottom right.</value>
+  </data>
+  <data name="ExportRunningTitle" xml:space="preserve">
+    <value>An export is running</value>
+  </data>
+  <data name="ExportsRunning" xml:space="preserve">
+    <value>{0} export {0|job has|jobs have} not finished. Closing the app cancels {0|it|them}.</value>
+  </data>
+  <data name="CancelAndClose" xml:space="preserve">
+    <value>Cancel and close</value>
+  </data>
+  <data name="DiagnosticsReady" xml:space="preserve">
+    <value>The diagnostics package is ready</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>{0} was saved to the desktop. It contains a summary, the recent logs and the settings. The path of your home folder is hidden; recent files and API keys are not in the package. The logs may show the names of videos and projects you opened; you can look inside the zip before you share it. Nothing is sent automatically.</value>
+  </data>
+  <data name="DiagnosticsFailed" xml:space="preserve">
+    <value>The diagnostics package could not be created</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>An unexpected error occurred</value>
+  </data>
+  <data name="UnexpectedErrorHelp" xml:space="preserve">
+    <value>{0}
+
+You should save your work. You can create a diagnostics package and attach it to a bug report.</value>
+  </data>
+  <data name="CreateADiagnosticsPackage" xml:space="preserve">
+    <value>Create a diagnostics package</value>
+  </data>
+  <data name="Undone" xml:space="preserve">
+    <value>Undone.</value>
+  </data>
+  <data name="Redone" xml:space="preserve">
+    <value>Redone.</value>
+  </data>
+  <data name="UnsupportedFile" xml:space="preserve">
+    <value>Unsupported file type: {0}. You can open a video ({1}), audio ({2}), subtitles ({3}) or a {4} project.</value>
+  </data>
+  <data name="OpeningFile" xml:space="preserve">
+    <value>Opening: {0}</value>
+  </data>
+  <data name="OpeningTheProject" xml:space="preserve">
+    <value>Opening the project: {0}</value>
+  </data>
+  <data name="ProjectNotOpened" xml:space="preserve">
+    <value>The project could not be opened: {0}</value>
+  </data>
+  <data name="ProjectVideoMissing" xml:space="preserve">
+    <value>The project's video was not found: {0}. You can choose its new place with Open video.</value>
+  </data>
+  <data name="ProjectOpened" xml:space="preserve">
+    <value>{0} opened · {1}</value>
+  </data>
+  <data name="SubtitlesNotRead" xml:space="preserve">
+    <value>The subtitles could not be read: {0}</value>
+  </data>
+  <data name="ImportWarnings" xml:space="preserve">
+    <value> · {0} {0|warning|warnings} (see the log)</value>
+  </data>
+  <data name="SubtitleImported" xml:space="preserve">
+    <value>{0} imported ({1}, {2}) · {3}{4}</value>
+  </data>
+  <data name="RecentFileMissing" xml:space="preserve">
+    <value>File not found, removed from the list: {0}</value>
+  </data>
+  <data name="GlossaryUpdated" xml:space="preserve">
+    <value>Glossary updated: {0} {0|term|terms}.</value>
+  </data>
+  <data name="FailedLines" xml:space="preserve">
+    <value>{0} failed {0|line|lines}</value>
+  </data>
+  <data name="LinesCompleted" xml:space="preserve">
+    <value>{0} {0|line|lines} completed.</value>
+  </data>
+  <data name="LinesPartlyCompleted" xml:space="preserve">
+    <value>{0} {0|line|lines} completed, {1} still got no answer; try again in a while.</value>
+  </data>
+  <data name="Correcting" xml:space="preserve">
+    <value>Correcting</value>
+  </data>
+  <data name="Translating" xml:space="preserve">
+    <value>Translating</value>
+  </data>
+  <data name="PassCanceled" xml:space="preserve">
+    <value>{0} canceled; the existing tracks did not change.</value>
+  </data>
+  <data name="PassFailedBecause" xml:space="preserve">
+    <value>{0} failed: {1}</value>
+  </data>
+  <data name="PassFailed" xml:space="preserve">
+    <value>{0} failed</value>
+  </data>
+  <data name="PassCost" xml:space="preserve">
+    <value> · ~${0:0.000} with a paid key</value>
+  </data>
+  <data name="PassCachedTokens" xml:space="preserve">
+    <value> · {0:N0} tokens from the cache</value>
+  </data>
+  <data name="CacheSaving" xml:space="preserve">
+    <value> (~${0:0.000} saved)</value>
+  </data>
+  <data name="PassSuggestions" xml:space="preserve">
+    <value> · {0} glossary {0|suggestion|suggestions} added</value>
+  </data>
+  <data name="CorrectionCounts" xml:space="preserve">
+    <value>{0} changed, {1} to review, {2} failed</value>
+  </data>
+  <data name="TranslationCounts" xml:space="preserve">
+    <value>{0} {0|line|lines} translated, {1} to review, {2} failed</value>
+  </data>
+  <data name="PassFinished" xml:space="preserve">
+    <value>{0} finished ({1}): {2} · {3:N0}+{4:N0} tokens{5}{6}</value>
+  </data>
+  <data name="LinesNotProcessed" xml:space="preserve">
+    <value>{0} {0|line|lines} could not be processed (✕) and kept the source text. Subtitle → Retry failed lines sends only {0|this line|these lines} again</value>
+  </data>
+  <data name="FreeKeyHint" xml:space="preserve">
+    <value>; if you use a free key, turn on "Free tier" in Preferences.</value>
+  </data>
+  <data name="PlanRunLabel" xml:space="preserve">
+    <value>plan: {0} · {1} {1|line|lines}{2}</value>
+  </data>
+  <data name="PlanTranslated" xml:space="preserve">
+    <value>{0} {0|line|lines} translated for the plan.</value>
+  </data>
+  <data name="PlanPartlyTranslated" xml:space="preserve">
+    <value>{0} {0|line|lines} translated for the plan, {1} got no answer; you can try again.</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="RecognitionFinished" xml:space="preserve">
+    <value>Recognition finished: {0} {0|word|words}, took {1:mm\:ss} · {2}</value>
+  </data>
+  <data name="TranscriptionCanceled" xml:space="preserve">
+    <value>Transcription canceled.</value>
+  </data>
+  <data name="TranscriptionFailedBecause" xml:space="preserve">
+    <value>Transcription failed: {0}</value>
+  </data>
+  <data name="TranscriptionFailed" xml:space="preserve">
+    <value>Transcription failed</value>
+  </data>
+  <data name="LinesCreated" xml:space="preserve">
+    <value> · {0} {0|line|lines} created ({1})</value>
+  </data>
+  <data name="LinesMarkedForReview" xml:space="preserve">
+    <value> · {0} {0|line|lines} marked for review (!)</value>
+  </data>
+  <data name="Preparing" xml:space="preserve">
+    <value>Preparing</value>
+  </data>
+  <data name="DownloadingTheModel" xml:space="preserve">
+    <value>Downloading the model</value>
+  </data>
+  <data name="ExtractingTheAudio" xml:space="preserve">
+    <value>Extracting the audio</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="RecognizingSpeech" xml:space="preserve">
+    <value>Recognizing speech</value>
+  </data>
+  <data name="TellingSpeakersApart" xml:space="preserve">
+    <value>Telling speakers apart</value>
+  </data>
+  <data name="Finishing" xml:space="preserve">
+    <value>Finishing</value>
+  </data>
+  <data name="UpdateDownloaded" xml:space="preserve">
+    <value>LingoCue {0} was downloaded; it is installed when the app restarts.</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Downloading LingoCue {0}… {1}%</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>LingoCue {0} is out (you have {1}). You can download the new version from the release page.</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>Up to date</value>
+  </data>
+  <data name="UsingLatestVersion" xml:space="preserve">
+    <value>You are using the latest version (LingoCue {0}).</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Could not check for updates</value>
+  </data>
+  <data name="GitHubNotReached" xml:space="preserve">
+    <value>GitHub could not be reached: {0}</value>
+  </data>
+  <data name="ToolReady" xml:space="preserve">
+    <value>ready</value>
+  </data>
+  <data name="ToolMissing" xml:space="preserve">
+    <value>missing — reinstall LingoCue</value>
+  </data>
+  <data name="GeminiKey" xml:space="preserve">
+    <value>Gemini key</value>
+  </data>
+  <data name="KeySaved" xml:space="preserve">
+    <value>saved</value>
+  </data>
+  <data name="NoGeminiKey" xml:space="preserve">
+    <value>none — needed for correction and translation</value>
+  </data>
+  <data name="ModelDownloadsLater" xml:space="preserve">
+    <value>downloaded on the first transcription (~{0:0.#} GB)</value>
+  </data>
+  <data name="SettingsSuitHardware" xml:space="preserve">
+    <value> · the settings suit this hardware</value>
+  </data>
+  <data name="RecommendedWhisperModel" xml:space="preserve">
+    <value> · recommended Whisper model: {0} (Preferences → General → Use the recommended settings)</value>
+  </data>
+  <data name="OllamaRunning" xml:space="preserve">
+    <value>running · {0} {0|model|models}</value>
+  </data>
+  <data name="OllamaWithoutModel" xml:space="preserve">
+    <value>running, no model downloaded (ollama pull gemma3:12b)</value>
+  </data>
+  <data name="NoOllama" xml:space="preserve">
+    <value>none — optional: for free, offline translation</value>
+  </data>
+  <data name="LocalModelOllama" xml:space="preserve">
+    <value>Local model (Ollama)</value>
+  </data>
+  <data name="TranscriptionDone" xml:space="preserve">
+    <value>Transcription finished: {0:N0} {0|line|lines}.</value>
+  </data>
+  <data name="LinesWithDoubtfulWords" xml:space="preserve">
+    <value> {0:N0} {0|line has a word|lines have words} that may be wrong.</value>
+  </data>
+  <data name="LinesWithWarnings" xml:space="preserve">
+    <value> {0:N0} {0|line has|lines have} a speed or length warning.</value>
+  </data>
+  <data name="ShowWarnings" xml:space="preserve">
+    <value>Show the warnings</value>
+  </data>
+  <data name="CorrectNow" xml:space="preserve">
+    <value>Correct now…</value>
+  </data>
+  <data name="CorrectionDone" xml:space="preserve">
+    <value>Correction finished: {0:N0} {0|line|lines} changed</value>
+  </data>
+  <data name="CorrectionChangedNothing" xml:space="preserve">
+    <value>Correction finished: no lines changed</value>
+  </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>Show the changes</value>
+  </data>
+  <data name="TranslationDone" xml:space="preserve">
+    <value>Translation finished ({0}): {1:N0} {1|line|lines}</value>
+  </data>
+  <data name="ShowLinesToReview" xml:space="preserve">
+    <value>Show the lines to review</value>
+  </data>
+  <data name="ExportFinished" xml:space="preserve">
+    <value>Export finished: {0}</value>
+  </data>
+  <data name="ShowInFolder" xml:space="preserve">
+    <value>Show in folder</value>
+  </data>
+  <data name="AndLinesToReview" xml:space="preserve">
+    <value>, {0:N0} {0|line|lines} to review</value>
+  </data>
+  <data name="AndLinesUnanswered" xml:space="preserve">
+    <value>, {0:N0} {0|line|lines} without an answer</value>
+  </data>
+  <data name="RetryLines" xml:space="preserve">
+    <value>Retry {0:N0} {0|line|lines}</value>
+  </data>
+  <data name="NoTrack" xml:space="preserve">
+    <value>No subtitles</value>
+  </data>
+  <data name="OverlapsFixed" xml:space="preserve">
+    <value>{0|overlap|overlaps} fixed</value>
+  </data>
+  <data name="LinesExtended" xml:space="preserve">
+    <value>{0|line|lines} extended</value>
+  </data>
+  <data name="FixApplied" xml:space="preserve">
+    <value>{0} {1} (Ctrl+Z undoes it)</value>
+  </data>
+  <data name="NothingToFix" xml:space="preserve">
+    <value>No line can be changed (the neighboring lines leave no room)</value>
+  </data>
+  <data name="NoProblems" xml:space="preserve">
+    <value>No problems</value>
+  </data>
+  <data name="ErrorsAndWarnings" xml:space="preserve">
+    <value>{0} {0|error|errors} · {1} {1|warning|warnings}</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>Queued</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Canceled" xml:space="preserve">
+    <value>Canceled</value>
+  </data>
+  <data name="ErrorLabel" xml:space="preserve">
+    <value>Error: </value>
+  </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value> · {0} left</value>
+  </data>
+  <data name="JobsWithCount" xml:space="preserve">
+    <value>Jobs ({0})</value>
+  </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>Jobs</value>
+  </data>
+  <data name="Exported" xml:space="preserve">
+    <value>Exported: {0}</value>
+  </data>
+  <data name="ExportCanceled" xml:space="preserve">
+    <value>Export canceled: {0}</value>
+  </data>
+  <data name="FfmpegNotFound" xml:space="preserve">
+    <value>FFmpeg was not found.</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>Export failed: {0}</value>
+  </data>
+  <data name="AutomaticFlash" xml:space="preserve">
+    <value>Automatic — latest stable Flash</value>
+  </data>
+  <data name="AutomaticPro" xml:space="preserve">
+    <value>Automatic — latest Pro (else Flash)</value>
+  </data>
+  <data name="AutomaticBeamSearch" xml:space="preserve">
+    <value>Automatic — best with a GPU, else fast</value>
+  </data>
+  <data name="BeamSearchBest" xml:space="preserve">
+    <value>Best (beam search, 5 candidates; about 2 times slower)</value>
+  </data>
+  <data name="BeamSearchFast" xml:space="preserve">
+    <value>Fast (one candidate)</value>
+  </data>
+  <data name="RecommendedSettingsChosen" xml:space="preserve">
+    <value>The recommended settings are chosen; press Save to keep them.</value>
+  </data>
+  <data name="AdviceNoLocalModel" xml:space="preserve">
+    <value>a local language model is slow on the processor; Gemini is recommended</value>
+  </data>
+  <data name="AdviceLocalModel" xml:space="preserve">
+    <value>as the local language model, an Ollama model of about {0}B (4-bit, ~{1:0.#} GB)</value>
+  </data>
+  <data name="HardwareAdvice" xml:space="preserve">
+    <value>Recommended: Whisper {0}{1}; {2}; with a local model, {3} lines per request and {4} {4|request|requests} at once.</value>
+  </data>
+  <data name="GeminiPrivacyNote" xml:space="preserve">
+    <value>On the free tier, Google may use the content you send to improve its products. For personal or confidential videos use a key with billing turned on (paid); with paid use the content is not used for this.</value>
+  </data>
+  <data name="ConnectingToOllama" xml:space="preserve">
+    <value>Connecting to Ollama…</value>
+  </data>
+  <data name="OllamaHasNoModel" xml:space="preserve">
+    <value>Ollama is running but has no model. In a terminal: ollama pull gemma3:12b (for Korean, qwen3:8b is good too).</value>
+  </data>
+  <data name="OllamaModels" xml:space="preserve">
+    <value>Ollama is running · {0} {0|model|models}: {1}</value>
+  </data>
+  <data name="OllamaNotReached" xml:space="preserve">
+    <value>Could not connect to Ollama: {0}</value>
+  </data>
+  <data name="LoadingModelList" xml:space="preserve">
+    <value>Loading the model list…</value>
+  </data>
+  <data name="ModelsFound" xml:space="preserve">
+    <value>{0} {0|model|models} found. Automatic choices: {1} / quality: {2}.</value>
+  </data>
+  <data name="PreviewModel" xml:space="preserve">
+    <value>{0} (preview)</value>
+  </data>
+  <data name="KaraokeOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="KaraokeFill" xml:space="preserve">
+    <value>Filling color (fills as it is spoken)</value>
+  </data>
+  <data name="KaraokeActiveWord" xml:space="preserve">
+    <value>Active word (Shorts style)</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="NoBoxInfo" xml:space="preserve">
+    <value>Only outline and shadow.</value>
+  </data>
+  <data name="BlockBox" xml:space="preserve">
+    <value>Block box</value>
+  </data>
+  <data name="BlockBoxInfo" xml:space="preserve">
+    <value>One rectangle behind all lines; the text keeps its outline.</value>
+  </data>
+  <data name="LineBox" xml:space="preserve">
+    <value>Line box</value>
+  </data>
+  <data name="LineBoxInfo" xml:space="preserve">
+    <value>A separate box behind each line; the outline is not visible.</value>
+  </data>
+  <data name="FullWidthBand" xml:space="preserve">
+    <value>Full-width band</value>
+  </data>
+  <data name="BandInfo" xml:space="preserve">
+    <value>A band as high as the text, from one side of the video to the other.</value>
+  </data>
+  <data name="LineBoxHidesOutline" xml:space="preserve">
+    <value>With a line box the text outline is not drawn; the box takes its place.</value>
+  </data>
+  <data name="TransparentBoxInfo" xml:space="preserve">
+    <value>With a transparent box, the border color also shows inside the box; make the box opaque for a clear border.</value>
+  </data>
+  <data name="BandCompatibility" xml:space="preserve">
+    <value>The preview and burn-in are identical. When exported as a separate subtitle file (ASS/MKV), players without libass may not show this box.</value>
+  </data>
+  <data name="FontMissing" xml:space="preserve">
+    <value>This font is not on this computer; the preview and the video use another one. You can add it to the project with "Add from file".</value>
+  </data>
+  <data name="FontLacksTurkish" xml:space="preserve">
+    <value>This font lacks some Turkish letters (ğ, ş, ı, İ…); those letters are drawn with another font.</value>
+  </data>
+  <data name="FontNotEverywhere" xml:space="preserve">
+    <value>This font may not be on every computer (e.g. on a Mac); if you will move the project, add the font file to it.</value>
+  </data>
+  <data name="FontLacksKorean" xml:space="preserve">
+    <value>This font has no Korean letters (Hangul); Korean lines may show as boxes (□). Suggestion: {0}.</value>
+  </data>
+  <data name="NoKoreanFont" xml:space="preserve">
+    <value>This font has no Korean letters (Hangul), and no Korean font was found on this computer. Download Noto Sans KR and add it to the project with "Add from file".</value>
+  </data>
+  <data name="SaveTheProjectFirst" xml:space="preserve">
+    <value>Save the project first</value>
+  </data>
+  <data name="SaveProjectFirstHelp" xml:space="preserve">
+    <value>Font files are copied to the "fonts" folder next to the project, so the project must be saved once.</value>
+  </data>
+  <data name="FontNotAdded" xml:space="preserve">
+    <value>The font could not be added</value>
+  </data>
+  <data name="FontNotReadable" xml:space="preserve">
+    <value>This file is not a readable TrueType/OpenType font.</value>
+  </data>
+  <data name="NoWordTimings" xml:space="preserve">
+    <value>This track has no word timings (e.g. a translation or an imported subtitle), so karaoke is not applied.</value>
+  </data>
+  <data name="SomeWordTimings" xml:space="preserve">
+    <value>{1} of {0} lines have word timings; the others are shown plainly.</value>
+  </data>
+  <data name="BilingualNeedsTrack" xml:space="preserve">
+    <value>Bilingual mode needs a second track in the project (e.g. a translation or an imported subtitle).</value>
+  </data>
+  <data name="SaveAsTemplate" xml:space="preserve">
+    <value>Save as template</value>
+  </data>
+  <data name="TemplateNamePrompt" xml:space="preserve">
+    <value>Template name (available in all projects):</value>
+  </data>
+  <data name="MyStyle" xml:space="preserve">
+    <value>My style</value>
+  </data>
+  <data name="TemplateNotSaved" xml:space="preserve">
+    <value>The template could not be saved</value>
+  </data>
+  <data name="TemplateNameTaken" xml:space="preserve">
+    <value>"{0}" is the name of a built-in template; choose another name.</value>
+  </data>
+  <data name="DeleteTemplate" xml:space="preserve">
+    <value>Delete the template</value>
+  </data>
+  <data name="DeleteTemplateQuestion" xml:space="preserve">
+    <value>The template "{0}" will be deleted.</value>
+  </data>
+  <data name="ImportedSuffix" xml:space="preserve">
+    <value> (imported)</value>
+  </data>
+  <data name="TemplateNotImported" xml:space="preserve">
+    <value>The template could not be imported</value>
+  </data>
+  <data name="TemplateNotExported" xml:space="preserve">
+    <value>The template could not be exported</value>
+  </data>
+  <data name="PlanNeedsSourceTrack" xml:space="preserve">
+    <value>The plan applies to the source or corrected track; a translation track is selected now.</value>
+  </data>
+  <data name="PlanHelp" xml:space="preserve">
+    <value>Choose what to show above and below for each spoken language. The lower line uses the second language's style. While the plan is on, "Bilingual mode" is not used.</value>
+  </data>
+  <data name="TranslationInto" xml:space="preserve">
+    <value>{0} translation</value>
+  </data>
+  <data name="DoNotShow" xml:space="preserve">
+    <value>Do not show</value>
+  </data>
+  <data name="OriginalSpoken" xml:space="preserve">
+    <value>Original (spoken)</value>
+  </data>
+  <data name="PlanMissing" xml:space="preserve">
+    <value>No {1} translation for the {0} lines ({2} {2|line|lines}).</value>
+  </data>
+  <data name="Turkish" xml:space="preserve">
+    <value>Turkish</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Korean" xml:space="preserve">
+    <value>Korean</value>
+  </data>
+  <data name="German" xml:space="preserve">
+    <value>German</value>
+  </data>
+  <data name="French" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="Spanish" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>Arabic</value>
+  </data>
+  <data name="Russian" xml:space="preserve">
+    <value>Russian</value>
+  </data>
+  <data name="Japanese" xml:space="preserve">
+    <value>Japanese</value>
+  </data>
+  <data name="Italian" xml:space="preserve">
+    <value>Italian</value>
+  </data>
+  <data name="TrackSummary" xml:space="preserve">
+    <value>{0} {0|line|lines} · {1} {1|error|errors} · {2} {2|warning|warnings}</value>
+  </data>
+  <data name="SummaryToReview" xml:space="preserve">
+    <value> · {0} to review</value>
+  </data>
+  <data name="SummaryChangedAndToReview" xml:space="preserve">
+    <value> · {0} changed · {1} to review</value>
+  </data>
+  <data name="ToReview" xml:space="preserve">
+    <value>To review</value>
+  </data>
+  <data name="Changed" xml:space="preserve">
+    <value>Changed</value>
+  </data>
+  <data name="ShowToReviewTip" xml:space="preserve">
+    <value>Show only the lines to review or not translated</value>
+  </data>
+  <data name="ShowChangedTip" xml:space="preserve">
+    <value>Show only the lines the AI changed or that need a review</value>
+  </data>
+  <data name="AllLanguages" xml:space="preserve">
+    <value>All languages</value>
+  </data>
+  <data name="NoMatch" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="MatchCount" xml:space="preserve">
+    <value>{0} {0|match|matches}</value>
+  </data>
+  <data name="AllReplaced" xml:space="preserve">
+    <value>All replaced</value>
+  </data>
+  <data name="ReplacedCount" xml:space="preserve">
+    <value>Replaced in {0} {0|place|places}</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="TrackDetailsWithSource" xml:space="preserve">
+    <value>{0} · {1} {1|line|lines} · from: {2}</value>
+  </data>
+  <data name="TrackDetails" xml:space="preserve">
+    <value>{0} · {1} {1|line|lines}</value>
+  </data>
+  <data name="TrackCreated" xml:space="preserve">
+    <value>"{0}" was created.</value>
+  </data>
+  <data name="NewTrack" xml:space="preserve">
+    <value>New track</value>
+  </data>
+  <data name="EmptyTrackAdded" xml:space="preserve">
+    <value>An empty track was added; you can add its lines in the editor.</value>
+  </data>
+  <data name="DeleteTrackDependents" xml:space="preserve">
+    <value> {0} {0|track|tracks} made from this one will stay linked to their own source.</value>
+  </data>
+  <data name="DeleteTrack" xml:space="preserve">
+    <value>Delete the track</value>
+  </data>
+  <data name="DeleteTrackQuestion" xml:space="preserve">
+    <value>"{0}" ({1} {1|line|lines}) will be deleted. This cannot be undone.{2}</value>
+  </data>
+  <data name="TrackDeleted" xml:space="preserve">
+    <value>"{0}" was deleted.</value>
+  </data>
+  <data name="TimingUnmatched" xml:space="preserve">
+    <value>; {0} {0|line has|lines have} no match in the source and did not change</value>
+  </data>
+  <data name="TimingTaken" xml:space="preserve">
+    <value>The timing of {0} {0|line|lines} was taken from "{1}"{2}.</value>
+  </data>
+  <data name="DetectAutomatically" xml:space="preserve">
+    <value>Detect automatically</value>
+  </data>
+  <data name="MixedSeveralLanguages" xml:space="preserve">
+    <value>Mixed (several languages)</value>
+  </data>
+  <data name="ChooseSpokenLanguages" xml:space="preserve">
+    <value>Choose the languages spoken in the video (2 to 3).</value>
+  </data>
+  <data name="MixedLanguageHelp" xml:space="preserve">
+    <value>The language of each stretch of speech is detected among the chosen ones, and the lines are labeled with it. Changes of language within a sentence are not separated.</value>
+  </data>
+  <data name="DiarizationHelp" xml:space="preserve">
+    <value>Who is speaking is worked out on this computer (~36 MB is downloaded on first use). The right number of speakers makes the result clearly better; lines spoken at the same time are marked for review.</value>
+  </data>
+  <data name="CloudDiarizationHelp" xml:space="preserve">
+    <value>The cloud engine tells the speakers apart.</value>
+  </data>
+  <data name="CachedResultInfo" xml:space="preserve">
+    <value>A result made with these settings on {0} is saved in the project ({1} {1|word|words}). It can be used without recognizing again.</value>
+  </data>
+  <data name="ModelInstalled" xml:space="preserve">
+    <value> · The model is on this computer.</value>
+  </data>
+  <data name="ModelToDownload" xml:space="preserve">
+    <value> · {0:0.0} GB will be downloaded on first use.</value>
+  </data>
+  <data name="TranscriptionCost" xml:space="preserve">
+    <value> · Estimated cost for this video: ~${0}.</value>
+  </data>
+  <data name="FellBackToWhisper" xml:space="preserve">
+    <value>{0} Local Whisper was chosen; for Gemini: {1}</value>
+  </data>
+  <data name="Azerbaijani" xml:space="preserve">
+    <value>Azerbaijani</value>
+  </data>
+  <data name="TranslateSourceInfo" xml:space="preserve">
+    <value>{0} {0|line|lines} · {1} · {2} {2|term|terms} in the glossary</value>
+  </data>
+  <data name="OriginalAsReference" xml:space="preserve">
+    <value> · the original speech is added as a reference</value>
+  </data>
+  <data name="LanguagesPart" xml:space="preserve">
+    <value>{0} languages · </value>
+  </data>
+  <data name="TranslationEstimate" xml:space="preserve">
+    <value>Model: {0} · {1}about {2:N0} input + {3:N0} output tokens · {4}{5}</value>
+  </data>
+  <data name="AppVersion" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="MenuFile" xml:space="preserve">
+    <value>_File</value>
+  </data>
+  <data name="MenuOpenVideo" xml:space="preserve">
+    <value>_Open video or audio…</value>
+  </data>
+  <data name="MenuOpenProject" xml:space="preserve">
+    <value>Open _project…</value>
+  </data>
+  <data name="MenuRecentFiles" xml:space="preserve">
+    <value>_Recent files</value>
+  </data>
+  <data name="MenuSave" xml:space="preserve">
+    <value>_Save</value>
+  </data>
+  <data name="MenuSaveAs" xml:space="preserve">
+    <value>Save _as…</value>
+  </data>
+  <data name="MenuImport" xml:space="preserve">
+    <value>_Import subtitles…</value>
+  </data>
+  <data name="MenuExport" xml:space="preserve">
+    <value>_Export…</value>
+  </data>
+  <data name="MenuEdit" xml:space="preserve">
+    <value>_Edit</value>
+  </data>
+  <data name="MenuUndo" xml:space="preserve">
+    <value>_Undo</value>
+  </data>
+  <data name="MenuRedo" xml:space="preserve">
+    <value>_Redo</value>
+  </data>
+  <data name="MenuCommandBox" xml:space="preserve">
+    <value>Se_arch or command…</value>
+  </data>
+  <data name="MenuFind" xml:space="preserve">
+    <value>_Find and replace…</value>
+  </data>
+  <data name="MenuSplit" xml:space="preserve">
+    <value>_Split line</value>
+  </data>
+  <data name="MenuMerge" xml:space="preserve">
+    <value>_Merge with next</value>
+  </data>
+  <data name="MoveLineBack" xml:space="preserve">
+    <value>Move 100 ms back</value>
+  </data>
+  <data name="MoveLineForward" xml:space="preserve">
+    <value>Move 100 ms forward</value>
+  </data>
+  <data name="MenuSetStart" xml:space="preserve">
+    <value>Set the start to the playhead   [</value>
+  </data>
+  <data name="MenuSetEnd" xml:space="preserve">
+    <value>Set the end to the playhead   ]</value>
+  </data>
+  <data name="MenuSubtitle" xml:space="preserve">
+    <value>_Subtitle</value>
+  </data>
+  <data name="MenuTranscribe" xml:space="preserve">
+    <value>_Transcribe…</value>
+  </data>
+  <data name="MenuCorrect" xml:space="preserve">
+    <value>_Correct…</value>
+  </data>
+  <data name="MenuTranslate" xml:space="preserve">
+    <value>Trans_late…</value>
+  </data>
+  <data name="MenuRetry" xml:space="preserve">
+    <value>Retry _failed lines</value>
+  </data>
+  <data name="MenuRetryTip" xml:space="preserve">
+    <value>Sends the lines the AI did not answer (✕) again; finished lines are not charged twice.</value>
+  </data>
+  <data name="MenuTracks" xml:space="preserve">
+    <value>T_racks…</value>
+  </data>
+  <data name="MenuGlossary" xml:space="preserve">
+    <value>_Glossary and context…</value>
+  </data>
+  <data name="MenuStyle" xml:space="preserve">
+    <value>St_yle</value>
+  </data>
+  <data name="MenuView" xml:space="preserve">
+    <value>_View</value>
+  </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>Se_ttings</value>
+  </data>
+  <data name="MenuPreferences" xml:space="preserve">
+    <value>_Preferences…</value>
+  </data>
+  <data name="MenuHelp" xml:space="preserve">
+    <value>_Help</value>
+  </data>
+  <data name="MenuGuide" xml:space="preserve">
+    <value>_User guide</value>
+  </data>
+  <data name="MenuShortcuts" xml:space="preserve">
+    <value>_Keyboard shortcuts…</value>
+  </data>
+  <data name="MenuUpdates" xml:space="preserve">
+    <value>_Check for updates</value>
+  </data>
+  <data name="MenuDiagnostics" xml:space="preserve">
+    <value>Create a _diagnostics package…</value>
+  </data>
+  <data name="MenuLogs" xml:space="preserve">
+    <value>Open the _log folder</value>
+  </data>
+  <data name="MenuBug" xml:space="preserve">
+    <value>_Report a bug (GitHub)</value>
+  </data>
+  <data name="MenuAbout" xml:space="preserve">
+    <value>_About LingoCue</value>
+  </data>
+  <data name="MacAbout" xml:space="preserve">
+    <value>About LingoCue</value>
+  </data>
+  <data name="MacUpdates" xml:space="preserve">
+    <value>Check for Updates…</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>White</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="Cyan" xml:space="preserve">
+    <value>Cyan</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Black</value>
+  </data>
+  <data name="PreparingTheWaveform" xml:space="preserve">
+    <value>Preparing the waveform…</value>
+  </data>
+  <data name="SpeakerBadge" xml:space="preserve">
+    <value>S{0}</value>
+  </data>
+  <data name="LinesInTrack" xml:space="preserve">
+    <value>Lines: {0}</value>
+    <comment>Used in a binding (StringFormat): no choice of word by number here.</comment>
+  </data>
+  <data name="RunCost" xml:space="preserve">
+    <value> · ~${0:0.000}</value>
+  </data>
+  <data name="InterfaceLanguage" xml:space="preserve">
+    <value>App language</value>
+  </data>
+  <data name="InterfaceLanguageTip" xml:space="preserve">
+    <value>The language of menus and windows. It does not change the language of your subtitles.</value>
+  </data>
+  <data name="RestartForLanguage" xml:space="preserve">
+    <value>Change of language</value>
+  </data>
+  <data name="RestartForLanguageText" xml:space="preserve">
+    <value>The new language is used after LingoCue restarts. Restart now? The open file is opened again.</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="LanguageAfterRestart" xml:space="preserve">
+    <value>Settings saved. The new language is used the next time the app starts.</value>
+  </data>
+  <data name="AddressInformal" xml:space="preserve">
+    <value>informal (sen)</value>
+  </data>
+  <data name="AddressFormal" xml:space="preserve">
+    <value>formal (siz)</value>
+  </data>
+  <data name="AddressMixed" xml:space="preserve">
+    <value>mixed</value>
+  </data>
+  <data name="KindProperNoun" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="KindTerm" xml:space="preserve">
+    <value>Term</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="DiagnosticsSummaryFile" xml:space="preserve">
+    <value>summary.txt</value>
+  </data>
+  <data name="DiagnosticsErrorFile" xml:space="preserve">
+    <value>error.txt</value>
+  </data>
+  <data name="MenuTheme" xml:space="preserve">
+    <value>_Theme</value>
+  </data>
+</root>

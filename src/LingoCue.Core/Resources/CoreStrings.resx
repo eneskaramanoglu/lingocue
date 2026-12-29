@@ -109,10 +109,10 @@
     <value>Konuşmacı {0}</value>
   </data>
   <data name="GeminiKeyInvalid" xml:space="preserve">
-    <value>Gemini API anahtarı geçersiz. Ayarlar'dan doğru anahtarı girin.</value>
+    <value>Gemini API anahtarı geçersiz. Tercihler'den doğru anahtarı girin.</value>
   </data>
   <data name="GeminiKeyRefused" xml:space="preserve">
-    <value>Gemini API anahtarı geçersiz ya da bu model için yetkisiz. Ayarlar'dan anahtarı kontrol edin.</value>
+    <value>Gemini API anahtarı geçersiz ya da bu model için yetkisiz. Tercihler'den anahtarı kontrol edin.</value>
   </data>
   <data name="GeminiQuota" xml:space="preserve">
     <value>Gemini kotası doldu. Biraz bekleyip tekrar deneyin veya Google AI Studio'da kotanızı kontrol edin.</value>
@@ -130,10 +130,10 @@
     <value>Gemini API anahtarı girilmemiş.</value>
   </data>
   <data name="EnterGeminiKeyWithSource" xml:space="preserve">
-    <value>Ayarlar → API anahtarları bölümünden Gemini anahtarınızı girin (Google AI Studio'dan alınır).</value>
+    <value>Tercihler → API anahtarları bölümünden Gemini anahtarınızı girin (Google AI Studio'dan alınır).</value>
   </data>
   <data name="EnterGeminiKey" xml:space="preserve">
-    <value>Ayarlar → API anahtarları bölümünden Gemini anahtarınızı girin.</value>
+    <value>Tercihler → API anahtarları bölümünden Gemini anahtarınızı girin.</value>
   </data>
   <data name="AudioPart" xml:space="preserve">
     <value>Parça {0}/{1}</value>
@@ -199,7 +199,7 @@
     <value>Dil modeli zamanında yanıt vermedi; Google şu an yoğun olabilir. Birkaç dakika sonra tekrar deneyin ya da Tercihler'den başka bir model seçin.</value>
   </data>
   <data name="ChooseModel" xml:space="preserve">
-    <value>Ayarlar → LLM bölümünden bir model seçin.</value>
+    <value>Tercihler → LLM bölümünden bir model seçin.</value>
   </data>
   <data name="LocalModelMissing" xml:space="preserve">
     <value>"{0}" Ollama'da yok. Terminalde indirin: ollama pull {0} ya da Tercihler'den başka bir yerel model seçin.</value>
@@ -218,5 +218,8 @@
   </data>
   <data name="WorkingOutContext" xml:space="preserve">
     <value>Bağlam çıkarılıyor</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>%{0:0}</value>
   </data>
 </root>

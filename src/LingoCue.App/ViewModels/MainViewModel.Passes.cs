@@ -142,7 +142,7 @@ public partial class MainViewModel
         var count = choice.TargetLanguages.Count;
         for (var i = 0; i < count; i++)
         {
-            var label = count > 1 ? $"{Core.Text.LanguageCodes.DisplayName(choice.TargetLanguages[i])} {i + 1}/{count}" : null;
+            var label = count > 1 ? $"{LanguageNames.Of(choice.TargetLanguages[i])} {i + 1}/{count}" : null;
             if (!await RunTrackPassAsync(project, choice.Source, TrackPassKind.Translation, choice.ModelId, choice.Reflect,
                     choice.RefreshContext && i == 0, choice.TargetLanguages[i], label, providerId: choice.ProviderId))
             {
@@ -229,16 +229,15 @@ public partial class MainViewModel
         var cost = price is null ? string.Empty : Strings.PassCost.With(CultureInfo.InvariantCulture, price.Cost(usage));
         // Tokens Gemini served from its prompt cache (the same system prompt, context and glossary in every batch).
         var cached = usage.CachedInputTokens > 0
-            ? Strings.PassCachedTokens.With(CultureInfo.GetCultureInfo("tr-TR"), usage.CachedInputTokens) +
+            ? Strings.PassCachedTokens.With(usage.CachedInputTokens) +
               (price is { } p && p.CacheSavings(usage) > 0 ? Strings.CacheSaving.With(CultureInfo.InvariantCulture, p.CacheSavings(usage)) : string.Empty)
             : string.Empty;
         cost += cached;
         var suggestions = result.NewGlossarySuggestions > 0 ? Strings.PassSuggestions.With(result.NewGlossarySuggestions) : string.Empty;
-        var tr = CultureInfo.GetCultureInfo("tr-TR");
         var counts = kind == TrackPassKind.Correction
-            ? Strings.CorrectionCounts.With(tr, changed, review, failed)
-            : Strings.TranslationCounts.With(tr, total - failed, review, failed);
-        StatusText = Strings.PassFinished.With(tr, kind == TrackPassKind.Correction ? CoreStrings.Correction : CoreStrings.Translation, track.Name, counts, usage.InputTokens, usage.OutputTokens, cost, suggestions);
+            ? Strings.CorrectionCounts.With(changed, review, failed)
+            : Strings.TranslationCounts.With(total - failed, review, failed);
+        StatusText = Strings.PassFinished.With(kind == TrackPassKind.Correction ? CoreStrings.Correction : CoreStrings.Translation, track.Name, counts, usage.InputTokens, usage.OutputTokens, cost, suggestions);
         NextStep = kind == TrackPassKind.Correction
             ? NextStep.AfterCorrection(changed, review, failed, new RelayCommand(ShowLinesToReview), RetryFailedLinesCommand, TranslateCommand)
             : NextStep.AfterTranslation(track.Name, total - failed, review, failed, new RelayCommand(ShowLinesToReview), RetryFailedLinesCommand, ExportCommand);
