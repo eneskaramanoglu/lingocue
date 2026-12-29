@@ -73,6 +73,16 @@
           <TextBlock Grid.Row="3" Classes="key" Text="Tekerlek" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Yatay kaydır" />
           <TextBlock Grid.Row="4" Classes="key" Text="Ctrl+tekerlek" /><TextBlock Grid.Row="4" Grid.Column="1" Text="Yakınlaştır / uzaklaştır" />
         </Grid>
+
+        <TextBlock Classes="group" Text="Stil sekmesi (fare)" />
+        <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="key" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+          <TextBlock Classes="key" Text="Altyazıyı sürükle" /><TextBlock Grid.Column="1" Text="Videonun üstünde taşı (Alt: kılavuzlara oturmaz)" />
+          <TextBlock Grid.Row="1" Classes="key" Text="Köşeyi sürükle" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Yazıyı büyüt / küçült" />
+          <TextBlock Grid.Row="2" Classes="key" Text="Ok / Shift+ok" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Tutulan altyazıyı küçük / büyük adımla taşı" />
+          <TextBlock Grid.Row="3" Classes="key" Text="Sayıyı sürükle" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Değeri değiştir (Shift: ince ayar)" />
+          <TextBlock Grid.Row="4" Classes="key" Text="Etikete çift tıkla" /><TextBlock Grid.Row="4" Grid.Column="1" Text="Varsayılan değere dön" />
+        </Grid>
       </StackPanel>
     </ScrollViewer>
   </DockPanel>

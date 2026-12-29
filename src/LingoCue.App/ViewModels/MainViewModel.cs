@@ -121,7 +121,18 @@ public partial class MainViewModel : ViewModelBase
         StyleEditor.Changed += (_, _) =>
         {
             MarkDirty("style");
-            RefreshPreview(immediate: false);
+            RefreshPreview(immediate: false, live: true);
+            SubtitleHandles?.Invalidate();
+        };
+        StyleEditor.GestureStarted += (_, _) => BeginHistoryGesture();
+        StyleEditor.GestureEnded += (_, _) => EndHistoryGesture();
+        SubtitleHandles = new SubtitleHandlesViewModel(StyleEditor, CurrentSubtitleBlock);
+        Player.PropertyChanged += (_, e) =>
+        {
+            if (IsStylePanel && e.PropertyName == nameof(PlayerViewModel.PositionText))
+            {
+                SubtitleHandles.Invalidate();
+            }
         };
         PlatformText = platform.RuntimeIdentifier;
         LoadRecentFiles();
@@ -155,11 +166,17 @@ public partial class MainViewModel : ViewModelBase
 
     public StyleEditorViewModel? StyleEditor { get; }
 
+    /// <summary>Grabbing the subtitle on the picture (Stil tab only, so line editing cannot move it by accident).</summary>
+    public SubtitleHandlesViewModel? SubtitleHandles { get; }
+
     public RenderQueueViewModel? RenderQueue { get; }
 
     /// <summary>Right panel tab: 0 = lines, 1 = style.</summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsStylePanel))]
     public partial int SelectedPanel { get; set; }
+
+    public bool IsStylePanel => SelectedPanel == 1;
 
     [RelayCommand]
     private void ShowStyle() => SelectedPanel = 1;
@@ -442,7 +459,8 @@ public partial class MainViewModel : ViewModelBase
         ScheduleHistoryRecord(coalesceKey);
     }
 
-    private void RefreshPreview(bool immediate)
+    /// <param name="live">Follow a drag at a steady pace instead of waiting for the edits to pause.</param>
+    private void RefreshPreview(bool immediate, bool live = false)
     {
         if (_preview is null || Project is null || CurrentMedia is null)
         {
@@ -450,11 +468,23 @@ public partial class MainViewModel : ViewModelBase
         }
 
         var (width, height) = VideoSize();
-        _preview.Request(Project, Project.ActiveTrack, width, height, Measurer());
+        _preview.Request(Project, Project.ActiveTrack, width, height, Measurer(), live);
         if (immediate)
         {
             _preview.Flush();
         }
+    }
+
+    /// <summary>The text on screen at the playhead, for the handles on the picture.</summary>
+    private Core.Formats.SubtitleBlock? CurrentSubtitleBlock()
+    {
+        if (Project is not { } project || project.ActiveTrack is not { } track || CurrentMedia is null || Player is null)
+        {
+            return null;
+        }
+
+        var (width, height) = VideoSize();
+        return Core.Formats.SubtitlePlacement.BlockAt(project, track, TimeSpan.FromSeconds(Player.PositionSeconds), width, height, Measurer());
     }
 
     /// <summary>Measures text with the fonts libass will use (project fonts first), for rounded block boxes.</summary>

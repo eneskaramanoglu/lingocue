@@ -151,7 +151,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
 
     /// <summary>Box fill; the alpha channel sets the opacity.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(BackgroundInfo))]
+    [NotifyPropertyChangedFor(nameof(BackgroundInfo), nameof(BoxOpacity))]
     public partial Color BoxColor { get; set; } = Color.FromArgb(160, 0, 0, 0);
 
     [ObservableProperty]

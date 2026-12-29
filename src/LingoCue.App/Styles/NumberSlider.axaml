@@ -1,0 +1,70 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:LingoCue.App.Views">
+
+  <!-- NumberSlider: label | slider | number. The number looks like text you can grab (left-right
+       cursor) and turns into a normal input while it has the focus. -->
+  <Style Selector="views|NumberSlider">
+    <Setter Property="MinHeight" Value="28" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="130,*,56" ColumnSpacing="10" Background="Transparent">
+          <Grid.Resources>
+            <!-- A flatter Fluent slider: its default leaves 15 px above and below the track. -->
+            <GridLength x:Key="SliderPreContentMargin">4</GridLength>
+            <GridLength x:Key="SliderPostContentMargin">4</GridLength>
+            <x:Double x:Key="SliderHorizontalHeight">24</x:Double>
+            <x:Double x:Key="SliderHorizontalThumbWidth">16</x:Double>
+            <x:Double x:Key="SliderHorizontalThumbHeight">16</x:Double>
+            <CornerRadius x:Key="SliderThumbCornerRadius">8</CornerRadius>
+          </Grid.Resources>
+          <DockPanel VerticalAlignment="Center">
+            <Button Name="PART_Reset" DockPanel.Dock="Right" Classes="reset" Focusable="False" ToolTip.Tip="Varsayılana dön">
+              <PathIcon Data="{DynamicResource IconUndo}" Width="11" Height="11" />
+            </Button>
+            <Border Name="PART_Header" Background="Transparent" ToolTip.Tip="Çift tıkla: varsayılana dön">
+              <TextBlock Text="{TemplateBinding Header}" Foreground="{DynamicResource MutedTextBrush}" FontSize="12"
+                         TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </Border>
+          </DockPanel>
+          <Slider Name="PART_Slider" Grid.Column="1" VerticalAlignment="Center" />
+          <TextBox Name="PART_Number" Grid.Column="2" Classes="number" VerticalAlignment="Center"
+                   ToolTip.Tip="Sağa sola sürükle (Shift: ince ayar) ya da tıklayıp yaz" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="views|NumberSlider /template/ TextBox.number">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Padding" Value="6,4" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="TextAlignment" Value="Right" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Cursor" Value="SizeWestEast" />
+  </Style>
+  <Style Selector="views|NumberSlider /template/ TextBox.number:focus">
+    <Setter Property="Cursor" Value="Ibeam" />
+  </Style>
+  <Style Selector="views|NumberSlider:scrubbing /template/ TextBox.number">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <!-- The reset arrow shows only for a changed value under the pointer. -->
+  <Style Selector="views|NumberSlider /template/ Button.reset">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="3" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+  </Style>
+  <Style Selector="views|NumberSlider:modified:pointerover /template/ Button.reset">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="IsHitTestVisible" Value="True" />
+  </Style>
+</Styles>

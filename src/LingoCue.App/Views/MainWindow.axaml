@@ -376,8 +376,18 @@
                 </MultiBinding>
               </views:SafeAreaOverlay.IsVisible>
             </views:SafeAreaOverlay>
+            <!-- Grab the subtitle: a transparent layer over the picture that draws only the frame and the guides. -->
+            <views:SubtitleHandleOverlay VideoWidth="{Binding VideoWidth}" VideoHeight="{Binding VideoHeight}" Handles="{Binding SubtitleHandles}"
+                                         AutomationProperties.Name="Altyazının yeri; ok tuşlarıyla taşınır">
+              <views:SubtitleHandleOverlay.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                  <Binding Path="HasMedia" />
+                  <Binding Path="IsStylePanel" />
+                </MultiBinding>
+              </views:SubtitleHandleOverlay.IsVisible>
+            </views:SubtitleHandleOverlay>
             <!-- Resolution chip over the picture. -->
-            <Border Classes="overlay" IsVisible="{Binding HasMedia}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12">
+            <Border Classes="overlay" IsVisible="{Binding HasMedia}" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12">
               <TextBlock Text="{Binding MediaSummary}" FontSize="11" Foreground="#E6E8EC" />
             </Border>
             <!-- An audio file plays on a blank picture (mpv makes it); the note says why it is empty. -->

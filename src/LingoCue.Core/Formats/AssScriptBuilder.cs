@@ -50,35 +50,10 @@ public static class AssScriptBuilder
         var main = project.Style with { Name = MainStyleName };
 
         var culture = CultureFor(track.Language);
-        List<Cue> cues;
-        List<Cue>? secondCues = null;
-        var secondCulture = culture;
-        if (SubtitlePlans.AppliesTo(project, track))
-        {
-            // Per-language plan: each line's top and bottom come from the plan. A one-track output gets
-            // both lines in one subtitle.
-            if (allowBilingual)
-            {
-                var planned = SubtitlePlans.Resolve(project, track);
-                cues = [.. planned.Main];
-                secondCues = planned.HasSecond ? [.. planned.Second] : null;
-            }
-            else
-            {
-                cues = [.. SubtitlePlans.Flatten(project, track).Cues];
-            }
-        }
-        else
-        {
-            cues = [.. track.Cues.Where(c => c.End > c.Start)];
-            if ((allowBilingual ? SecondaryTrackFor(project, track) : null) is { } secondaryTrack)
-            {
-                secondCues = [.. secondaryTrack.Cues.Where(c => c.End > c.Start)];
-                secondCulture = CultureFor(secondaryTrack.Language);
-            }
-        }
-
-        cues = SpeakerLabels.Apply(presentation, cues);
+        var (cues, secondCues) = ShownCues(project, track, allowBilingual);
+        var secondCulture = !SubtitlePlans.AppliesTo(project, track) && SecondaryTrackFor(project, track) is { } secondaryTrack
+            ? CultureFor(secondaryTrack.Language)
+            : culture;
         var sink = new EventSink(x, y, measurer);
         var styles = new List<SubtitleStyle>(StylesFor(main, measurer));
 
@@ -110,6 +85,38 @@ public static class AssScriptBuilder
             Styles = styles,
             Cues = sink.Result(),
         };
+    }
+
+    /// <summary>The lines of the main text and, with two languages on screen, of the text shown with it (null = one language).</summary>
+    internal static (List<Cue> Main, List<Cue>? Second) ShownCues(Project project, SubtitleTrack track, bool allowBilingual = true)
+    {
+        List<Cue> cues;
+        List<Cue>? second = null;
+        if (SubtitlePlans.AppliesTo(project, track))
+        {
+            // Per-language plan: each line's top and bottom come from the plan. A one-track output gets
+            // both lines in one subtitle.
+            if (allowBilingual)
+            {
+                var planned = SubtitlePlans.Resolve(project, track);
+                cues = [.. planned.Main];
+                second = planned.HasSecond ? [.. planned.Second] : null;
+            }
+            else
+            {
+                cues = [.. SubtitlePlans.Flatten(project, track).Cues];
+            }
+        }
+        else
+        {
+            cues = [.. track.Cues.Where(c => c.End > c.Start)];
+            if ((allowBilingual ? SecondaryTrackFor(project, track) : null) is { } secondaryTrack)
+            {
+                second = [.. secondaryTrack.Cues.Where(c => c.End > c.Start)];
+            }
+        }
+
+        return (SpeakerLabels.Apply(project.Presentation, cues), second);
     }
 
     /// <summary>Name of the second track's style in bilingual mode.</summary>

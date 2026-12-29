@@ -10,6 +10,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="LingoCue.App.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- Also a plain file: FFmpeg draws the template gallery on it when the project has no video. -->

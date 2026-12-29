@@ -1,7 +1,9 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using Avalonia.VisualTree;
 using LingoCue.App.ViewModels;
 
 namespace LingoCue.App.Views;
@@ -161,6 +163,12 @@ public partial class MainWindow : Window
             return;
         }
 
+        // The style sliders and the subtitle on the picture use the arrows (and Enter, Esc) themselves.
+        if (UsesOwnKeys(e))
+        {
+            return;
+        }
+
         // Enter in a single-line box (start/end time) commits it by moving focus to the list.
         if (e.Key == Key.Enter && e.Source is TextBox { AcceptsReturn: false })
         {
@@ -215,6 +223,10 @@ public partial class MainWindow : Window
 
         Run(command, e);
     }
+
+    private static bool UsesOwnKeys(KeyEventArgs e)
+        => e.Key is Key.Left or Key.Right or Key.Up or Key.Down or Key.Enter or Key.Escape
+           && (e.Source is SubtitleHandleOverlay || (e.Source as Visual)?.FindAncestorOfType<NumberSlider>() is not null);
 
     /// <summary>Runs the command for a shortcut; the key counts as handled whenever a command matched.</summary>
     private static bool Run(System.Windows.Input.ICommand? command, KeyEventArgs e)

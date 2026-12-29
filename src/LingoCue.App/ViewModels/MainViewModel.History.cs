@@ -35,6 +35,7 @@ public partial class MainViewModel
     private Avalonia.Threading.DispatcherTimer? _historyTimer;
     private string? _pendingKey;
     private bool _historyPending;
+    private bool _historyGesture;
 
     /// <summary>Snapshots are taken once the edits pause (not on every keystroke).</summary>
     private void ScheduleHistoryRecord(string? coalesceKey)
@@ -51,9 +52,29 @@ public partial class MainViewModel
 
         _pendingKey = coalesceKey;
         _historyPending = true;
+        if (_historyGesture)
+        {
+            return; // recorded once, when the drag ends
+        }
+
         _historyTimer ??= new Avalonia.Threading.DispatcherTimer(TimeSpan.FromMilliseconds(400), Avalonia.Threading.DispatcherPriority.Background, (_, _) => FlushHistory());
         _historyTimer.Stop();
         _historyTimer.Start();
+    }
+
+    /// <summary>A drag begins: whatever was edited before it is its own undo step.</summary>
+    private void BeginHistoryGesture()
+    {
+        FlushHistory();
+        _historyGesture = true;
+    }
+
+    /// <summary>The whole drag becomes one undo step, also when it paused on the way or another one follows at once.</summary>
+    private void EndHistoryGesture()
+    {
+        _historyGesture = false;
+        _pendingKey = null;
+        FlushHistory();
     }
 
     private void FlushHistory()

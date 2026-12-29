@@ -6,6 +6,21 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+- **Sliders in the Stil panel.** Every number box is now a slider with a number beside it:
+  - drag the slider, or drag the number sideways (Shift = finer), or click the number and type;
+  - the slider covers the useful range, the number still accepts the full one;
+  - double-clicking the label (or the arrow that appears beside it) restores the default.
+- **Grab the subtitle on the picture.** With the Stil tab open, drag the text to move it and drag its corner
+  to resize it. It snaps to the middle and to the title-safe area; Alt turns that off. Arrow keys move it
+  by small steps, with Shift by larger ones.
+- **Box opacity** has its own slider; before, it was the A value inside the color picker.
+
+### Changed
+- The preview follows a style change while it is still being made (about 25 times a second, also in a
+  1,500-line project) instead of 300 ms after it stops.
+- One drag is one undo step, however long it takes.
+
 ## [1.4.2] - 2026-12-18
 
 ### Fixed

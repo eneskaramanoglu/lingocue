@@ -1,0 +1,10 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LingoCue.App.Tests.TestApp">
+  <!-- The app's styles without its services and main window. -->
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://LingoCue/Styles/Shell.axaml" />
+    <StyleInclude Source="avares://LingoCue/Styles/NumberSlider.axaml" />
+  </Application.Styles>
+</Application>
