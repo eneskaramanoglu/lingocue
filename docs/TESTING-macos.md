@@ -23,6 +23,18 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
+## Unreleased — Style sliders and dragging the subtitle
+
+- [ ] Stil tab: drag the Boyut slider; the text on the video grows while you drag. Drag the number sideways, then
+      with Shift; click it and type `72,5` and Enter.
+- [ ] Double-click a label: the default comes back. ⌘Z undoes a whole drag in one step.
+- [ ] Hover the subtitle on the video: a dashed frame with a corner square appears and fits the text (also on a
+      Retina screen and on a portrait video). Drag it: it snaps to the center and the title-safe line; with
+      Option (⌥) held it does not.
+- [ ] Drag the corner: the size changes and the frame follows. Arrow keys move the text, Shift + arrow further, and
+      the video does not seek.
+- [ ] In the Satırlar tab the text cannot be grabbed, and the arrow keys seek the video as before.
+
 ## v1.4.2 — Long local runs
 
 - [ ] Start a long local translation (Ollama, 100+ lines) on battery with the Mac set to sleep soon (System

@@ -281,6 +281,25 @@ track cues ──► LineItem(id, text, duration, speaker, locked)
   `DataGrid`. The window syncs its selection in code-behind, because an unloaded tab must not
   clear the editor's selected line.
 
+## Style by dragging
+
+- **`NumberSlider`** (App/Views) is the one control for numbers in the Stil panel: label, slider, number.
+  - `SliderMinimum/Maximum` is the useful range, `Minimum/Maximum` the accepted one. A value outside the
+    slider is shown but never rewritten.
+  - `GestureStarted` and `GestureCompleted` bracket a drag. `StyleEditorView` passes them to the view model, and
+    `MainViewModel` holds the history until the drag ends, so a drag is one undo step.
+- **`SubtitleHandleOverlay`** lies over the mpv view, only in the Stil tab. It draws the frame, the corner and the
+  snap guides, never the text: that is always libass.
+- **`SubtitlePlacement`** (Core, pure) does the math in script pixels.
+  - `BlockAt` estimates where the shown text is, from the same cue selection as `AssScriptBuilder`.
+  - `Move` turns a distance into alignment and margins, so a dragged project holds nothing new and exports as before.
+    The bottom or top anchor follows the half of the picture the text is in.
+  - Two languages never snap to the middle row: ASS ignores the vertical margin there and the texts would overlap.
+- **Live preview.** `SubtitlePreviewService.Request(live: true)` refreshes at a steady pace (at best every 30 ms, and
+  twice the cost of the last refresh) instead of waiting 300 ms for a pause. Text edits still wait.
+- **UI tests.** `tests/LingoCue.App.Tests` runs controls in `Avalonia.Headless` with real pointer and key input.
+  It uses `HeadlessUnitTestSession` directly, because `Avalonia.Headless.XUnit` is built for another xUnit version.
+
 ## Editor polish (M8)
 
 - **Undo/redo:** `ProjectHistory` (Core) keeps up to 100 JSON snapshots of the project, without the

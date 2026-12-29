@@ -134,6 +134,15 @@ Korece için Netflix kuralları (satırda 16 karakter) otomatik uygulanır.
 **Stil** sekmesi altyazının görünümünü değiştirir; önizleme anında güncellenir ve dışa aktarılan videoyla
 birebir aynıdır.
 
+- **Sürgüler:** Her sayı bir sürgüyle değişir; siz sürüklerken önizleme de değişir.
+  - Sayının kendisini de sağa sola sürükleyebilirsiniz (**Shift** ile daha ince). Kesin bir değer için sayıya tıklayıp yazın.
+  - Sürgü sık kullanılan aralığı gösterir; daha büyük değerleri yazarak girebilirsiniz.
+  - Etikete çift tıklayınca varsayılan değer geri gelir. Bir sürükleme tek Ctrl+Z ile geri alınır.
+- **Videonun üstünde taşıma:** Stil sekmesi açıkken altyazıyı videoda tutup taşıyın, köşesindeki kareden büyütün.
+  - Ortaya ve güvenli alana yaklaşınca kendisi oturur; **Alt** tuşu basılıyken oturmaz.
+  - Ok tuşları küçük adımlarla, **Shift + ok** büyük adımlarla taşır.
+  - Çerçevenin görünmesi için o anda ekranda bir altyazı olmalıdır. Kendi konumu olan (içe aktarılmış ASS) satırlar taşınmaz.
+
 - **Şablonlar:** Her şablon bir kart olarak görünür.
   - Kartın küçük resmi, seçili satırın videonuzdaki görünümüdür.
   - Karta tıklayınca şablon uygulanır; Ctrl+Z ile geri alırsınız. Projenin şu anki görünümüne uyan kart mavi çerçeveyle işaretlenir.
@@ -145,7 +154,7 @@ birebir aynıdır.
   - **Blok kutusu:** tüm satırların arkasında tek dikdörtgen; yazının konturu kalır.
   - **Satır kutusu:** her satırın arkasında ayrı kutu.
   - **Tam genişlik şerit:** videonun bir ucundan öbür ucuna bant.
-  - Kutu rengi ve saydamlığı (renk seçicinin **A** değeri), yatay/dikey iç boşluk, çerçeve kalınlığı ve rengi.
+  - Kutu rengi, **opaklık**, yatay/dikey iç boşluk, çerçeve kalınlığı ve rengi.
   - **Köşe yuvarlaklığı** (blok kutusu): yazının genişliği font dosyasından ölçülerek yuvarlak köşeli kutu çizilir. Ölçülemeyen ya da otomatik kaydırılacak kadar uzun satırlarda köşeli kutu kullanılır.
 - **Konum:** dokuz hizalama ve kenar boşlukları. **Güvenli alan** kılavuzları önizlemede gösterilir.
 - **Karaoke:** kelimeler konuşuldukça renklenir (Shorts tarzı). Kelime zamanı olan izlerde çalışır.
