@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-29
+
 ### Added
 - **Sliders in the Stil panel.** Every number box is now a slider with a number beside it:
   - drag the slider, or drag the number sideways (Shift = finer), or click the number and type;

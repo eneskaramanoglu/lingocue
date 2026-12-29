@@ -23,7 +23,7 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
-## Unreleased — Style sliders and dragging the subtitle
+## v1.5.0 — Style sliders and dragging the subtitle
 
 - [ ] Stil tab: drag the Boyut slider; the text on the video grows while you drag. Drag the number sideways, then
       with Shift; click it and type `72,5` and Enter.
