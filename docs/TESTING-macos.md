@@ -34,6 +34,7 @@ Logs are written to `~/Library/Logs/LingoCue/`.
 - [ ] Tercihler → Genel → "Uygulamanın dili (Language)" → English → Kaydet → **Yeniden başlat**: unsaved work is asked about,
       the app closes, opens again in English in front of other windows, with the same project.
 - [ ] The system menu bar is English: LingoCue, File, Edit, Subtitle, View, Help; ⌘, opens Preferences.
+- [ ] Help → User guide opens the English guide; in Turkish, Yardım → Kullanım kılavuzu opens the Turkish one.
 - [ ] The file window of macOS ("Open") is in the language of the Mac.
 - [ ] Preferences → General → App language → System brings Turkish back after a restart.
 

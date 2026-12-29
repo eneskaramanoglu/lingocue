@@ -26,6 +26,8 @@ dotnet publish src/LingoCue.App -c Release -r win-x64 --self-contained -o publis
   `build/fetch-ffmpeg.ps1` at publish time, macOS from `build/macos/bundle-ffmpeg.sh`; `build/check-ffmpeg.sh <folder>`
   tests one. `LINGOCUE_FFMPEG_DIR=<folder>` makes the media tests use it (ADR 0006). libmpv: Windows builds download it automatically (`build/fetch-libmpv.ps1`,
   pinned + SHA256, output in `build/native/`, git-ignored); macOS dev needs `brew install mpv`.
+- The website's pictures of the app: `dotnet run --file website/tools/make-screenshots.cs` (both languages, in memory, ~20 s), then
+  `make-images.cs` for the social images. Retake them when the main window or the Stil tab changes. A merge to `main` publishes `website/`.
 - Media integration tests generate clips with FFmpeg and skip without it; CI sets
   `LINGOCUE_REQUIRE_FFMPEG=1` so they fail instead.
 - Opt-in real-engine tests (never in CI): `LINGOCUE_WHISPER_TEST_AUDIO=<turkish audio>` runs Whisper
