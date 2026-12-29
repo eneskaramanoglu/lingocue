@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-29
+
 ### Added
 - **Command box** (Ctrl+K / ⌘K, or "Ara ya da komut" in the app bar): one place to run a command, open a style
   setting, switch the track, open a recent file or jump to a subtitle line. Accents and case do not matter
