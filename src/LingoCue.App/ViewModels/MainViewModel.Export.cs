@@ -86,7 +86,7 @@ public partial class MainViewModel
         }
 
         var hardware = CurrentMedia is null ? [] : await _renderer.HardwareEncodersAsync();
-        var burnInProblem = CurrentMedia is not null && !await _renderer.SupportsBurnInAsync() ? BurnInMissingMessage() : null;
+        var burnInProblem = CurrentMedia is not null && !await _renderer.SupportsBurnInAsync() ? BurnInMissingMessage : null;
         var choice = await _dialogs.AskExportAsync(new ExportDialogViewModel(project, active, CurrentMedia, _fontCatalog, ProjectPath, hardware, burnInProblem));
         if (choice is null)
         {

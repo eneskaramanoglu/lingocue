@@ -40,7 +40,7 @@ public partial class MainViewModel
         if (_toolLocator is not null)
         {
             var ffmpeg = _toolLocator.TryLocate(out _);
-            Readiness.Add(new ReadinessItem("FFmpeg", ffmpeg ? "bulundu" : "kurulu değil — video açmak için gerekli", ffmpeg));
+            Readiness.Add(new ReadinessItem("FFmpeg", ffmpeg ? "hazır" : "eksik — LingoCue'yu yeniden kurun", ffmpeg));
         }
 
         if (_keys is not null)

@@ -16,6 +16,7 @@ $root = Resolve-Path (Join-Path $PSScriptRoot '..\..')
 
 if (-not (Test-Path (Join-Path $PublishDir 'LingoCue.exe'))) { throw "LingoCue.exe missing from $PublishDir" }
 if (-not (Test-Path (Join-Path $PublishDir 'libmpv-2.dll'))) { throw "libmpv-2.dll missing from $PublishDir" }
+if (-not (Test-Path (Join-Path $PublishDir 'ffmpeg\ffmpeg.exe'))) { throw "ffmpeg\ffmpeg.exe missing from $PublishDir" }
 
 $vpkArgs = @(
     'pack',

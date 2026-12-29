@@ -23,6 +23,15 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
+## v1.7.0 — FFmpeg comes with the app
+
+Best on a Mac (or a user account) without Homebrew. With Homebrew installed, the log tells which FFmpeg is used.
+
+- [ ] Open a video: the log says `Using ffmpeg at /Applications/LingoCue.app/Contents/Resources/ffmpeg/ffmpeg`.
+- [ ] Burn a subtitle in with H.264 and with VideoToolbox; the file plays in QuickTime and shows the subtitle.
+- [ ] Transcribe the video with Whisper.
+- [ ] Yardım → LingoCue hakkında names FFmpeg as part of the app; `README.txt` beside the program lists the versions.
+
 ## v1.6.0 — Title bar, command box, style tabs, next step bar
 
 Title bar (written without a Mac at hand, so please check all of it):
@@ -402,7 +411,7 @@ Ilık bir rüzgâr esiyor,
 
 ## v0.2.0 — Video
 
-Prerequisite: `brew install ffmpeg-full` (the app does not bundle FFmpeg yet; the plain `ffmpeg` formula has no libass, so burn-in would be unavailable). From source also
+Prerequisite (up to 1.6 and for builds from source): `brew install ffmpeg-full` (the plain `ffmpeg` formula has no libass, so burn-in would be unavailable). From source also
 `brew install mpv`; the release `.app` bundles libmpv and must work **without** Homebrew mpv.
 
 Test video: any MP4 from your phone (portrait) and one landscape MP4/MOV/MKV. To generate one:

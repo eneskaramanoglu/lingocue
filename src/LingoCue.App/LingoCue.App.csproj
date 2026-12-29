@@ -56,6 +56,20 @@
     <None Include="$(LibMpvWinDir)libmpv-2.dll" Link="libmpv-2.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
 
+  <!-- FFmpeg for Windows: only in published packages (211 MB would slow every build down), fetched and pinned by
+       build/fetch-ffmpeg.ps1. The Mac app gets its own in build/macos/make-app.sh. -->
+  <PropertyGroup>
+    <FFmpegWinDir>$(MSBuildThisFileDirectory)..\..\build\native\win-x64\ffmpeg\</FFmpegWinDir>
+  </PropertyGroup>
+
+  <Target Name="FetchFFmpeg" BeforeTargets="ComputeResolvedFilesToPublishList" Condition="'$(RuntimeIdentifier)' == 'win-x64'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\..\build\fetch-ffmpeg.ps1&quot;" />
+    <ItemGroup>
+      <FFmpegFile Include="$(FFmpegWinDir)ffmpeg.exe;$(FFmpegWinDir)ffprobe.exe;$(FFmpegWinDir)LICENSE;$(FFmpegWinDir)README.txt" />
+      <ResolvedFileToPublish Include="@(FFmpegFile)" RelativePath="ffmpeg\%(FFmpegFile.Filename)%(FFmpegFile.Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <ProjectReference Include="..\LingoCue.Core\LingoCue.Core.csproj" />
     <ProjectReference Include="..\LingoCue.Media\LingoCue.Media.csproj" />

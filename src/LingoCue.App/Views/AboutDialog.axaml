@@ -46,11 +46,11 @@
           <TextBlock Classes="name" Text="Avalonia" />
           <TextBlock Grid.Column="1" Text="Arayüz çatısı · MIT" />
           <TextBlock Grid.Row="1" Classes="name" Text="mpv (libmpv)" />
-          <TextBlock Grid.Row="1" Grid.Column="1" Text="Video önizleme · GPL-2.0-or-later (Windows paketiyle gelir; kaynak: mpv.io)" />
+          <TextBlock Grid.Row="1" Grid.Column="1" Text="Video önizleme · GPL-2.0-or-later (uygulamayla gelir; kaynak: mpv.io)" />
           <TextBlock Grid.Row="2" Classes="name" Text="libass" />
           <TextBlock Grid.Row="2" Grid.Column="1" Text="Altyazı çizimi (mpv ve FFmpeg içinde) · ISC" />
           <TextBlock Grid.Row="3" Classes="name" Text="FFmpeg" />
-          <TextBlock Grid.Row="3" Grid.Column="1" Text="Ses/video işleme · LGPL/GPL (ayrıca kurulur, uygulamayla dağıtılmaz)" />
+          <TextBlock Grid.Row="3" Grid.Column="1" Text="Ses/video işleme · GPL-3.0 (uygulamayla gelir; lisans ve kaynak: ffmpeg klasöründeki README)" />
           <TextBlock Grid.Row="4" Classes="name" Text="whisper.cpp / Whisper.net" />
           <TextBlock Grid.Row="4" Grid.Column="1" Text="Yerel konuşma tanıma · MIT" />
           <TextBlock Grid.Row="5" Classes="name" Text="OpenAI Whisper modelleri" />

@@ -29,6 +29,9 @@ iconutil -c icns "$iconset" -o "$app/Contents/Resources/AppIcon.icns"
 # libmpv (video preview) and its dependencies go to Contents/Frameworks.
 bash "$script_dir/bundle-libmpv.sh" "$app"
 
+# FFmpeg (opening, transcribing, exporting) goes to Contents/Resources/ffmpeg, signed there.
+bash "$script_dir/bundle-ffmpeg.sh" "$app"
+
 # Ad-hoc signature: required for arm64 binaries to launch at all; not a Developer ID signature.
 codesign --force --deep --sign - "$app"
 
@@ -40,5 +43,8 @@ python3 -I -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1])' "$app/Contents/Fram
 # Speaker separation (sherpa-onnx) loads only when it is used; check that it and its onnxruntime load.
 python3 -I -c 'import ctypes, sys; ctypes.CDLL(sys.argv[1])' "$app/Contents/MacOS/libsherpa-onnx-c-api.dylib" ||
   { echo "libsherpa-onnx-c-api.dylib in $app does not load" >&2; exit 1; }
+
+# The packaged FFmpeg must work without Homebrew.
+bash "$script_dir/../check-ffmpeg.sh" "$app/Contents/Resources/ffmpeg"
 
 echo "Created $app"

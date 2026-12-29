@@ -44,15 +44,10 @@ Kaldırmak için: **Ayarlar → Uygulamalar → LingoCue → Kaldır**. Ayarlar�
 
 3. Sonra LingoCue'yu normal şekilde açabilirsiniz.
 
-### FFmpeg (iki sistemde de gerekli)
+### Başka bir şey kurmanız gerekmez
 
-LingoCue sesi ve videoyu FFmpeg ile işler; ayrıca kurulması gerekir:
-
-- **Windows:** `winget install Gyan.FFmpeg`
-- **macOS:** `brew install ffmpeg-full` (sade `ffmpeg` paketinde altyazıyı videoya gömmek için gereken libass yoktur)
-
-Kurduktan sonra LingoCue'yu yeniden başlatın. Karşılama ekranındaki **Hazırlık** listesinde
-"FFmpeg · bulundu" görmelisiniz.
+Ses ve video işleyen FFmpeg uygulamayla birlikte gelir. Bilgisayarınızda kurulu bir FFmpeg varsa ona dokunulmaz ve
+kullanılmaz; böylece sonuç her bilgisayarda aynıdır. (1.6 ve önceki sürümlerde FFmpeg'i ayrıca kurmak gerekiyordu.)
 
 ## İlk açılış
 
@@ -60,7 +55,7 @@ Karşılama ekranının sağındaki **Hazırlık** listesi neyin hazır olduğun
 
 | Satır | Anlamı |
 | --- | --- |
-| FFmpeg | Video açmak ve dışa aktarmak için gerekli. |
+| FFmpeg | Video açar ve dışa aktarır; uygulamayla gelir, "hazır" görünmelidir. |
 | Gemini anahtarı | Bulutta düzeltme, çeviri ve Gemini ile transkripsiyon için. Yerel motor kullanacaksanız gerekmez. |
 | Whisper modeli | Yerel transkripsiyon modeli; ilk transkripsiyonda bir kez iner (~1 GB). |
 | Donanım | Ekran kartınız ve bellek; bu bilgisayar için önerilen ayarlar. |
@@ -283,8 +278,7 @@ Dışa aktarma işleri arka planda sürer; ilerlemeyi sağ alttaki **İşler**'d
 
 | Belirti | Çözüm |
 | --- | --- |
-| "FFmpeg bulunamadı" | FFmpeg'i kurun (yukarıya bakın) ve LingoCue'yu yeniden başlatın. |
-| Altyazı videoya gömülmüyor (macOS) | `brew install ffmpeg-full` kurun; sade `ffmpeg` paketinde libass yok. |
+| "FFmpeg bulunamadı" | Uygulamanın bir dosyası eksik (bazen bir virüs programı siler). LingoCue'yu yeniden kurun; ayarlarınız ve projeleriniz silinmez. |
 | Transkripsiyon çok yavaş | Durum çubuğu kullanılan cihazı gösterir. "CPU" yazıyorsa *large-v3-turbo* modelini seçin. NVIDIA kartlarda CUDA Toolkit 13 kurmak hızlandırır. |
 | "Model yüklenemedi" | Ekran kartı belleği yetmiyor olabilir: daha küçük modeli seçin, sürücüyü güncelleyin. |
 | Sessiz bölümlerde uydurma yazı | Bu satırlar **!** ile işaretlenir; silin ya da düzeltin. |

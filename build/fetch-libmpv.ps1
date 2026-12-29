@@ -9,6 +9,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'fetch-archive.ps1')
 
 $Release = '20261111'
 $Asset   = 'mpv-dev-x86_64-20261111-git-bcde6b93cc.7z'
@@ -22,30 +23,8 @@ if (Test-Path $dll) {
 }
 
 $work = Join-Path ([System.IO.Path]::GetTempPath()) ("lingocue-libmpv-" + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Force -Path $work | Out-Null
 try {
-    $archive = Join-Path $work $Asset
-    Write-Host "Downloading $Url"
-    # Plain .NET instead of Invoke-WebRequest/Get-FileHash: when Windows PowerShell is launched from
-    # PowerShell 7 (e.g. GitHub Actions), an inherited PSModulePath can make those cmdlets unavailable.
-    [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
-    $client = New-Object System.Net.WebClient
-    try { $client.DownloadFile($Url, $archive) } finally { $client.Dispose() }
-
-    $sha = [System.Security.Cryptography.SHA256]::Create()
-    $stream = [System.IO.File]::OpenRead($archive)
-    try { $hashBytes = $sha.ComputeHash($stream) } finally { $stream.Dispose(); $sha.Dispose() }
-    $actual = -join ($hashBytes | ForEach-Object { $_.ToString('x2') })
-    if ($actual -ne $Sha256) {
-        throw "SHA256 mismatch for $Asset. Expected $Sha256, got $actual."
-    }
-
-    $extract = Join-Path $work 'x'
-    New-Item -ItemType Directory -Force -Path $extract | Out-Null
-    # Windows 10+ tar (libarchive) reads 7z.
-    & "$env:SystemRoot\System32\tar.exe" -xf $archive -C $extract
-    if ($LASTEXITCODE -ne 0) { throw "tar failed with exit code $LASTEXITCODE" }
-
+    $extract = Expand-PinnedArchive -Url $Url -Sha256 $Sha256 -Work $work
     New-Item -ItemType Directory -Force -Path $Destination | Out-Null
     Copy-Item (Join-Path $extract 'libmpv-2.dll') $dll
     Write-Host "libmpv extracted to $dll"

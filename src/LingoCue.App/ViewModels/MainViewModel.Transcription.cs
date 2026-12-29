@@ -131,7 +131,7 @@ public partial class MainViewModel
         catch (Exception ex) when (ex is HttpRequestException or IOException or Media.Audio.AudioExtractionException or MediaToolNotFoundException)
         {
             LogFailed(ex, media.FilePath);
-            ErrorText = ex is MediaToolNotFoundException ? FfmpegMissingMessage() : $"Transkripsiyon başarısız: {ex.Message}";
+            ErrorText = ex is MediaToolNotFoundException ? FfmpegMissingMessage : $"Transkripsiyon başarısız: {ex.Message}";
             StatusText = "Transkripsiyon başarısız";
         }
         finally

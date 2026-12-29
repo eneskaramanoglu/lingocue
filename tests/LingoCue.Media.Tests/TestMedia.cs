@@ -44,8 +44,22 @@ public sealed class TestMedia : IAsyncLifetime
 
     public async ValueTask InitializeAsync()
     {
-        var locator = new MediaToolLocator(CreatePlatform(), new MediaToolOptions(), null, File.Exists,
-            () => Environment.GetEnvironmentVariable("PATH"));
+        // The release build points this at the FFmpeg it is about to ship, so exactly that one is tested.
+        var directory = Environment.GetEnvironmentVariable("LINGOCUE_FFMPEG_DIR");
+        var platform = CreatePlatform();
+        var options = string.IsNullOrEmpty(directory)
+            ? new MediaToolOptions()
+            : new MediaToolOptions
+            {
+                FfmpegPath = Path.Combine(directory, platform.GetExecutableFileName("ffmpeg")),
+                FfprobePath = Path.Combine(directory, platform.GetExecutableFileName("ffprobe")),
+            };
+        if (options.FfmpegPath is { } wanted && !File.Exists(wanted))
+        {
+            throw new InvalidOperationException($"LINGOCUE_FFMPEG_DIR is set, but {wanted} does not exist.");
+        }
+
+        var locator = new MediaToolLocator(platform, options, null, File.Exists, () => Environment.GetEnvironmentVariable("PATH"));
         if (!locator.TryLocate(out var tools) || tools is null)
         {
             return;
