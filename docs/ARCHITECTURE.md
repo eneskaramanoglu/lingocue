@@ -300,6 +300,22 @@ track cues ──► LineItem(id, text, duration, speaker, locked)
 - **UI tests.** `tests/LingoCue.App.Tests` runs controls in `Avalonia.Headless` with real pointer and key input.
   It uses `HeadlessUnitTestSession` directly, because `Avalonia.Headless.XUnit` is built for another xUnit version.
 
+## Title bar and menu
+
+- **The window draws its own bar** (`ExtendClientAreaToDecorationsHint`), the system keeps the behavior. On Windows
+  Avalonia draws the window buttons over our bar and answers the system's hit test, so snapping and the maximize
+  button's layout menu work. On a Mac the system draws its three buttons.
+- **`WindowDecorationProperties.ElementRole`** decides who gets the mouse: `TitleBar` drags the window, `User` keeps clicks
+  for a control. A new control in the bar needs `User` (or a parent with it), or a click on it drags the window. Text and
+  icons are not hit-testable, because on a Mac only the element right under the pointer counts.
+- **`AppBarPanel`** keeps the workflow in the middle of the window and moves it aside before anything overlaps. `Inset` is
+  the room for the system's buttons. `AppBarDensity` says what is left out at which width.
+- **`AppMenu`** defines the menu once. `ToMenuItems` builds the bar and the ☰ menu on Windows, `ToNativeMenu` the macOS
+  menu bar. The system runs a menu shortcut before the window sees the key: entries without ⌘ have no shortcut there, and
+  undo looks at the focused text box first.
+- **Styles for the window buttons** need a pseudo-class (`WindowDrawnDecorations:has-titlebar`): the template sets
+  `IsVisible` itself, and a plain style is weaker than a template value.
+
 ## Command box and next step
 
 - **`CommandBoxViewModel`** knows nothing about the app: it gets its entries and a line search as functions.

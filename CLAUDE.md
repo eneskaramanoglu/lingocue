@@ -86,6 +86,8 @@ dotnet publish src/LingoCue.App -c Release -r win-x64 --self-contained -o publis
   text (`XamlRulesTests` enforces it for `Run`).
 - **Numbers in the Stil panel** use `NumberSlider`, not `NumericUpDown`. Dragging anything there goes through
   `StyleEditorViewModel.BeginGesture/EndGesture`, so it stays one undo step.
+- **Title bar and menu:** menu entries go into `AppMenu.Entries`, not into XAML (it also feeds the macOS menu bar). A
+  control in the title bar needs `WindowDecorationProperties.ElementRole="User"`, or a click on it drags the window.
 - **UI tests** (`tests/LingoCue.App.Tests`) run headless: wrap the body in `Headless.Run(...)`.
 - **Milestone close:** update CHANGELOG, add the version's steps to `docs/TESTING-macos.md`, open a
   PR, merge only with the owner's approval, tag `vX.Y.Z` (release.yml publishes win-x64 + osx-arm64).

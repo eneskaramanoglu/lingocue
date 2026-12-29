@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
+using CommunityToolkit.Mvvm.Input;
 using LingoCue.App.ViewModels;
 
 namespace LingoCue.App.Views;
@@ -38,6 +39,7 @@ public partial class MainWindow : Window
         DataContext = viewModel;
         viewModel.ShowShortcuts = () => OnShowShortcuts(this, new RoutedEventArgs());
         viewModel.ShowAbout = () => OnShowAbout(this, new RoutedEventArgs());
+        SetUpTitleBar(viewModel);
         if (viewModel.Editor is { } editor)
         {
             SyncGridSelection(editor);
@@ -56,13 +58,126 @@ public partial class MainWindow : Window
 
     private MainViewModel? ViewModel => DataContext as MainViewModel;
 
-    /// <summary>Window width from which the search button has room for its words beside the menu and the workflow.</summary>
-    private const double WideAppBar = 1360;
+    // ---------------------------------------------------------------- title bar
 
-    protected override void OnSizeChanged(SizeChangedEventArgs e)
+    /// <summary>Three 45 px window buttons with 2 px between them (Avalonia's Fluent theme draws them).</summary>
+    private const double WindowButtonsWidth = 139;
+
+    /// <summary>The three lights of a Mac window and the space around them.</summary>
+    private const double TrafficLightsWidth = 76;
+
+    /// <summary>A Mac bar is lower: the system places its lights near the top edge, not in the middle of ours.</summary>
+    private const double MacBarHeight = 40;
+
+    private bool _isMac;
+    private bool _menuRefreshQueued;
+
+    private void SetUpTitleBar(MainViewModel viewModel)
     {
-        base.OnSizeChanged(e);
-        SearchWords.IsVisible = e.NewSize.Width >= WideAppBar;
+        _isMac = viewModel.IsMac;
+        if (_isMac)
+        {
+            AppBar.Height = MacBarHeight;
+            ExtendClientAreaTitleBarHeightHint = MacBarHeight;
+            NativeMenu.SetMenu(this, AppMenu.ToNativeMenu(MacEntries(viewModel)));
+            if (Application.Current is { } app && NativeMenu.GetMenu(app) is { } applicationMenu)
+            {
+                AppMenu.ConnectApplicationMenu(applicationMenu, viewModel);
+            }
+        }
+        else
+        {
+            MenuButton.Flyout = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedLeft };
+            RefreshMenu();
+        }
+
+        // The recent files are the only part of the menu that changes. The list is refilled entry by entry: refresh once.
+        viewModel.RecentFiles.CollectionChanged += (_, _) =>
+        {
+            if (!_menuRefreshQueued)
+            {
+                _menuRefreshQueued = true;
+                Avalonia.Threading.Dispatcher.UIThread.Post(RefreshMenu);
+            }
+        };
+        UpdateTitleBar();
+    }
+
+    /// <summary>
+    /// The system menu gets ⌘Z before the window does, so it has to do what the window would: undo the typing in a
+    /// text box first, and the project otherwise.
+    /// </summary>
+    private IReadOnlyList<MenuEntry> MacEntries(MainViewModel viewModel)
+        => AppMenu.Entries(viewModel, mac: true,
+            undo: new RelayCommand(() =>
+            {
+                if (FocusManager?.GetFocusedElement() is TextBox { CanUndo: true } box)
+                {
+                    box.Undo();
+                }
+                else if (viewModel.UndoCommand.CanExecute(null))
+                {
+                    viewModel.UndoCommand.Execute(null);
+                }
+            }),
+            redo: new RelayCommand(() =>
+            {
+                if (FocusManager?.GetFocusedElement() is TextBox { CanRedo: true } box)
+                {
+                    box.Redo();
+                }
+                else if (viewModel.RedoCommand.CanExecute(null))
+                {
+                    viewModel.RedoCommand.Execute(null);
+                }
+            }));
+
+    private void RefreshMenu()
+    {
+        _menuRefreshQueued = false;
+        if (ViewModel is not { } viewModel)
+        {
+            return;
+        }
+
+        if (_isMac)
+        {
+            if (NativeMenu.GetMenu(this) is { } menu)
+            {
+                AppMenu.Fill(menu, MacEntries(viewModel));
+            }
+
+            return;
+        }
+
+        var entries = AppMenu.Entries(viewModel, mac: false);
+        MenuBar.ItemsSource = AppMenu.ToMenuItems(entries);
+        ((MenuFlyout)MenuButton.Flyout!).ItemsSource = AppMenu.ToMenuItems(entries);
+    }
+
+    /// <summary>Room for the system's buttons, and what the bar shows at this width.</summary>
+    private void UpdateTitleBar()
+    {
+        // Full screen has no window buttons, and without our own title bar the system draws its bar above ours.
+        var underSystemButtons = IsExtendedIntoWindowDecorations && WindowState != WindowState.FullScreen;
+        AppBarLayout.Inset = _isMac
+            ? new Thickness(underSystemButtons ? TrafficLightsWidth : 14, 0, 12, 0)
+            : new Thickness(14, 0, underSystemButtons ? WindowButtonsWidth + 8 : 12, 0);
+        var density = AppBarDensity.For(Bounds.Width, menuInWindow: !_isMac);
+        SearchWords.IsVisible = density.SearchWords;
+        AppName.IsVisible = density.AppName;
+        MenuBar.IsVisible = density.FullMenu;
+        MenuButton.IsVisible = !_isMac && !density.FullMenu;
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (AppBarLayout is not null &&
+            (change.Property == BoundsProperty || change.Property == WindowStateProperty || change.Property == IsExtendedIntoWindowDecorationsProperty))
+        {
+            UpdateTitleBar();
+        }
     }
 
     /// <summary>

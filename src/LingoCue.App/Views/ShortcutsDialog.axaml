@@ -52,7 +52,7 @@
         </Grid>
 
         <TextBlock Classes="group" Text="Düzen ve dosya" />
-        <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+        <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="key" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
           <TextBlock Classes="key" Text="Ctrl+Z" /><TextBlock Grid.Column="1" Text="Geri al" />
           <TextBlock Grid.Row="1" Classes="key" Text="Ctrl+Y / Ctrl+Shift+Z" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Yinele" />
@@ -63,6 +63,7 @@
           <TextBlock Grid.Row="6" Classes="key" Text="Ctrl+T" /><TextBlock Grid.Row="6" Grid.Column="1" Text="Transkribe et" />
           <TextBlock Grid.Row="7" Classes="key" Text="Ctrl+E" /><TextBlock Grid.Row="7" Grid.Column="1" Text="Dışa aktar" />
           <TextBlock Grid.Row="8" Classes="key" Text="Ctrl+K" /><TextBlock Grid.Row="8" Grid.Column="1" Text="Ara ya da komut çalıştır" />
+          <TextBlock Grid.Row="9" Classes="key" Text="Ctrl+," /><TextBlock Grid.Row="9" Grid.Column="1" Text="Tercihler" />
         </Grid>
 
         <TextBlock Classes="group" Text="Zaman çizelgesi (fare)" />

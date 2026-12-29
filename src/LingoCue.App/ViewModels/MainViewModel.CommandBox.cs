@@ -21,8 +21,16 @@ public partial class MainViewModel
 
     public Action? ShowAbout { get; set; }
 
+    [RelayCommand]
+    private void OpenShortcuts() => ShowShortcuts?.Invoke();
+
+    [RelayCommand]
+    private void OpenAbout() => ShowAbout?.Invoke();
+
+    public bool IsMac => _platform?.Platform == OsPlatform.MacOS;
+
     /// <summary>"Ctrl+Shift+S" as this computer writes it (⇧⌘S on a Mac).</summary>
-    private string Keys(string shortcut) => FormatShortcut(shortcut, _platform?.Platform == OsPlatform.MacOS);
+    private string Keys(string shortcut) => FormatShortcut(shortcut, IsMac);
 
     internal static string FormatShortcut(string shortcut, bool mac)
         => !mac ? shortcut

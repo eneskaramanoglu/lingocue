@@ -15,6 +15,7 @@
         Width="1200" Height="720" WindowState="Maximized"
         MinWidth="980" MinHeight="600"
         WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True" ExtendClientAreaTitleBarHeightHint="52"
         DragDrop.AllowDrop="True">
 
   <Window.KeyBindings>
@@ -28,6 +29,8 @@
     <KeyBinding Gesture="Meta+Shift+S" Command="{Binding SaveProjectAsCommand}" />
     <KeyBinding Gesture="Ctrl+I" Command="{Binding ImportSubtitleCommand}" />
     <KeyBinding Gesture="Meta+I" Command="{Binding ImportSubtitleCommand}" />
+    <KeyBinding Gesture="Ctrl+OemComma" Command="{Binding PreferencesCommand}" />
+    <KeyBinding Gesture="Meta+OemComma" Command="{Binding PreferencesCommand}" />
     <KeyBinding Gesture="Ctrl+T" Command="{Binding TranscribeCommand}" />
     <KeyBinding Gesture="Ctrl+E" Command="{Binding ExportCommand}" />
     <KeyBinding Gesture="Ctrl+F" Command="{Binding Editor.OpenFindCommand}" />
@@ -47,96 +50,35 @@
   <Panel>
   <DockPanel>
 
-    <!-- App bar: logo + compact menu + document on the left, the Transkribe → Düzelt → Çevir workflow
-         in the middle, undo/redo, settings and the one primary action (Dışa aktar) on the right. -->
-    <Border DockPanel.Dock="Top" Classes="chrome" Height="52" BorderThickness="0,0,0,1" Padding="14,0,12,0">
-     <Grid ColumnDefinitions="*,Auto,*">
-      <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-        <Border Width="26" Height="26" CornerRadius="7" Background="{DynamicResource AccentBrush}">
+    <!-- The window's title bar is ours: the system still moves, snaps and maximizes the window, and draws the
+         window buttons (Windows) or the three lights (macOS) over it. ElementRole says who gets the mouse:
+         "TitleBar" is the part that drags the window, "User" keeps a click for the control. Passive parts are
+         not hit-testable, so they drag too. The menu comes from AppMenu (code-behind). -->
+    <Border x:Name="AppBar" DockPanel.Dock="Top" Classes="chrome" Height="52" BorderThickness="0,0,0,1"
+            WindowDecorationProperties.ElementRole="TitleBar">
+     <views:AppBarPanel x:Name="AppBarLayout">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="10" VerticalAlignment="Center">
+        <Button x:Name="MenuButton" Classes="icon" Focusable="False" ToolTip.Tip="Menü" AutomationProperties.Name="Menü"
+                WindowDecorationProperties.ElementRole="User">
+          <PathIcon Data="{StaticResource IconMenu}" />
+        </Button>
+        <Border Grid.Column="1" Width="26" Height="26" CornerRadius="7" Background="{DynamicResource AccentBrush}" IsHitTestVisible="False">
           <PathIcon Data="{StaticResource IconLogo}" Width="15" Height="15" Foreground="{DynamicResource OnAccentBrush}" />
         </Border>
-        <TextBlock Text="LingoCue" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
-    <Menu Classes="appmenu" VerticalAlignment="Center">
-      <MenuItem Header="_Dosya">
-        <MenuItem Header="_Video veya Ses Aç…" InputGesture="Ctrl+O" Command="{Binding OpenVideoCommand}" />
-        <MenuItem Header="_Proje Aç…" Command="{Binding OpenProjectCommand}" />
-        <!-- Each recent file becomes a submenu item; the style applies to the items, not to this menu. -->
-        <MenuItem x:Name="RecentMenu" Header="_Son açılanlar" ItemsSource="{Binding RecentFiles}" IsEnabled="{Binding HasRecentFiles}">
-          <MenuItem.Styles>
-            <Style Selector="MenuItem#RecentMenu MenuItem" x:DataType="vm:RecentFileItem">
-              <Setter Property="Header" Value="{Binding Header}" />
-              <Setter Property="Command" Value="{Binding Open}" />
-              <Setter Property="CommandParameter" Value="{Binding Path}" />
-              <Setter Property="ToolTip.Tip" Value="{Binding Path}" />
-            </Style>
-          </MenuItem.Styles>
-        </MenuItem>
-        <Separator />
-        <MenuItem Header="_Kaydet" InputGesture="Ctrl+S" Command="{Binding SaveProjectCommand}" />
-        <MenuItem Header="_Farklı Kaydet…" InputGesture="Ctrl+Shift+S" Command="{Binding SaveProjectAsCommand}" />
-        <Separator />
-        <MenuItem Header="Altyazı _İçe Aktar…" InputGesture="Ctrl+I" Command="{Binding ImportSubtitleCommand}" />
-        <MenuItem Header="_Dışa Aktar…" InputGesture="Ctrl+E" Command="{Binding ExportCommand}" />
-      </MenuItem>
-      <MenuItem Header="_Düzen">
-        <MenuItem Header="_Geri al" InputGesture="Ctrl+Z" Command="{Binding UndoCommand}" />
-        <MenuItem Header="_Yinele" InputGesture="Ctrl+Y" Command="{Binding RedoCommand}" />
-        <Separator />
-        <MenuItem Header="_Bul ve değiştir…" InputGesture="Ctrl+F" Command="{Binding Editor.OpenFindCommand}" />
-        <Separator />
-        <MenuItem Header="Yeni satır" InputGesture="Ctrl+Enter" Command="{Binding Editor.AddCueCommand}" />
-        <MenuItem Header="Satırı _böl" InputGesture="Ctrl+B" Command="{Binding Editor.SplitCueCommand}" />
-        <MenuItem Header="Sonrakiyle _birleştir" InputGesture="Ctrl+M" Command="{Binding Editor.MergeWithNextCommand}" />
-        <Separator />
-        <MenuItem Header="100 ms geri kaydır" InputGesture="Alt+Left" Command="{Binding Editor.NudgeBackCommand}" />
-        <MenuItem Header="100 ms ileri kaydır" InputGesture="Alt+Right" Command="{Binding Editor.NudgeForwardCommand}" />
-        <MenuItem Header="Başlangıcı oynatma konumuna al   [" Command="{Binding Editor.SetStartToPlayheadCommand}" />
-        <MenuItem Header="Bitişi oynatma konumuna al   ]" Command="{Binding Editor.SetEndToPlayheadCommand}" />
-      </MenuItem>
-      <MenuItem Header="_Altyazı">
-        <MenuItem Header="_Transkribe Et…" InputGesture="Ctrl+T" Command="{Binding TranscribeCommand}" />
-        <MenuItem Header="_Düzelt…" Command="{Binding CorrectCommand}" />
-        <MenuItem Header="Çe_vir…" Command="{Binding TranslateCommand}" />
-        <MenuItem Header="Başarısız satırları _yeniden dene" Command="{Binding RetryFailedLinesCommand}"
-                  ToolTip.Tip="Yapay zekânın yanıt vermediği satırları (✕) yeniden gönderir; biten satırlar tekrar ücretlendirilmez." />
-        <Separator />
-        <MenuItem Header="_İzler…" Command="{Binding ManageTracksCommand}" />
-        <MenuItem Header="_Sözlük ve Bağlam…" Command="{Binding EditGlossaryCommand}" />
-        <MenuItem Header="S_til" Command="{Binding ShowStyleCommand}" />
-      </MenuItem>
-      <MenuItem Header="A_yarlar">
-        <MenuItem Header="_Tercihler…" InputGesture="Ctrl+OemComma" Command="{Binding PreferencesCommand}" />
-        <MenuItem Header="Te_ma">
-          <MenuItem Header="Sistem" Command="{Binding SetThemeCommand}" CommandParameter="{x:Static services:AppTheme.System}" />
-          <MenuItem Header="Açık" Command="{Binding SetThemeCommand}" CommandParameter="{x:Static services:AppTheme.Light}" />
-          <MenuItem Header="Koyu" Command="{Binding SetThemeCommand}" CommandParameter="{x:Static services:AppTheme.Dark}" />
-        </MenuItem>
-      </MenuItem>
-      <MenuItem Header="_Yardım">
-        <MenuItem Header="_Kullanım kılavuzu" Command="{Binding OpenUserGuideCommand}" />
-        <MenuItem Header="_Klavye kısayolları…" Click="OnShowShortcuts" />
-        <Separator />
-        <MenuItem Header="_Güncellemeleri denetle" Command="{Binding CheckForUpdatesCommand}" />
-        <Separator />
-        <MenuItem Header="_Tanılama paketi oluştur…" Command="{Binding CreateDiagnosticsCommand}" />
-        <MenuItem Header="_Log klasörünü aç" Command="{Binding OpenLogFolderCommand}" />
-        <MenuItem Header="_Hata bildir (GitHub)" Command="{Binding ReportIssueCommand}" />
-        <Separator />
-        <MenuItem Header="LingoCue _hakkında" Click="OnShowAbout" />
-      </MenuItem>
-    </Menu>
-        <!-- Document name; the dot means unsaved changes. -->
-        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" IsVisible="{Binding HasProject}">
-          <TextBlock Text="/" Classes="muted" VerticalAlignment="Center" />
-          <TextBlock Text="{Binding DocumentName}" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"
-                     MaxWidth="260" TextTrimming="CharacterEllipsis" />
-          <Ellipse Width="7" Height="7" Fill="{DynamicResource DirtyDotBrush}" IsVisible="{Binding IsDirty}"
-                   VerticalAlignment="Center" ToolTip.Tip="Kaydedilmemiş değişiklik var" />
-        </StackPanel>
-      </StackPanel>
+        <TextBlock x:Name="AppName" Grid.Column="2" Text="LingoCue" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" IsHitTestVisible="False" />
+        <Menu x:Name="MenuBar" Grid.Column="3" Classes="appmenu" VerticalAlignment="Center" WindowDecorationProperties.ElementRole="User" />
+        <!-- Document name; the dot means unsaved changes. The name is cut when the bar gets narrow. -->
+        <Grid Grid.Column="4" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" HorizontalAlignment="Left" IsVisible="{Binding HasProject}">
+          <TextBlock Text="/" Classes="muted" VerticalAlignment="Center" IsHitTestVisible="False" />
+          <TextBlock Grid.Column="1" Text="{Binding DocumentName}" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"
+                     MaxWidth="260" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
+          <Ellipse Grid.Column="2" Width="7" Height="7" Fill="{DynamicResource DirtyDotBrush}" IsVisible="{Binding IsDirty}"
+                   VerticalAlignment="Center" ToolTip.Tip="Kaydedilmemiş değişiklik var" WindowDecorationProperties.ElementRole="TitleBar" />
+        </Grid>
+      </Grid>
 
       <!-- Workflow: one connected group; a finished step shows a green check. -->
-      <Border Grid.Column="1" Classes="workflow" VerticalAlignment="Center">
+      <Border Classes="workflow" VerticalAlignment="Center" WindowDecorationProperties.ElementRole="User">
         <StackPanel Orientation="Horizontal" Spacing="2">
           <Button Classes="step" Command="{Binding TranscribeCommand}" Focusable="False"
                   ToolTip.Tip="Konuşmayı tanı ve altyazı oluştur (Ctrl+T / ⌘T)">
@@ -173,7 +115,7 @@
         </StackPanel>
       </Border>
 
-      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+      <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" WindowDecorationProperties.ElementRole="User">
         <!-- The words leave when the window is narrow (code-behind); the icon stays. -->
         <Button Classes="search" Command="{Binding CommandBox.ToggleCommand}" Focusable="False" ToolTip.Tip="{Binding CommandBoxTip}"
                 AutomationProperties.Name="Ara ya da komut">
@@ -202,7 +144,7 @@
           </StackPanel>
         </Button>
       </StackPanel>
-     </Grid>
+     </views:AppBarPanel>
     </Border>
 
     <!-- Status bar with progress + cancel for long-running jobs. -->
@@ -779,6 +721,6 @@
     </Grid>
     </Panel>
   </DockPanel>
-  <views:CommandBoxView DataContext="{Binding CommandBox}" />
+  <views:CommandBoxView DataContext="{Binding CommandBox}" WindowDecorationProperties.ElementRole="User" />
   </Panel>
 </Window>

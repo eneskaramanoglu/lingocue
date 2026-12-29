@@ -23,7 +23,23 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
-## Unreleased — Command box, style tabs, next step bar
+## Unreleased — Title bar, command box, style tabs, next step bar
+
+Title bar (written without a Mac at hand, so please check all of it):
+
+- [ ] The red, yellow and green buttons sit in the app's bar and do not cover the logo. Look at their height against the
+      logo: if they sit much higher, note by how much (`MacBarHeight` in `MainWindow.axaml.cs`).
+- [ ] Drag the window by an empty part of the bar and by the project name; double-click there zooms the window.
+      The buttons, the search field and the workflow must not drag it.
+- [ ] Full screen (green button): the bar has no gap on the left. Leaving full screen brings the gap back.
+- [ ] The menu bar at the top of the screen has Dosya, Düzen, Altyazı, Görünüm, Yardım with ⌘ signs. "LingoCue" has
+      Hakkında, Güncellemeleri Denetle… and Tercihler… (⌘,), and no "About Avalonia".
+- [ ] ⌘O opens one file dialog, not two; ⌘K opens the command box once.
+- [ ] ⌘Z while typing in a line takes back the typing; with the list focused it takes back the last project change.
+- [ ] ⌥← in a text box moves the caret by a word; in the list it moves the line by 100 ms.
+- [ ] Open a file: it appears under Dosya → Son açılanlar without a restart.
+
+Command box, tabs and next step bar:
 
 - [ ] ⌘K opens the command box, Esc and a click beside it close it. The shortcuts in the list use Mac signs (⌘T, ⇧⌘S).
 - [ ] Type "cevir": "Çevir…" comes first. Type "kontur", press Enter: the Yazı tab opens and the arrow keys change the outline.

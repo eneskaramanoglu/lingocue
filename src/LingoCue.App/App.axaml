@@ -5,6 +5,11 @@
              RequestedThemeVariant="Default">
   <!-- "Default" follows the OS theme; the user can switch to Light/Dark from the toolbar. -->
 
+  <Application.Resources>
+    <!-- Window buttons as high as the title bar (Fluent: 30). -->
+    <x:Double x:Key="CaptionButtonHeight">52</x:Double>
+  </Application.Resources>
+
   <Application.Styles>
     <!-- The palettes recolor every Fluent control (accent, window background, text) to the
          "Stüdyo" design; Styles/Shell.axaml holds the app's own tokens and component classes. -->

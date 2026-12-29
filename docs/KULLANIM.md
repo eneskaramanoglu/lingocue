@@ -7,6 +7,7 @@ altyazıyı istediğiniz görünümle videoya gömer ya da ayrı dosya olarak ve
 - [İlk açılış](#ilk-açılış)
 - [Adım adım: videodan altyazıya](#adım-adım-videodan-altyazıya)
 - [Altyazıyı düzenlemek](#altyazıyı-düzenlemek)
+- [Üst çubuk](#üst-çubuk)
 - [Ara ya da komut (Ctrl+K)](#ara-ya-da-komut-ctrlk)
 - [Stil ve arka plan kutusu](#stil-ve-arka-plan-kutusu)
 - [Dışa aktarma](#dışa-aktarma)
@@ -129,6 +130,12 @@ macOS Anahtar Zinciri'nde saklanır; proje dosyalarına yazılmaz.
 
 Okuma kuralları (satır başına karakter, saniyedeki karakter) **Tercihler → Altyazı kuralları**'ndadır.
 Korece için Netflix kuralları (satırda 16 karakter) otomatik uygulanır.
+
+## Üst çubuk
+
+Menü, iş adımları ve pencere düğmeleri tek çubuktadır. Çubuğun boş yerinden tutup pencereyi taşıyabilir, çift tıklayıp
+büyütebilirsiniz. Pencere daralınca menü soldaki **☰** düğmesinin altına girer. Mac'te menü ekranın üstündeki sistem
+çubuğundadır; Tercihler ve güncelleme denetimi **LingoCue** menüsündedir.
 
 ## Ara ya da komut (Ctrl+K)
 

@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using LingoCue.App.ViewModels;
@@ -22,7 +23,11 @@ public partial class App : Application
         _services = services;
     }
 
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+        NativeMenu.SetMenu(this, AppMenu.CreateApplicationMenu());
+    }
 
     public override void OnFrameworkInitializationCompleted()
     {
