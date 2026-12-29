@@ -50,7 +50,7 @@ public sealed class Project
             return track;
         }
 
-        track = new SubtitleTrack { Language = SourceLanguage, Name = "Altyazı" };
+        track = new SubtitleTrack { Language = SourceLanguage, Name = CoreStrings.Subtitles };
         Tracks.Add(track);
         ActiveTrackId = track.Id;
         return track;

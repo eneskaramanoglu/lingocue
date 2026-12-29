@@ -10,7 +10,7 @@ public partial class AboutDialog : Window
     public AboutDialog()
     {
         InitializeComponent();
-        VersionText.Text = $"Sürüm {AppInfo.Version}";
+        VersionText.Text = Strings.AppVersion.With(AppInfo.Version);
     }
 
     private void OnClose(object? sender, RoutedEventArgs e) => Close();

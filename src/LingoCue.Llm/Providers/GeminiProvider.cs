@@ -60,7 +60,7 @@ public sealed class GeminiProvider(Func<string?> apiKey) : ILlmProvider
         {
             throw new LlmException("Gemini API key is missing.")
             {
-                Remedy = "Ayarlar → API anahtarları bölümünden Gemini anahtarınızı girin.",
+                Remedy = CoreStrings.EnterGeminiKey,
             };
         }
 

@@ -28,14 +28,13 @@ public partial class MainViewModel
         {
             var path = await _diagnostics.CreatePackageAsync(error);
             _fileManager?.Reveal(path);
-            await _dialogs.ShowMessageAsync("Tanılama paketi hazır",
-                $"{Path.GetFileName(path)} masaüstüne kaydedildi. İçinde özet, son log'lar ve ayarlar var. Ev klasörünüzün yolu gizlendi; son açılan dosyalar ve API anahtarları pakette yok. " +
-                "Log'larda açtığınız video ve proje dosyalarının adları görünebilir; paylaşmadan önce zip'in içine bakabilirsiniz. Hiçbir şey otomatik gönderilmez.");
+            await _dialogs.ShowMessageAsync(Strings.DiagnosticsReady,
+                Strings.DiagnosticsSaved.With(Path.GetFileName(path)));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
             LogDiagnosticsFailed(ex);
-            await _dialogs.ShowMessageAsync("Tanılama paketi oluşturulamadı", ex.Message);
+            await _dialogs.ShowMessageAsync(Strings.DiagnosticsFailed, ex.Message);
         }
     }
 
@@ -66,9 +65,9 @@ public partial class MainViewModel
             return;
         }
 
-        var wantsPackage = await _dialogs.ConfirmAsync("Beklenmeyen bir hata oluştu",
-            $"{exception.Message}\n\nÇalışmanızı kaydetmeniz önerilir. Bir tanılama paketi oluşturup hata bildirimine ekleyebilirsiniz.",
-            "Tanılama paketi oluştur", "Kapat");
+        var wantsPackage = await _dialogs.ConfirmAsync(Strings.UnexpectedError,
+            Strings.UnexpectedErrorHelp.With(exception.Message),
+            Strings.CreateADiagnosticsPackage, Strings.Close);
         if (wantsPackage)
         {
             await CreateDiagnosticsAsync(exception.ToString());

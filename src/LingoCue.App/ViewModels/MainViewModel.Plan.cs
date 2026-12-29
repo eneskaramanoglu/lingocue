@@ -41,7 +41,7 @@ public partial class MainViewModel
         for (var i = 0; i < byTarget.Count; i++)
         {
             var (target, ids) = byTarget[i];
-            var label = $"plan: {LanguageCodes.DisplayName(target)} · {ids.Count} satır{(byTarget.Count > 1 ? $" ({i + 1}/{byTarget.Count})" : string.Empty)}";
+            var label = Strings.PlanRunLabel.With(LanguageCodes.DisplayName(target), ids.Count, byTarget.Count > 1 ? $" ({i + 1}/{byTarget.Count})" : string.Empty);
             var ok = await RunTrackPassAsync(project, shown, TrackPassKind.Translation, modelId, reflect: false, refreshContext: false, target, label,
                 onlySourceCueIds: ids,
                 onResult: result =>
@@ -51,7 +51,7 @@ public partial class MainViewModel
                     {
                         track = new SubtitleTrack
                         {
-                            Name = $"Çeviri · {target}",
+                            Name = CoreStrings.TranslationTrackName.With(target),
                             Language = target,
                             Kind = TrackKind.Translation,
                             SourceTrackId = shown.Id,
@@ -75,7 +75,7 @@ public partial class MainViewModel
         RefreshPreview(immediate: true);
         StyleEditor?.UpdatePlanMissing();
         StatusText = failed == 0
-            ? $"Plan için {written} satır çevrildi."
-            : $"Plan için {written} satır çevrildi, {failed} satır yanıt alamadı; tekrar deneyebilirsiniz.";
+            ? Strings.PlanTranslated.With(written)
+            : Strings.PlanPartlyTranslated.With(written, failed);
     }
 }

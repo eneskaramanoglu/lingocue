@@ -14,6 +14,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="Resources/Strings.resx" StronglyTypedClassName="Strings" PublicClass="true" />
+  </ItemGroup>
+
+  <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- Also a plain file: FFmpeg draws the template gallery on it when the project has no video. -->

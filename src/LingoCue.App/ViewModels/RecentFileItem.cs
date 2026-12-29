@@ -15,8 +15,8 @@ public sealed record RecentFileItem(string Path, ICommand Open)
 
     /// <summary>"Proje" for a .lingocue file, otherwise "Video".</summary>
     public string Kind => IsProject
-        ? "Proje"
-        : "Video";
+        ? Strings.Project
+        : Strings.Video;
 
     /// <summary>The folder, cut from the left when long (the end of the path tells folders apart).</summary>
     public string ShortFolder

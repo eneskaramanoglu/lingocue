@@ -1,7 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:LingoCue.App.Resources"
         x:Class="LingoCue.App.Views.ShortcutsDialog"
-        Title="Klavye kısayolları"
+        Title="{x:Static s:Strings.KeyboardShortcuts}"
         Width="560" Height="600" MinWidth="420" MinHeight="360"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
 
@@ -23,67 +24,67 @@
 
   <DockPanel Margin="16">
     <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
-      <Button DockPanel.Dock="Right" Content="Kapat" Classes="accent" IsDefault="True" IsCancel="True" Click="OnClose" MinWidth="90" />
-      <TextBlock Text="macOS'ta Ctrl yerine ⌘ kullanılır. Metin kutusunda yazarken satır kısayolları (Alt+ok, [ ]) devre dışıdır."
+      <Button DockPanel.Dock="Right" Content="{x:Static s:Strings.Close}" Classes="accent" IsDefault="True" IsCancel="True" Click="OnClose" MinWidth="90" />
+      <TextBlock Text="{x:Static s:Strings.ShortcutsHelp}"
                  Classes="muted" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" />
     </DockPanel>
 
     <ScrollViewer>
       <!-- One shared key column, so all groups line up. -->
       <StackPanel Grid.IsSharedSizeScope="True">
-        <TextBlock Classes="group" Text="Oynatma" Margin="0,0,0,4" />
+        <TextBlock Classes="group" Text="{x:Static s:Strings.Playback}" Margin="0,0,0,4" />
         <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="key" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-          <TextBlock Classes="key" Text="Boşluk" /><TextBlock Grid.Column="1" Text="Oynat / duraklat" />
-          <TextBlock Grid.Row="1" Classes="key" Text="← / →" /><TextBlock Grid.Row="1" Grid.Column="1" Text="5 sn geri / ileri" />
-          <TextBlock Grid.Row="2" Classes="key" Text="Shift+← / →" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Bir kare geri / ileri" />
+          <TextBlock Classes="key" Text="{x:Static s:Strings.Space}" /><TextBlock Grid.Column="1" Text="{x:Static s:Strings.ShortcutPlayPause}" />
+          <TextBlock Grid.Row="1" Classes="key" Text="← / →" /><TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Static s:Strings.ShortcutFiveSeconds}" />
+          <TextBlock Grid.Row="2" Classes="key" Text="Shift+← / →" /><TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Static s:Strings.ShortcutOneFrame}" />
         </Grid>
 
-        <TextBlock Classes="group" Text="Satırlar" />
+        <TextBlock Classes="group" Text="{x:Static s:Strings.Lines}" />
         <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="key" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-          <TextBlock Classes="key" Text="Alt+← / →" /><TextBlock Grid.Column="1" Text="Seçili satırı 100 ms geri / ileri kaydır" />
-          <TextBlock Grid.Row="1" Classes="key" Text="Alt+Shift+← / →" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Yalnızca başlangıcı 100 ms kaydır" />
-          <TextBlock Grid.Row="2" Classes="key" Text="[  /  ]" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Başlangıcı / bitişi oynatma konumuna al" />
-          <TextBlock Grid.Row="3" Classes="key" Text="Ctrl+Enter" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Oynatma konumuna yeni satır ekle" />
-          <TextBlock Grid.Row="4" Classes="key" Text="Ctrl+B" /><TextBlock Grid.Row="4" Grid.Column="1" Text="Satırı böl (metin kutusundaysa imleçten, değilse konuşulan kelimeden ya da ortadan)" />
-          <TextBlock Grid.Row="5" Classes="key" Text="Ctrl+M" /><TextBlock Grid.Row="5" Grid.Column="1" Text="Sonraki satırla birleştir" />
-          <TextBlock Grid.Row="6" Classes="key" Text="Enter (saat kutusunda)" /><TextBlock Grid.Row="6" Grid.Column="1" Text="Değeri onayla" />
+          <TextBlock Classes="key" Text="Alt+← / →" /><TextBlock Grid.Column="1" Text="{x:Static s:Strings.ShortcutMoveLine}" />
+          <TextBlock Grid.Row="1" Classes="key" Text="Alt+Shift+← / →" /><TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Static s:Strings.ShortcutMoveStart}" />
+          <TextBlock Grid.Row="2" Classes="key" Text="[  /  ]" /><TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Static s:Strings.ShortcutSetStartEnd}" />
+          <TextBlock Grid.Row="3" Classes="key" Text="Ctrl+Enter" /><TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Static s:Strings.ShortcutAddLine}" />
+          <TextBlock Grid.Row="4" Classes="key" Text="Ctrl+B" /><TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Static s:Strings.ShortcutSplit}" />
+          <TextBlock Grid.Row="5" Classes="key" Text="Ctrl+M" /><TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Static s:Strings.ShortcutMerge}" />
+          <TextBlock Grid.Row="6" Classes="key" Text="{x:Static s:Strings.EnterInATimeBox}" /><TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Static s:Strings.ConfirmTheValue}" />
         </Grid>
 
-        <TextBlock Classes="group" Text="Düzen ve dosya" />
+        <TextBlock Classes="group" Text="{x:Static s:Strings.EditAndFile}" />
         <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="key" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-          <TextBlock Classes="key" Text="Ctrl+Z" /><TextBlock Grid.Column="1" Text="Geri al" />
-          <TextBlock Grid.Row="1" Classes="key" Text="Ctrl+Y / Ctrl+Shift+Z" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Yinele" />
-          <TextBlock Grid.Row="2" Classes="key" Text="Ctrl+F" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Bul ve değiştir (Enter: sonraki, Shift+Enter: önceki, Esc: kapat)" />
-          <TextBlock Grid.Row="3" Classes="key" Text="Ctrl+O" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Video veya ses aç" />
-          <TextBlock Grid.Row="4" Classes="key" Text="Ctrl+S / Ctrl+Shift+S" /><TextBlock Grid.Row="4" Grid.Column="1" Text="Kaydet / farklı kaydet" />
-          <TextBlock Grid.Row="5" Classes="key" Text="Ctrl+I" /><TextBlock Grid.Row="5" Grid.Column="1" Text="Altyazı içe aktar" />
-          <TextBlock Grid.Row="6" Classes="key" Text="Ctrl+T" /><TextBlock Grid.Row="6" Grid.Column="1" Text="Transkribe et" />
-          <TextBlock Grid.Row="7" Classes="key" Text="Ctrl+E" /><TextBlock Grid.Row="7" Grid.Column="1" Text="Dışa aktar" />
-          <TextBlock Grid.Row="8" Classes="key" Text="Ctrl+K" /><TextBlock Grid.Row="8" Grid.Column="1" Text="Ara ya da komut çalıştır" />
-          <TextBlock Grid.Row="9" Classes="key" Text="Ctrl+," /><TextBlock Grid.Row="9" Grid.Column="1" Text="Tercihler" />
+          <TextBlock Classes="key" Text="Ctrl+Z" /><TextBlock Grid.Column="1" Text="{x:Static s:Strings.Undo}" />
+          <TextBlock Grid.Row="1" Classes="key" Text="Ctrl+Y / Ctrl+Shift+Z" /><TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Static s:Strings.Redo}" />
+          <TextBlock Grid.Row="2" Classes="key" Text="Ctrl+F" /><TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Static s:Strings.ShortcutFind}" />
+          <TextBlock Grid.Row="3" Classes="key" Text="Ctrl+O" /><TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Static s:Strings.OpenVideoOrAudio}" />
+          <TextBlock Grid.Row="4" Classes="key" Text="Ctrl+S / Ctrl+Shift+S" /><TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Static s:Strings.ShortcutSave}" />
+          <TextBlock Grid.Row="5" Classes="key" Text="Ctrl+I" /><TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Static s:Strings.ImportSubtitles}" />
+          <TextBlock Grid.Row="6" Classes="key" Text="Ctrl+T" /><TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Static s:Strings.TranscribeTitle}" />
+          <TextBlock Grid.Row="7" Classes="key" Text="Ctrl+E" /><TextBlock Grid.Row="7" Grid.Column="1" Text="{x:Static s:Strings.Export}" />
+          <TextBlock Grid.Row="8" Classes="key" Text="Ctrl+K" /><TextBlock Grid.Row="8" Grid.Column="1" Text="{x:Static s:Strings.ShortcutCommandBox}" />
+          <TextBlock Grid.Row="9" Classes="key" Text="Ctrl+," /><TextBlock Grid.Row="9" Grid.Column="1" Text="{x:Static s:Strings.Preferences}" />
         </Grid>
 
-        <TextBlock Classes="group" Text="Zaman çizelgesi (fare)" />
+        <TextBlock Classes="group" Text="{x:Static s:Strings.TimelineMouse}" />
         <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="key" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-          <TextBlock Classes="key" Text="Tıkla / sürükle (boşta)" /><TextBlock Grid.Column="1" Text="O ana git" />
-          <TextBlock Grid.Row="1" Classes="key" Text="Bloğu sürükle" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Satırı zamanda kaydır (komşulara binmez)" />
-          <TextBlock Grid.Row="2" Classes="key" Text="Kenarı sürükle" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Başlangıç veya bitişi değiştir" />
-          <TextBlock Grid.Row="3" Classes="key" Text="Tekerlek" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Yatay kaydır" />
-          <TextBlock Grid.Row="4" Classes="key" Text="Ctrl+tekerlek" /><TextBlock Grid.Row="4" Grid.Column="1" Text="Yakınlaştır / uzaklaştır" />
+          <TextBlock Classes="key" Text="{x:Static s:Strings.ClickDragOnEmptySpace}" /><TextBlock Grid.Column="1" Text="{x:Static s:Strings.ShortcutGoToMoment}" />
+          <TextBlock Grid.Row="1" Classes="key" Text="{x:Static s:Strings.DragABlock}" /><TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Static s:Strings.ShortcutMoveBlock}" />
+          <TextBlock Grid.Row="2" Classes="key" Text="{x:Static s:Strings.DragAnEdge}" /><TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Static s:Strings.ShortcutMoveEdge}" />
+          <TextBlock Grid.Row="3" Classes="key" Text="{x:Static s:Strings.Wheel}" /><TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Static s:Strings.ScrollSideways}" />
+          <TextBlock Grid.Row="4" Classes="key" Text="{x:Static s:Strings.CtrlWheel}" /><TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Static s:Strings.ZoomInOut}" />
         </Grid>
 
-        <TextBlock Classes="group" Text="Stil sekmesi (fare)" />
+        <TextBlock Classes="group" Text="{x:Static s:Strings.StyleTabMouse}" />
         <Grid Classes="keys" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
           <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="key" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
-          <TextBlock Classes="key" Text="Altyazıyı sürükle" /><TextBlock Grid.Column="1" Text="Videonun üstünde taşı (Alt: kılavuzlara oturmaz)" />
-          <TextBlock Grid.Row="1" Classes="key" Text="Köşeyi sürükle" /><TextBlock Grid.Row="1" Grid.Column="1" Text="Yazıyı büyüt / küçült" />
-          <TextBlock Grid.Row="2" Classes="key" Text="Ok / Shift+ok" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Tutulan altyazıyı küçük / büyük adımla taşı" />
-          <TextBlock Grid.Row="3" Classes="key" Text="Sayıyı sürükle" /><TextBlock Grid.Row="3" Grid.Column="1" Text="Değeri değiştir (Shift: ince ayar)" />
-          <TextBlock Grid.Row="4" Classes="key" Text="Etikete çift tıkla" /><TextBlock Grid.Row="4" Grid.Column="1" Text="Varsayılan değere dön" />
+          <TextBlock Classes="key" Text="{x:Static s:Strings.DragTheSubtitle}" /><TextBlock Grid.Column="1" Text="{x:Static s:Strings.ShortcutMoveSubtitle}" />
+          <TextBlock Grid.Row="1" Classes="key" Text="{x:Static s:Strings.DragACorner}" /><TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Static s:Strings.ShortcutResizeText}" />
+          <TextBlock Grid.Row="2" Classes="key" Text="{x:Static s:Strings.ArrowShiftArrow}" /><TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Static s:Strings.ShortcutMoveInSteps}" />
+          <TextBlock Grid.Row="3" Classes="key" Text="{x:Static s:Strings.DragANumber}" /><TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Static s:Strings.ShortcutChangeValue}" />
+          <TextBlock Grid.Row="4" Classes="key" Text="{x:Static s:Strings.DoubleClickALabel}" /><TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Static s:Strings.ShortcutResetValue}" />
         </Grid>
       </StackPanel>
     </ScrollViewer>

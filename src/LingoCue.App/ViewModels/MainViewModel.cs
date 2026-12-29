@@ -199,7 +199,7 @@ public partial class MainViewModel : ViewModelBase
     private Media.Rendering.ThumbnailScene GalleryScene()
     {
         var cue = Editor?.SelectedCue?.Model ?? Project?.ActiveTrack?.Cues.FirstOrDefault();
-        var text = cue?.Text is { Length: > 0 } t ? t : "Örnek altyazı satırı\nikinci satır";
+        var text = cue?.Text is { Length: > 0 } t ? t : Strings.SampleSubtitle;
         var at = cue is null ? TimeSpan.FromSeconds(1) : cue.Start + ((cue.End - cue.Start) / 2);
         var (width, height) = VideoSize();
         var background = Path.Combine(AppContext.BaseDirectory, "Assets", "gallery-background.jpg");
@@ -225,7 +225,7 @@ public partial class MainViewModel : ViewModelBase
 
     public string DocumentName => ProjectPath is not null
         ? Path.GetFileName(ProjectPath)
-        : Project?.VideoPath is { } video ? Path.GetFileNameWithoutExtension(video) + AppInfo.ProjectFileExtension : "Adsız proje";
+        : Project?.VideoPath is { } video ? Path.GetFileNameWithoutExtension(video) + AppInfo.ProjectFileExtension : Strings.UntitledProject;
 
     public string Title => Project is null ? AppInfo.Name : $"{(IsDirty ? "• " : string.Empty)}{DocumentName} — {AppInfo.Name}";
 
@@ -239,7 +239,7 @@ public partial class MainViewModel : ViewModelBase
     public partial AppTheme SelectedTheme { get; set; }
 
     [ObservableProperty]
-    public partial string StatusText { get; set; } = "Hazır. Başlamak için bir video ya da proje açın veya sürükleyip bırakın.";
+    public partial string StatusText { get; set; } = Strings.ReadyToBegin;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasMedia), nameof(IsAudioOnly), nameof(VideoWidth), nameof(VideoHeight), nameof(MediaSummary))]
@@ -265,7 +265,7 @@ public partial class MainViewModel : ViewModelBase
     public string? MediaSummary => CurrentMedia switch
     {
         { Video: { } v } => string.Create(CultureInfo.GetCultureInfo("tr-TR"), $"{v.DisplayWidth}×{v.DisplayHeight} · {v.FrameRate:0.##} fps"),
-        { } => "Yalnızca ses",
+        { } => Strings.AudioOnlyTile,
         null => null,
     };
 
@@ -342,7 +342,7 @@ public partial class MainViewModel : ViewModelBase
     private void CancelJob()
     {
         _jobCts?.Cancel();
-        StatusText = "İptal ediliyor…";
+        StatusText = Strings.Canceling;
     }
 
     private SubtitleTrack? SourceOf(SubtitleTrack? track)
@@ -428,7 +428,7 @@ public partial class MainViewModel : ViewModelBase
             var info = await _probe.ProbeAsync(path);
             if (info.Video is null && !info.HasAudio)
             {
-                ErrorText = "Bu dosyada ses ya da video akışı yok.";
+                ErrorText = Strings.NoAudioOrVideo;
                 return false;
             }
 
@@ -441,12 +441,12 @@ public partial class MainViewModel : ViewModelBase
         catch (MediaToolNotFoundException)
         {
             ErrorText = FfmpegMissingMessage;
-            StatusText = "FFmpeg bulunamadı";
+            StatusText = Strings.FfmpegNotFoundTitle;
         }
         catch (Exception ex) when (ex is MediaProbeException or FileNotFoundException or IOException or UnauthorizedAccessException)
         {
             LogFailed(ex, path);
-            ErrorText = $"Video açılamadı: {ex.Message}";
+            ErrorText = Strings.VideoNotOpened.With(ex.Message);
         }
 
         return false;
@@ -522,17 +522,17 @@ public partial class MainViewModel : ViewModelBase
             IsBusy = false;
             if (StatusText == status)
             {
-                StatusText = "Hazır";
+                StatusText = Strings.Ready;
             }
         }
     }
 
     private static string Describe(MediaInfo info)
     {
-        var audio = info.HasAudio ? $"{info.AudioStreams.Count} ses izi" : "ses yok";
+        var audio = info.HasAudio ? Strings.AudioTrackCount.With(info.AudioStreams.Count) : Strings.NoAudio;
         if (info.Video is not { } video)
         {
-            return string.Create(CultureInfo.GetCultureInfo("tr-TR"), $"{Path.GetFileName(info.FilePath)} · yalnızca ses · {audio} · {Timecode.Format(info.Duration)}");
+            return Strings.AudioFileStatus.With(CultureInfo.GetCultureInfo("tr-TR"), Path.GetFileName(info.FilePath), audio, Timecode.Format(info.Duration));
         }
 
         return string.Create(
@@ -542,11 +542,9 @@ public partial class MainViewModel : ViewModelBase
 
     /// <summary>The installed FFmpeg lacks libass (the "ass" filter), so subtitles cannot be burned in.</summary>
     // FFmpeg comes with the app, so both cases mean a damaged installation (or a development build without one).
-    private const string BurnInMissingMessage =
-        "Kullanılan FFmpeg altyazıyı videoya gömemiyor (libass yok). LingoCue'yu yeniden kurmak bunu düzeltir; ayarlarınız ve projeleriniz silinmez.";
+    private static string BurnInMissingMessage => Strings.FfmpegLacksLibass;
 
-    private const string FfmpegMissingMessage =
-        "FFmpeg bulunamadı: uygulamanın bir dosyası eksik. LingoCue'yu yeniden kurun; ayarlarınız ve projeleriniz silinmez.";
+    private static string FfmpegMissingMessage => Strings.FfmpegMissingHelp;
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "Operation failed for {Path}")]
     private partial void LogFailed(Exception ex, string path);

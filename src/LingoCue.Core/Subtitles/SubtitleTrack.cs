@@ -17,7 +17,7 @@ public sealed class SubtitleTrack
 {
     public Guid Id { get; init; } = Guid.NewGuid();
 
-    public string Name { get; set; } = "Altyazı";
+    public string Name { get; set; } = CoreStrings.Subtitles;
 
     /// <summary>BCP 47 language code, e.g. <c>tr</c>, <c>en</c>.</summary>
     public string Language { get; set; } = "tr";

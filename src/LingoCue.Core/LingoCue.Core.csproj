@@ -8,4 +8,8 @@
     <InternalsVisibleTo Include="LingoCue.Core.Tests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Update="Resources/CoreStrings.resx" StronglyTypedClassName="CoreStrings" PublicClass="true" />
+  </ItemGroup>
+
 </Project>

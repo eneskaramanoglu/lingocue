@@ -37,7 +37,7 @@ public sealed partial class QualityViewModel : ViewModelBase
     public ObservableCollection<QaIssueItem> Issues { get; } = [];
 
     [ObservableProperty]
-    public partial string Summary { get; private set; } = "Altyazı yok";
+    public partial string Summary { get; private set; } = Strings.NoTrack;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IssueCount), nameof(HasIssues))]
@@ -87,7 +87,7 @@ public sealed partial class QualityViewModel : ViewModelBase
         }
 
         var count = QualityCheck.FixOverlaps(track);
-        Applied(count, "çakışma giderildi");
+        Applied(count, Strings.OverlapsFixed);
     }
 
     [RelayCommand(CanExecute = nameof(HasFastLines))]
@@ -99,7 +99,7 @@ public sealed partial class QualityViewModel : ViewModelBase
         }
 
         var count = QualityCheck.ExtendForReadingSpeed(track, _editor.Rules);
-        Applied(count, "satırın süresi uzatıldı");
+        Applied(count, Strings.LinesExtended);
     }
 
     private void Applied(int count, string what)
@@ -110,7 +110,7 @@ public sealed partial class QualityViewModel : ViewModelBase
             _editor.NotifyTrackEdited();
         }
 
-        FixStatus = count > 0 ? $"{count} {what} (Ctrl+Z ile geri alınır)" : "Değiştirilebilecek satır yok (komşu satırlar yer bırakmıyor)";
+        FixStatus = count > 0 ? Strings.FixApplied.With(count, what) : Strings.NothingToFix;
         Refresh();
     }
 
@@ -132,7 +132,7 @@ public sealed partial class QualityViewModel : ViewModelBase
         Issues.Clear();
         if (_editor.Track is not { } track)
         {
-            Summary = "Altyazı yok";
+            Summary = Strings.NoTrack;
             HasOverlaps = HasFastLines = false;
             ErrorCount = WarningCount = CleanCount = 0;
             return;
@@ -145,7 +145,7 @@ public sealed partial class QualityViewModel : ViewModelBase
         }
 
         var errors = issues.Count(i => i.Severity == QaSeverity.Error);
-        Summary = issues.Count == 0 ? "Sorun yok" : $"{errors} hata · {issues.Count - errors} uyarı";
+        Summary = issues.Count == 0 ? Strings.NoProblems : Strings.ErrorsAndWarnings.With(errors, issues.Count - errors);
         ErrorCount = errors;
         WarningCount = issues.Count - errors;
         CleanCount = track.Cues.Count - issues.Select(i => i.CueId).Distinct().Count();

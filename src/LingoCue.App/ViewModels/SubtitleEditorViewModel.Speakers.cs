@@ -11,7 +11,7 @@ public sealed partial class SpeakerNameRow(string original, int count) : Observa
 
     public int Count { get; } = count;
 
-    public string CountText => $"{Count} satır";
+    public string CountText => Strings.LineCount.With(Count);
 
     [ObservableProperty]
     public partial string Name { get; set; } = original;

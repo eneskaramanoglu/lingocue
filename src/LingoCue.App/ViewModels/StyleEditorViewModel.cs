@@ -104,9 +104,9 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
 
     public IReadOnlyList<KaraokeChoice> KaraokeChoices { get; } =
     [
-        new(KaraokeMode.Off, "Kapalı"),
-        new(KaraokeMode.Fill, "Dolan renk (söylendikçe dolar)"),
-        new(KaraokeMode.ActiveWord, "Aktif kelime (Shorts tarzı)"),
+        new(KaraokeMode.Off, Strings.KaraokeOff),
+        new(KaraokeMode.Fill, Strings.KaraokeFill),
+        new(KaraokeMode.ActiveWord, Strings.KaraokeActiveWord),
     ];
 
     // ---- Text
@@ -157,10 +157,10 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
     // ---- Background box
     public IReadOnlyList<BackgroundChoice> BackgroundChoices { get; } =
     [
-        new(BackgroundKind.None, "Yok", "Yalnızca kontur ve gölge."),
-        new(BackgroundKind.BlockBox, "Blok kutusu", "Tüm satırların arkasında tek dikdörtgen; yazının konturu kalır."),
-        new(BackgroundKind.LineBox, "Satır kutusu", "Her satırın arkasında ayrı kutu; kontur görünmez."),
-        new(BackgroundKind.Band, "Tam genişlik şerit", "Videonun bir ucundan öbür ucuna, yazı yüksekliğinde şerit."),
+        new(BackgroundKind.None, Strings.None, Strings.NoBoxInfo),
+        new(BackgroundKind.BlockBox, Strings.BlockBox, Strings.BlockBoxInfo),
+        new(BackgroundKind.LineBox, Strings.LineBox, Strings.LineBoxInfo),
+        new(BackgroundKind.Band, Strings.FullWidthBand, Strings.BandInfo),
     ];
 
     [ObservableProperty]
@@ -199,7 +199,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
     public partial Color FrameColor { get; set; } = Colors.White;
 
     public string? OutlineInfo => SelectedBackground?.Kind == BackgroundKind.LineBox
-        ? "Satır kutusunda yazının konturu çizilmez; kutu konturun yerini alır."
+        ? Strings.LineBoxHidesOutline
         : null;
 
     public string? BackgroundInfo
@@ -209,12 +209,12 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
             var notes = new List<string>();
             if (HasFrame && BoxColor.A < 250)
             {
-                notes.Add("Kutu saydamken çerçeve rengi kutunun içinden de görünür; net bir çerçeve için kutuyu opak yapın.");
+                notes.Add(Strings.TransparentBoxInfo);
             }
 
             if (SelectedBackground?.Kind is BackgroundKind.BlockBox or BackgroundKind.Band)
             {
-                notes.Add("Önizleme ve videoya gömme birebir aynıdır. Ayrı altyazı dosyası (ASS/MKV) olarak dışa aktarıldığında libass kullanmayan oynatıcılar bu kutuyu göstermeyebilir.");
+                notes.Add(Strings.BandCompatibility);
             }
 
             return notes.Count == 0 ? null : string.Join(" ", notes);
@@ -464,11 +464,11 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
         var korean = IsKorean(_activeTrack?.Language);
         FontWarning = status switch
         {
-            { Source: FontSource.Missing } => "Bu font bu bilgisayarda yok; önizleme ve video başka bir font kullanır. \"Font dosyası ekle\" ile projeye ekleyebilirsiniz.",
+            { Source: FontSource.Missing } => Strings.FontMissing,
             { HasHangul: false } when korean => HangulWarning(),
-            { HasTurkishLetters: false } => "Bu fontta bazı Türkçe harfler (ğ, ş, ı, İ…) yok; o harfler başka bir fontla çizilir.",
+            { HasTurkishLetters: false } => Strings.FontLacksTurkish,
             { Source: FontSource.System } when !FontCatalog.CrossPlatformFamilies.Contains(FontName.Trim())
-                => "Bu font her bilgisayarda (ör. Mac'te) olmayabilir; projeyi taşıyacaksanız font dosyasını projeye ekleyin.",
+                => Strings.FontNotEverywhere,
             _ => null,
         };
         IsFontWarningSevere = status.Source == FontSource.Missing || (korean ? !status.HasHangul : !status.HasTurkishLetters);
@@ -488,8 +488,8 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
 
     private string HangulWarning()
         => _fonts?.SuggestHangulFamily(ProjectFontDirectory) is { } suggestion
-            ? $"Bu fontta Korece (Hangul) harfleri yok; Korece satırlar kutu (□) olarak görünebilir. Öneri: {suggestion}."
-            : "Bu fontta Korece (Hangul) harfleri yok ve bilgisayarda Korece font bulunamadı. Noto Sans KR'yi indirip \"Font dosyası ekle\" ile projeye ekleyin.";
+            ? Strings.FontLacksKorean.With(suggestion)
+            : Strings.NoKoreanFont;
 
     private static bool IsKorean(string? language) => language is not null && language.StartsWith("ko", StringComparison.OrdinalIgnoreCase);
 
@@ -507,7 +507,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
 
         if (ProjectFontDirectory is not { } directory)
         {
-            await _dialogs.ShowMessageAsync("Önce projeyi kaydedin", "Font dosyaları projenin yanındaki \"fonts\" klasörüne kopyalanır; bunun için proje bir kez kaydedilmiş olmalı.");
+            await _dialogs.ShowMessageAsync(Strings.SaveTheProjectFirst, Strings.SaveProjectFirstHelp);
             return;
         }
 
@@ -519,7 +519,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
         var families = _fonts.FamiliesIn(path);
         if (families.Count == 0)
         {
-            await _dialogs.ShowMessageAsync("Font eklenemedi", "Bu dosya okunabilir bir TrueType/OpenType font değil.");
+            await _dialogs.ShowMessageAsync(Strings.FontNotAdded, Strings.FontNotReadable);
             return;
         }
 
@@ -534,7 +534,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            await _dialogs.ShowMessageAsync("Font eklenemedi", ex.Message);
+            await _dialogs.ShowMessageAsync(Strings.FontNotAdded, ex.Message);
             return;
         }
 
@@ -550,10 +550,10 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
         KaraokeInfo = cues.Count == 0
             ? null
             : timed == 0
-                ? "Bu izde kelime zamanı yok (ör. çeviri ya da içe aktarılan altyazı); karaoke uygulanmaz."
-                : $"{cues.Count} satırın {timed} tanesinde kelime zamanı var; diğerleri düz gösterilir.";
+                ? Strings.NoWordTimings
+                : Strings.SomeWordTimings.With(cues.Count, timed);
         BilingualInfo = SecondaryTracks.Count == 0
-            ? "İki dilli mod için projede ikinci bir iz gerekir (ör. çeviri ya da içe aktarılan İngilizce altyazı)."
+            ? Strings.BilingualNeedsTrack
             : null;
     }
 
@@ -651,7 +651,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
             return;
         }
 
-        var name = await _dialogs.AskTextAsync("Şablon olarak kaydet", "Şablon adı (tüm projelerde kullanılabilir):", SelectedTemplate is { BuiltIn: false } t ? t.Name : "Benim stilim", "Kaydet");
+        var name = await _dialogs.AskTextAsync(Strings.SaveAsTemplate, Strings.TemplateNamePrompt, SelectedTemplate is { BuiltIn: false } t ? t.Name : Strings.MyStyle, Strings.Save);
         if (name is null)
         {
             return;
@@ -659,7 +659,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
 
         if (StyleTemplates.BuiltIn.Any(b => string.Equals(b.Name, name, StringComparison.CurrentCultureIgnoreCase)))
         {
-            await _dialogs.ShowMessageAsync("Şablon kaydedilemedi", $"\"{name}\" hazır bir şablonun adı; başka bir ad seçin.");
+            await _dialogs.ShowMessageAsync(Strings.TemplateNotSaved, Strings.TemplateNameTaken.With(name));
             return;
         }
 
@@ -678,7 +678,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
             return;
         }
 
-        if (await _dialogs.ConfirmAsync("Şablonu sil", $"\"{template.Name}\" şablonu silinecek.", "Sil"))
+        if (await _dialogs.ConfirmAsync(Strings.DeleteTemplate, Strings.DeleteTemplateQuestion.With(template.Name), Strings.Delete))
         {
             _templates.Delete(template.Name);
             RefreshTemplates();
@@ -698,7 +698,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
             var template = StyleTemplates.Deserialize(await File.ReadAllTextAsync(path));
             if (StyleTemplates.BuiltIn.Any(b => string.Equals(b.Name, template.Name, StringComparison.CurrentCultureIgnoreCase)))
             {
-                template = template with { Name = template.Name + " (içe aktarılan)" };
+                template = template with { Name = template.Name + Strings.ImportedSuffix };
             }
 
             _templates.Save(template);
@@ -706,7 +706,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
         }
         catch (Exception ex) when (ex is ProjectFormatException or IOException or UnauthorizedAccessException)
         {
-            await _dialogs.ShowMessageAsync("Şablon içe aktarılamadı", ex.Message);
+            await _dialogs.ShowMessageAsync(Strings.TemplateNotImported, ex.Message);
         }
     }
 
@@ -726,7 +726,7 @@ public sealed partial class StyleEditorViewModel : ViewModelBase
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            await _dialogs.ShowMessageAsync("Şablon dışa aktarılamadı", ex.Message);
+            await _dialogs.ShowMessageAsync(Strings.TemplateNotExported, ex.Message);
         }
     }
 

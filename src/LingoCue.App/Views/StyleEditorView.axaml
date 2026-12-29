@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:LingoCue.App.Resources"
              xmlns:vm="using:LingoCue.App.ViewModels"
              xmlns:views="using:LingoCue.App.Views"
              xmlns:proj="using:LingoCue.Core.Projects"
@@ -30,11 +31,11 @@
        view model property, so the command box can open a setting. Every control writes straight to the
        project; the video preview (libass) shows the result. -->
   <TabControl Classes="segmented sections" SelectedIndex="{Binding SelectedSection}">
-    <TabItem Header="Şablon">
+    <TabItem Header="{x:Static s:Strings.Template}">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="12,6,12,16" Spacing="10" IsEnabled="{Binding HasProject}">
           <TextBlock Classes="muted small" TextWrapping="Wrap"
-                     Text="Her kart, şablonun bu videodaki görünümüdür. Tıklayınca uygulanır; Ctrl+Z ile geri alabilirsiniz." />
+                     Text="{x:Static s:Strings.TemplatesHelp}" />
           <!-- Gallery: thumbnails are rendered by libass through FFmpeg, like the preview and the export. -->
           <ItemsControl ItemsSource="{Binding Gallery}">
             <ItemsControl.ItemsPanel>
@@ -50,12 +51,12 @@
                   <StackPanel>
                     <Panel Height="99" Background="{DynamicResource SunkenBackgroundBrush}">
                       <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" IsVisible="{Binding HasThumbnail}" />
-                      <TextBlock Text="Önizleme hazırlanıyor…" Classes="muted small" HorizontalAlignment="Center" VerticalAlignment="Center"
+                      <TextBlock Text="{x:Static s:Strings.PreparingThePreview}" Classes="muted small" HorizontalAlignment="Center" VerticalAlignment="Center"
                                  IsVisible="{Binding !HasThumbnail}" />
                     </Panel>
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="10,7">
                       <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="110" />
-                      <TextBlock Text="· hazır" Classes="muted small" VerticalAlignment="Center" IsVisible="{Binding BuiltIn}" />
+                      <TextBlock Text="{x:Static s:Strings.BuiltInMark}" Classes="muted small" VerticalAlignment="Center" IsVisible="{Binding BuiltIn}" />
                     </StackPanel>
                   </StackPanel>
                 </Button>
@@ -63,25 +64,25 @@
             </ItemsControl.ItemTemplate>
           </ItemsControl>
           <WrapPanel ItemSpacing="6" LineSpacing="6">
-            <Button Classes="small" Content="Şablon olarak kaydet…" Command="{Binding SaveTemplateCommand}"
-                    ToolTip.Tip="Şu anki görünümü tüm projelerde kullanmak üzere kaydet" />
-            <Button Classes="small" Content="İçe aktar…" Command="{Binding ImportTemplateCommand}" />
-            <Button Classes="small" Content="Dışa aktar…" Command="{Binding ExportTemplateCommand}" />
-            <Button Classes="small danger" Content="Sil" Command="{Binding DeleteTemplateCommand}" ToolTip.Tip="Yalnızca kendi şablonlarınız silinebilir" />
+            <Button Classes="small" Content="{x:Static s:Strings.SaveAsTemplateEllipsis}" Command="{Binding SaveTemplateCommand}"
+                    ToolTip.Tip="{x:Static s:Strings.SaveAsTemplateTip}" />
+            <Button Classes="small" Content="{x:Static s:Strings.Import}" Command="{Binding ImportTemplateCommand}" />
+            <Button Classes="small" Content="{x:Static s:Strings.ExportEllipsis}" Command="{Binding ExportTemplateCommand}" />
+            <Button Classes="small danger" Content="{x:Static s:Strings.Delete}" Command="{Binding DeleteTemplateCommand}" ToolTip.Tip="{x:Static s:Strings.DeleteTemplateTip}" />
           </WrapPanel>
         </StackPanel>
       </ScrollViewer>
     </TabItem>
-    <TabItem Header="Yazı">
+    <TabItem Header="{x:Static s:Strings.Text}">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="12,6,12,16" Spacing="10" IsEnabled="{Binding HasProject}">
           <Border Classes="group">
             <StackPanel Spacing="8">
               <Grid Classes="row" ColumnDefinitions="130,*" ColumnSpacing="10">
-                <TextBlock Classes="label" Text="Font" />
+                <TextBlock Classes="label" Text="{x:Static s:Strings.Font}" />
                 <DockPanel Grid.Column="1">
-                  <Button DockPanel.Dock="Right" Classes="small" Content="Dosyadan ekle…" Command="{Binding AddFontCommand}" Margin="6,0,0,0"
-                          ToolTip.Tip="TTF/OTF dosyasını projenin yanındaki fonts klasörüne kopyalar; önizleme ve video bu fontu kullanır, proje başka bilgisayara taşındığında da çalışır" />
+                  <Button DockPanel.Dock="Right" Classes="small" Content="{x:Static s:Strings.AddFromFile}" Command="{Binding AddFontCommand}" Margin="6,0,0,0"
+                          ToolTip.Tip="{x:Static s:Strings.AddFontTip}" />
                   <AutoCompleteBox ItemsSource="{Binding Fonts}" Text="{Binding FontName}" FilterMode="ContainsOrdinal"
                                    MinimumPrefixLength="0" MaxDropDownHeight="320" />
                 </DockPanel>
@@ -89,50 +90,50 @@
               <TextBlock Text="{Binding FontWarning}" TextWrapping="Wrap" FontSize="12"
                          Classes.muted="{Binding !IsFontWarningSevere}" Classes.issues="{Binding IsFontWarningSevere}"
                          IsVisible="{Binding FontWarning, Converter={x:Static ObjectConverters.IsNotNull}}" />
-              <views:NumberSlider Header="Boyut" Value="{Binding FontSize}" Minimum="8" Maximum="300" SliderMinimum="20" SliderMaximum="160"
+              <views:NumberSlider Header="{x:Static s:Strings.Size}" Value="{Binding FontSize}" Minimum="8" Maximum="300" SliderMinimum="20" SliderMaximum="160"
                                   DefaultValue="{Binding Defaults.FontSize}" />
-              <views:NumberSlider Header="Harf aralığı" Value="{Binding Spacing}" Minimum="-10" Maximum="40" SliderMinimum="-5" SliderMaximum="20" Step="0.5"
+              <views:NumberSlider Header="{x:Static s:Strings.LetterSpacing}" Value="{Binding Spacing}" Minimum="-10" Maximum="40" SliderMinimum="-5" SliderMaximum="20" Step="0.5"
                                   DefaultValue="{Binding Defaults.Spacing}" />
               <Grid Classes="row" ColumnDefinitions="130,*" ColumnSpacing="10">
-                <TextBlock Classes="label" Text="Biçim" />
+                <TextBlock Classes="label" Text="{x:Static s:Strings.Format}" />
                 <WrapPanel Grid.Column="1" ItemSpacing="6" LineSpacing="6">
-                  <ToggleButton Classes="format" Content="Kalın" FontWeight="Bold" IsChecked="{Binding Bold}" />
-                  <ToggleButton Classes="format" Content="İtalik" FontStyle="Italic" IsChecked="{Binding Italic}" />
+                  <ToggleButton Classes="format" Content="{x:Static s:Strings.Bold}" FontWeight="Bold" IsChecked="{Binding Bold}" />
+                  <ToggleButton Classes="format" Content="{x:Static s:Strings.Italic}" FontStyle="Italic" IsChecked="{Binding Italic}" />
                   <ToggleButton Classes="format" IsChecked="{Binding Underline}">
-                    <TextBlock Text="Altı çizili" TextDecorations="Underline" />
+                    <TextBlock Text="{x:Static s:Strings.Underline}" TextDecorations="Underline" />
                   </ToggleButton>
                 </WrapPanel>
               </Grid>
-              <ToggleSwitch Classes="compact" OnContent="BÜYÜK HARF" OffContent="BÜYÜK HARF" IsChecked="{Binding UpperCase}"
-                            ToolTip.Tip="Her satır kendi dilinin kurallarıyla büyütülür (Türkçede i → İ)" />
-              <ToggleSwitch Classes="compact" OnContent="Konuşmacı adını göster" OffContent="Konuşmacı adını göster" IsChecked="{Binding ShowSpeakers}"
-                            ToolTip.Tip="Konuşmacı değişince adı satırın başına yazılır («Enes: …»)" />
+              <ToggleSwitch Classes="compact" OnContent="{x:Static s:Strings.UppercaseHeading}" OffContent="{x:Static s:Strings.UppercaseHeading}" IsChecked="{Binding UpperCase}"
+                            ToolTip.Tip="{x:Static s:Strings.UppercaseTip}" />
+              <ToggleSwitch Classes="compact" OnContent="{x:Static s:Strings.ShowTheSpeakersName}" OffContent="{x:Static s:Strings.ShowTheSpeakersName}" IsChecked="{Binding ShowSpeakers}"
+                            ToolTip.Tip="{x:Static s:Strings.ShowSpeakerTip}" />
             </StackPanel>
           </Border>
           <Border Classes="group">
             <StackPanel Spacing="8">
-              <TextBlock Classes="title" Text="Renk ve kenarlık" />
-              <views:ColorField Header="Yazı rengi" Color="{Binding PrimaryColor}" />
+              <TextBlock Classes="title" Text="{x:Static s:Strings.ColorAndOutline}" />
+              <views:ColorField Header="{x:Static s:Strings.TextColor}" Color="{Binding PrimaryColor}" />
               <TextBlock Classes="muted small" Text="{Binding OutlineInfo}" TextWrapping="Wrap" IsVisible="{Binding OutlineInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
-              <views:NumberSlider Header="Kontur kalınlığı" Value="{Binding Outline}" Maximum="50" SliderMaximum="12" Step="0.5"
+              <views:NumberSlider Header="{x:Static s:Strings.OutlineWidth}" Value="{Binding Outline}" Maximum="50" SliderMaximum="12" Step="0.5"
                                   DefaultValue="{Binding Defaults.Outline}" />
-              <views:ColorField Header="Kontur rengi" Color="{Binding OutlineColor}" />
-              <views:NumberSlider Header="Gölge" Value="{Binding Shadow}" Maximum="50" SliderMaximum="12" Step="0.5"
+              <views:ColorField Header="{x:Static s:Strings.OutlineColor}" Color="{Binding OutlineColor}" />
+              <views:NumberSlider Header="{x:Static s:Strings.Shadow}" Value="{Binding Shadow}" Maximum="50" SliderMaximum="12" Step="0.5"
                                   DefaultValue="{Binding Defaults.Shadow}" />
-              <views:ColorField Header="Gölge rengi" Color="{Binding ShadowColor}" />
+              <views:ColorField Header="{x:Static s:Strings.ShadowColor}" Color="{Binding ShadowColor}" />
             </StackPanel>
           </Border>
         </StackPanel>
       </ScrollViewer>
     </TabItem>
-    <TabItem Header="Kutu">
+    <TabItem Header="{x:Static s:Strings.Box}">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="12,6,12,16" Spacing="10" IsEnabled="{Binding HasProject}">
           <!-- Drawn by libass in the preview and in burn-in alike (AssScriptBuilder). -->
           <Border Classes="group">
             <StackPanel Spacing="8">
               <Grid Classes="row" ColumnDefinitions="130,*" ColumnSpacing="10">
-                <TextBlock Classes="label" Text="Tür" />
+                <TextBlock Classes="label" Text="{x:Static s:Strings.Type}" />
                 <ComboBox Grid.Column="1" ItemsSource="{Binding BackgroundChoices}" SelectedItem="{Binding SelectedBackground}" HorizontalAlignment="Stretch">
                   <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:BackgroundChoice">
@@ -144,77 +145,77 @@
                   </ComboBox.ItemTemplate>
                 </ComboBox>
               </Grid>
-              <views:ColorField Header="Kutu rengi" Color="{Binding BoxColor}" IsVisible="{Binding HasBackground}" />
-              <views:NumberSlider Header="Opaklık (%)" Value="{Binding BoxOpacity}"
+              <views:ColorField Header="{x:Static s:Strings.BoxColor}" Color="{Binding BoxColor}" IsVisible="{Binding HasBackground}" />
+              <views:NumberSlider Header="{x:Static s:Strings.Opacity}" Value="{Binding BoxOpacity}"
                                   DefaultValue="{Binding Defaults.BoxOpacity}" IsVisible="{Binding HasBackground}" />
-              <views:NumberSlider Header="Yatay iç boşluk" Value="{Binding BoxPaddingX}" Maximum="400" SliderMaximum="100"
+              <views:NumberSlider Header="{x:Static s:Strings.HorizontalPadding}" Value="{Binding BoxPaddingX}" Maximum="400" SliderMaximum="100"
                                   DefaultValue="{Binding Defaults.BoxPaddingX}" IsVisible="{Binding HasSideBox}" />
-              <views:NumberSlider Header="Dikey iç boşluk" Value="{Binding BoxPaddingY}" Maximum="400" SliderMaximum="60"
+              <views:NumberSlider Header="{x:Static s:Strings.VerticalPadding}" Value="{Binding BoxPaddingY}" Maximum="400" SliderMaximum="60"
                                   DefaultValue="{Binding Defaults.BoxPaddingY}" IsVisible="{Binding HasBackground}" />
-              <views:NumberSlider Header="Köşe yuvarlaklığı" Value="{Binding CornerRadius}" Maximum="200" SliderMaximum="60"
+              <views:NumberSlider Header="{x:Static s:Strings.CornerRadius}" Value="{Binding CornerRadius}" Maximum="200" SliderMaximum="60"
                                   DefaultValue="{Binding Defaults.CornerRadius}" IsVisible="{Binding HasBlockBox}"
-                                  ToolTip.Tip="0 = köşeli. Yuvarlak kutu yazının genişliği font dosyasından ölçülerek çizilir; ölçülemeyen ya da otomatik kaydırılacak kadar uzun satırlarda köşeli kutu kullanılır." />
-              <views:NumberSlider Header="Çerçeve kalınlığı" Value="{Binding FrameWidth}" Maximum="40" SliderMaximum="12" Step="0.5"
+                                  ToolTip.Tip="{x:Static s:Strings.CornerRadiusHelp}" />
+              <views:NumberSlider Header="{x:Static s:Strings.BorderWidth}" Value="{Binding FrameWidth}" Maximum="40" SliderMaximum="12" Step="0.5"
                                   DefaultValue="{Binding Defaults.FrameWidth}" IsVisible="{Binding HasBackground}" />
-              <views:ColorField Header="Çerçeve rengi" Color="{Binding FrameColor}" IsVisible="{Binding HasFrame}" />
+              <views:ColorField Header="{x:Static s:Strings.BorderColor}" Color="{Binding FrameColor}" IsVisible="{Binding HasFrame}" />
               <TextBlock Classes="muted small" Text="{Binding BackgroundInfo}" TextWrapping="Wrap" IsVisible="{Binding BackgroundInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
             </StackPanel>
           </Border>
         </StackPanel>
       </ScrollViewer>
     </TabItem>
-    <TabItem Header="Konum">
+    <TabItem Header="{x:Static s:Strings.Position}">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="12,6,12,16" Spacing="10" IsEnabled="{Binding HasProject}">
           <Border Classes="group">
             <StackPanel Spacing="8">
               <!-- A 3×3 grid laid out like the screen (numpad numbering of ASS). -->
               <Grid Classes="row" ColumnDefinitions="130,*" ColumnSpacing="10">
-                <TextBlock Classes="label" Text="Hizalama" />
+                <TextBlock Classes="label" Text="{x:Static s:Strings.Alignment}" />
                 <UniformGrid Grid.Column="1" Columns="3" Rows="3" Width="132" HorizontalAlignment="Left">
-                  <RadioButton Classes="align" GroupName="align" Content="↖" ToolTip.Tip="Üst sol" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=7}" />
-                  <RadioButton Classes="align" GroupName="align" Content="↑" ToolTip.Tip="Üst orta" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=8}" />
-                  <RadioButton Classes="align" GroupName="align" Content="↗" ToolTip.Tip="Üst sağ" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=9}" />
-                  <RadioButton Classes="align" GroupName="align" Content="←" ToolTip.Tip="Orta sol" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=4}" />
-                  <RadioButton Classes="align" GroupName="align" Content="•" ToolTip.Tip="Tam orta" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=5}" />
-                  <RadioButton Classes="align" GroupName="align" Content="→" ToolTip.Tip="Orta sağ" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=6}" />
-                  <RadioButton Classes="align" GroupName="align" Content="↙" ToolTip.Tip="Alt sol" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=1}" />
-                  <RadioButton Classes="align" GroupName="align" Content="↓" ToolTip.Tip="Alt orta (en yaygın)" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=2}" />
-                  <RadioButton Classes="align" GroupName="align" Content="↘" ToolTip.Tip="Alt sağ" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=3}" />
+                  <RadioButton Classes="align" GroupName="align" Content="↖" ToolTip.Tip="{x:Static s:Strings.TopLeft}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=7}" />
+                  <RadioButton Classes="align" GroupName="align" Content="↑" ToolTip.Tip="{x:Static s:Strings.TopCenter}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=8}" />
+                  <RadioButton Classes="align" GroupName="align" Content="↗" ToolTip.Tip="{x:Static s:Strings.TopRight}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=9}" />
+                  <RadioButton Classes="align" GroupName="align" Content="←" ToolTip.Tip="{x:Static s:Strings.MiddleLeft}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=4}" />
+                  <RadioButton Classes="align" GroupName="align" Content="•" ToolTip.Tip="{x:Static s:Strings.Center}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=5}" />
+                  <RadioButton Classes="align" GroupName="align" Content="→" ToolTip.Tip="{x:Static s:Strings.MiddleRight}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=6}" />
+                  <RadioButton Classes="align" GroupName="align" Content="↙" ToolTip.Tip="{x:Static s:Strings.BottomLeft}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=1}" />
+                  <RadioButton Classes="align" GroupName="align" Content="↓" ToolTip.Tip="{x:Static s:Strings.BottomCenter}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=2}" />
+                  <RadioButton Classes="align" GroupName="align" Content="↘" ToolTip.Tip="{x:Static s:Strings.BottomRight}" IsChecked="{Binding Alignment, Converter={x:Static views:EqualsConverter.Instance}, ConverterParameter=3}" />
                 </UniformGrid>
               </Grid>
-              <views:NumberSlider Header="Alt/üst boşluk" Value="{Binding MarginV}" Maximum="1500" SliderMaximum="500"
+              <views:NumberSlider Header="{x:Static s:Strings.TopBottomMargin}" Value="{Binding MarginV}" Maximum="1500" SliderMaximum="500"
                                   DefaultValue="{Binding Defaults.MarginV}" />
-              <views:NumberSlider Header="Sol boşluk" Value="{Binding MarginL}" Maximum="1500" SliderMaximum="600"
+              <views:NumberSlider Header="{x:Static s:Strings.LeftMargin}" Value="{Binding MarginL}" Maximum="1500" SliderMaximum="600"
                                   DefaultValue="{Binding Defaults.MarginL}" />
-              <views:NumberSlider Header="Sağ boşluk" Value="{Binding MarginR}" Maximum="1500" SliderMaximum="600"
+              <views:NumberSlider Header="{x:Static s:Strings.RightMargin}" Value="{Binding MarginR}" Maximum="1500" SliderMaximum="600"
                                   DefaultValue="{Binding Defaults.MarginR}" />
-              <ToggleSwitch Classes="compact" OnContent="Güvenli alan kılavuzlarını göster" OffContent="Güvenli alan kılavuzlarını göster" IsChecked="{Binding ShowSafeArea}"
-                            ToolTip.Tip="Beyaz: aksiyon güvenli alanı (%93), sarı: başlık güvenli alanı (%90). Yalnızca önizlemede görünür, videoya yazılmaz." />
+              <ToggleSwitch Classes="compact" OnContent="{x:Static s:Strings.ShowTheSafeAreaGuides}" OffContent="{x:Static s:Strings.ShowTheSafeAreaGuides}" IsChecked="{Binding ShowSafeArea}"
+                            ToolTip.Tip="{x:Static s:Strings.SafeAreaHelp}" />
               <TextBlock TextWrapping="Wrap" Classes="muted small"
-                         Text="Altyazıyı videonun üstünde tutup taşıyabilir, köşesinden büyütebilirsiniz. Ortaya ve güvenli alana kendisi oturur; Alt tuşu bunu kapatır." />
+                         Text="{x:Static s:Strings.DragSubtitleHelp}" />
             </StackPanel>
           </Border>
         </StackPanel>
       </ScrollViewer>
     </TabItem>
-    <TabItem Header="Efekt">
+    <TabItem Header="{x:Static s:Strings.Effects}">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="12,6,12,16" Spacing="10" IsEnabled="{Binding HasProject}">
           <Border Classes="group">
             <StackPanel Spacing="8">
-              <TextBlock Classes="title" Text="Belirme ve kaybolma" />
-              <views:NumberSlider Header="Belirme (ms)" Value="{Binding FadeIn}" Maximum="5000" SliderMaximum="1000" Step="10"
+              <TextBlock Classes="title" Text="{x:Static s:Strings.FadeInAndOut}" />
+              <views:NumberSlider Header="{x:Static s:Strings.FadeInMs}" Value="{Binding FadeIn}" Maximum="5000" SliderMaximum="1000" Step="10"
                                   DefaultValue="{Binding Defaults.FadeIn}" />
-              <views:NumberSlider Header="Kaybolma (ms)" Value="{Binding FadeOut}" Maximum="5000" SliderMaximum="1000" Step="10"
+              <views:NumberSlider Header="{x:Static s:Strings.FadeOutMs}" Value="{Binding FadeOut}" Maximum="5000" SliderMaximum="1000" Step="10"
                                   DefaultValue="{Binding Defaults.FadeOut}" />
             </StackPanel>
           </Border>
           <Border Classes="group">
             <StackPanel Spacing="8">
-              <TextBlock Classes="title" Text="Kelime kelime vurgulama (karaoke)" />
+              <TextBlock Classes="title" Text="{x:Static s:Strings.WordByWordHighlight}" />
               <Grid Classes="row" ColumnDefinitions="130,*" ColumnSpacing="10">
-                <TextBlock Classes="label" Text="Mod" />
+                <TextBlock Classes="label" Text="{x:Static s:Strings.Mode}" />
                 <ComboBox Grid.Column="1" ItemsSource="{Binding KaraokeChoices}" SelectedItem="{Binding SelectedKaraoke}" HorizontalAlignment="Stretch">
                   <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:KaraokeChoice">
@@ -223,23 +224,23 @@
                   </ComboBox.ItemTemplate>
                 </ComboBox>
               </Grid>
-              <views:ColorField Header="Vurgu rengi" Color="{Binding HighlightColor}" IsEnabled="{Binding IsKaraokeOn}" />
+              <views:ColorField Header="{x:Static s:Strings.HighlightColor}" Color="{Binding HighlightColor}" IsEnabled="{Binding IsKaraokeOn}" />
               <TextBlock Classes="muted small" Text="{Binding KaraokeInfo}" TextWrapping="Wrap" IsVisible="{Binding KaraokeInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
             </StackPanel>
           </Border>
         </StackPanel>
       </ScrollViewer>
     </TabItem>
-    <TabItem Header="Diller">
+    <TabItem Header="{x:Static s:Strings.Languages}">
       <ScrollViewer HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="12,6,12,16" Spacing="10" IsEnabled="{Binding HasProject}">
           <Border Classes="group">
             <StackPanel Spacing="8">
-              <TextBlock Classes="title" Text="İki dilli mod" />
-              <ToggleSwitch Classes="compact" OnContent="Seçili izin altında ikinci bir iz göster" OffContent="Seçili izin altında ikinci bir iz göster" IsChecked="{Binding BilingualEnabled}" />
+              <TextBlock Classes="title" Text="{x:Static s:Strings.BilingualMode}" />
+              <ToggleSwitch Classes="compact" OnContent="{x:Static s:Strings.BilingualModeTip}" OffContent="{x:Static s:Strings.BilingualModeTip}" IsChecked="{Binding BilingualEnabled}" />
               <TextBlock Classes="muted small" Text="{Binding BilingualInfo}" TextWrapping="Wrap" IsVisible="{Binding BilingualInfo, Converter={x:Static ObjectConverters.IsNotNull}}" />
               <Grid Classes="row" ColumnDefinitions="130,*" ColumnSpacing="10">
-                <TextBlock Classes="label" Text="İkinci iz" />
+                <TextBlock Classes="label" Text="{x:Static s:Strings.SecondTrack}" />
                 <ComboBox Grid.Column="1" ItemsSource="{Binding SecondaryTracks}" SelectedItem="{Binding SecondaryTrack}" HorizontalAlignment="Stretch">
                   <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="sub:SubtitleTrack">
@@ -253,32 +254,32 @@
               </Grid>
               <!-- The second track's own font (e.g. one with Hangul for Korean). -->
               <Grid Classes="row" ColumnDefinitions="130,*" ColumnSpacing="10">
-                <TextBlock Classes="label" Text="Font" />
+                <TextBlock Classes="label" Text="{x:Static s:Strings.Font}" />
                 <AutoCompleteBox Grid.Column="1" ItemsSource="{Binding Fonts}" Text="{Binding SecondaryFontName}" FilterMode="ContainsOrdinal"
                                  MinimumPrefixLength="0" MaxDropDownHeight="320" />
               </Grid>
               <TextBlock Classes="issues" Text="{Binding SecondaryFontWarning}" TextWrapping="Wrap" IsVisible="{Binding SecondaryFontWarning, Converter={x:Static ObjectConverters.IsNotNull}}" />
-              <views:NumberSlider Header="Boyut" Value="{Binding SecondaryFontSize}" Minimum="8" Maximum="300" SliderMinimum="20" SliderMaximum="160"
+              <views:NumberSlider Header="{x:Static s:Strings.Size}" Value="{Binding SecondaryFontSize}" Minimum="8" Maximum="300" SliderMinimum="20" SliderMaximum="160"
                                   DefaultValue="{Binding Defaults.SecondaryFontSize}" />
-              <views:ColorField Header="Renk" Color="{Binding SecondaryColor}" />
-              <views:NumberSlider Header="Aradaki boşluk" Value="{Binding Gap}" Maximum="300" SliderMaximum="60"
+              <views:ColorField Header="{x:Static s:Strings.Color}" Color="{Binding SecondaryColor}" />
+              <views:NumberSlider Header="{x:Static s:Strings.SpaceBetween}" Value="{Binding Gap}" Maximum="300" SliderMaximum="60"
                                   DefaultValue="{Binding Defaults.Gap}" />
             </StackPanel>
           </Border>
           <!-- Subtitle plan: one row per spoken language, a box for the top line and one for the line below. -->
           <Border Classes="group">
             <StackPanel Spacing="8">
-              <TextBlock Classes="title" Text="Dile göre altyazı" />
-              <ToggleSwitch Classes="compact" OnContent="Konuşulan dile göre farklı altyazı göster" OffContent="Konuşulan dile göre farklı altyazı göster" IsChecked="{Binding PlanEnabled}" />
+              <TextBlock Classes="title" Text="{x:Static s:Strings.SubtitlesByLanguage}" />
+              <ToggleSwitch Classes="compact" OnContent="{x:Static s:Strings.PlanOption}" OffContent="{x:Static s:Strings.PlanOption}" IsChecked="{Binding PlanEnabled}" />
               <TextBlock Text="{Binding PlanInfo}" Classes="muted small" TextWrapping="Wrap" />
               <ItemsControl ItemsSource="{Binding PlanRows}" IsEnabled="{Binding PlanEnabled}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:PlanRuleRow">
                     <Grid Classes="row" ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="6" Margin="0,0,0,12">
                       <TextBlock Grid.ColumnSpan="2" Text="{Binding Title}" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" />
-                      <TextBlock Grid.Row="1" Classes="label" Text="Üstte" />
+                      <TextBlock Grid.Row="1" Classes="label" Text="{x:Static s:Strings.Above}" />
                       <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding TopChoices}" SelectedItem="{Binding Top}" HorizontalAlignment="Stretch" />
-                      <TextBlock Grid.Row="2" Classes="label" Text="Altta" />
+                      <TextBlock Grid.Row="2" Classes="label" Text="{x:Static s:Strings.Below}" />
                       <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding BottomChoices}" SelectedItem="{Binding Bottom}" HorizontalAlignment="Stretch" />
                     </Grid>
                   </DataTemplate>
@@ -286,8 +287,8 @@
               </ItemsControl>
               <StackPanel Spacing="6" IsVisible="{Binding HasPlanMissing}">
                 <TextBlock Text="{Binding PlanMissingText}" Classes="issues" TextWrapping="Wrap" />
-                <Button Content="Eksik çevirileri yap" Command="{Binding FillPlanTranslationsCommand}" HorizontalAlignment="Left"
-                        ToolTip.Tip="Yalnızca eksik satırları yapay zekâya gönderir (ücretli API kullanılabilir)" />
+                <Button Content="{x:Static s:Strings.TranslateWhatIsMissing}" Command="{Binding FillPlanTranslationsCommand}" HorizontalAlignment="Left"
+                        ToolTip.Tip="{x:Static s:Strings.FillPlanTip}" />
               </StackPanel>
             </StackPanel>
           </Border>

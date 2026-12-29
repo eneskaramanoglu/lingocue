@@ -66,7 +66,7 @@ public sealed partial class CorrectDialogViewModel : ViewModelBase
     public partial string? ModelId { get; private set; }
 
     [ObservableProperty]
-    public partial string EstimateText { get; private set; } = "Model belirleniyor…";
+    public partial string EstimateText { get; private set; } = Strings.FindingTheModel;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanStart))]
@@ -88,7 +88,7 @@ public sealed partial class CorrectDialogViewModel : ViewModelBase
         try
         {
             ModelId = null;
-            EstimateText = "Model belirleniyor…";
+            EstimateText = Strings.FindingTheModel;
             ModelId = await _resolver.ResolveAsync(_settings with { UseQualityModel = UseQualityModel, Provider = Engine.Id });
             UpdateEstimate();
         }
@@ -101,7 +101,7 @@ public sealed partial class CorrectDialogViewModel : ViewModelBase
         catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException)
         {
             ModelId = null;
-            Problem = $"Model listesi alınamadı: {ex.Message}";
+            Problem = Strings.ModelListFailed.With(ex.Message);
             EstimateText = string.Empty;
         }
     }
@@ -121,8 +121,8 @@ public sealed partial class CorrectDialogViewModel : ViewModelBase
         }
 
         var estimate = CostEstimator.Estimate(_lines, options, GlossaryCount, RefreshContext || !HasContext, _resolver.ProviderFor(Engine.Id).PriceFor(ModelId));
-        var money = estimate.Usd is { } usd ? $"~{usd.ToString("0.000", CultureInfo.InvariantCulture)} $ (ücretli anahtarla)" : "fiyat bilinmiyor";
-        var free = estimate.FreeTierAvailable ? " · ücretsiz katmanda 0 $ (sınırlı hız)" : " · bu modelin ücretsiz katmanı yok";
-        EstimateText = string.Create(s_tr, $"Model: {ModelId} · tahmini {estimate.InputTokens:N0} giriş + {estimate.OutputTokens:N0} çıkış token · {money}{free}");
+        var money = estimate.Usd is { } usd ? Strings.PriceWithPaidKey.With(usd.ToString("0.000", CultureInfo.InvariantCulture)) : Strings.PriceUnknown;
+        var free = estimate.FreeTierAvailable ? Strings.FreeTierPrice : Strings.NoFreeTier;
+        EstimateText = Strings.CorrectionEstimate.With(s_tr, ModelId, estimate.InputTokens, estimate.OutputTokens, money, free);
     }
 }

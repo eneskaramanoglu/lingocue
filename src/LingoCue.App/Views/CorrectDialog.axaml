@@ -1,9 +1,10 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:LingoCue.App.Resources"
         xmlns:vm="using:LingoCue.App.ViewModels"
         x:Class="LingoCue.App.Views.CorrectDialog"
         x:DataType="vm:CorrectDialogViewModel"
-        Title="Düzelt"
+        Title="{x:Static s:Strings.Correct}"
         Width="600" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
 
@@ -11,36 +12,36 @@
   <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="20,18,20,4">
     <Border Classes="dlgicon"><PathIcon Data="{StaticResource IconWand}" /></Border>
     <StackPanel Grid.Column="1" Spacing="2">
-      <TextBlock Text="Yapay zekâ ile düzelt" Classes="h1" />
+      <TextBlock Text="{x:Static s:Strings.CorrectWithAI}" Classes="h1" />
       <TextBlock TextWrapping="Wrap" Classes="muted small">
         <Run Text="{Binding TrackName, Mode=OneWay}" FontWeight="SemiBold" />
-        <Run Text="izindeki tanıma hataları, özel isimler, noktalama ve yazım düzeltilir. Zamanlamaya dokunulmaz; sonuç yeni bir “Düzeltilmiş” izi olur, orijinal iz korunur." />
+        <Run Text="{x:Static s:Strings.CorrectDialogInfo}" />
       </TextBlock>
     </StackPanel>
   </Grid>
   <Border DockPanel.Dock="Bottom" Classes="dlgfooter">
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-      <Button Content="Vazgeç" IsCancel="True" Click="OnCancel" MinWidth="90" />
-      <Button Content="Başlat" Classes="accent" IsDefault="True" IsEnabled="{Binding CanStart}" Click="OnStart" MinWidth="90" />
+      <Button Content="{x:Static s:Strings.Cancel}" IsCancel="True" Click="OnCancel" MinWidth="90" />
+      <Button Content="{x:Static s:Strings.Start}" Classes="accent" IsDefault="True" IsEnabled="{Binding CanStart}" Click="OnStart" MinWidth="90" />
     </StackPanel>
   </Border>
   <StackPanel Margin="20,12,20,18" Spacing="12">
     <!-- Counts as tiles. -->
     <Grid ColumnDefinitions="*,8,*,8,*">
       <Border Classes="well">
-        <StackPanel><TextBlock Text="{Binding LineCount}" Classes="tilevalue" FontSize="18" /><TextBlock Text="satır" Classes="muted small" /></StackPanel>
+        <StackPanel><TextBlock Text="{Binding LineCount}" Classes="tilevalue" FontSize="18" /><TextBlock Text="{x:Static s:Strings.LinesTile}" Classes="muted small" /></StackPanel>
       </Border>
       <Border Grid.Column="2" Classes="well">
-        <StackPanel><TextBlock Text="{Binding LockedCount}" Classes="tilevalue" FontSize="18" /><TextBlock Text="kilitli, atlanır" Classes="muted small" /></StackPanel>
+        <StackPanel><TextBlock Text="{Binding LockedCount}" Classes="tilevalue" FontSize="18" /><TextBlock Text="{x:Static s:Strings.LockedTile}" Classes="muted small" /></StackPanel>
       </Border>
       <Border Grid.Column="4" Classes="well">
-        <StackPanel><TextBlock Text="{Binding GlossaryCount}" Classes="tilevalue" FontSize="18" /><TextBlock Text="sözlük terimi" Classes="muted small" /></StackPanel>
+        <StackPanel><TextBlock Text="{Binding GlossaryCount}" Classes="tilevalue" FontSize="18" /><TextBlock Text="{x:Static s:Strings.GlossaryTermsTile}" Classes="muted small" /></StackPanel>
       </Border>
     </Grid>
 
     <!-- Engine: Gemini in the cloud or a local Ollama model. -->
     <DockPanel>
-      <TextBlock Text="Motor" Classes="muted" VerticalAlignment="Center" Margin="0,0,12,0" />
+      <TextBlock Text="{x:Static s:Strings.Engine}" Classes="muted" VerticalAlignment="Center" Margin="0,0,12,0" />
       <ComboBox ItemsSource="{Binding Engines}" SelectedItem="{Binding Engine}" HorizontalAlignment="Stretch">
         <ComboBox.ItemTemplate>
           <DataTemplate x:DataType="vm:EngineChoice">
@@ -50,10 +51,10 @@
       </ComboBox>
     </DockPanel>
 
-    <TextBlock Text="SEÇENEKLER" Classes="section" />
-    <CheckBox Content="Önce videonun bağlamını çıkar (özet, ton, özel isimler → sözlük önerileri)" IsChecked="{Binding RefreshContext}" />
-    <CheckBox Content="Kalite modu modelini kullan" IsChecked="{Binding UseQualityModel}" />
-    <CheckBox Content="İkinci geçişte gözden geçir (daha iyi, maliyet ~2 kat)" IsChecked="{Binding Reflect}" />
+    <TextBlock Text="{x:Static s:Strings.OptionsHeading}" Classes="section" />
+    <CheckBox Content="{x:Static s:Strings.RefreshContextForCorrection}" IsChecked="{Binding RefreshContext}" />
+    <CheckBox Content="{x:Static s:Strings.UseQualityModel}" IsChecked="{Binding UseQualityModel}" />
+    <CheckBox Content="{x:Static s:Strings.ReviewPassForCorrection}" IsChecked="{Binding Reflect}" />
 
     <Border Classes="well">
       <TextBlock Text="{Binding EstimateText}" TextWrapping="Wrap" />

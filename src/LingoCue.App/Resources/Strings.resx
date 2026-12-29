@@ -1,0 +1,2537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackToDefault" xml:space="preserve">
+    <value>Varsayılana dön</value>
+  </data>
+  <data name="DoubleClickResets" xml:space="preserve">
+    <value>Çift tıkla: varsayılana dön</value>
+  </data>
+  <data name="NumberSliderTip" xml:space="preserve">
+    <value>Sağa sola sürükle (Shift: ince ayar) ya da tıklayıp yaz</value>
+  </data>
+  <data name="ChooseAnotherColor" xml:space="preserve">
+    <value>Başka bir renk seç</value>
+  </data>
+  <data name="AboutLingoCue" xml:space="preserve">
+    <value>LingoCue hakkında</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="GitHubPage" xml:space="preserve">
+    <value>GitHub sayfası</value>
+  </data>
+  <data name="AboutWhatItDoes" xml:space="preserve">
+    <value>Yapay zekâ destekli altyazı editörü: konuşmayı yazıya döker, düzeltir, çevirir ve stilli altyazıyı videoya gömer.</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>MIT lisansıyla açık kaynaktır. Kaynak kodu, sürüm notları ve hata bildirimi GitHub sayfasındadır.</value>
+  </data>
+  <data name="ComponentsUsedHeading" xml:space="preserve">
+    <value>KULLANILAN BİLEŞENLER</value>
+  </data>
+  <data name="AboutAvalonia" xml:space="preserve">
+    <value>Arayüz çatısı · MIT</value>
+  </data>
+  <data name="AboutMpv" xml:space="preserve">
+    <value>Video önizleme · GPL-2.0-or-later (uygulamayla gelir; kaynak: mpv.io)</value>
+  </data>
+  <data name="AboutLibass" xml:space="preserve">
+    <value>Altyazı çizimi (mpv ve FFmpeg içinde) · ISC</value>
+  </data>
+  <data name="AboutFfmpeg" xml:space="preserve">
+    <value>Ses/video işleme · GPL-3.0 (uygulamayla gelir; lisans ve kaynak: ffmpeg klasöründeki README)</value>
+  </data>
+  <data name="AboutWhisperNet" xml:space="preserve">
+    <value>Yerel konuşma tanıma · MIT</value>
+  </data>
+  <data name="OpenAIWhisperModels" xml:space="preserve">
+    <value>OpenAI Whisper modelleri</value>
+  </data>
+  <data name="AboutWhisperModels" xml:space="preserve">
+    <value>Konuşma tanıma modelleri · MIT (ilk kullanımda indirilir)</value>
+  </data>
+  <data name="AboutSileroVad" xml:space="preserve">
+    <value>Konuşma algılama modeli · MIT</value>
+  </data>
+  <data name="AboutGoogleGenAI" xml:space="preserve">
+    <value>Gemini erişimi · Apache-2.0</value>
+  </data>
+  <data name="AboutExtensionsAI" xml:space="preserve">
+    <value>Dil modeli arabirimi · MIT</value>
+  </data>
+  <data name="AboutVelopack" xml:space="preserve">
+    <value>Kurulum ve güncelleme · MIT</value>
+  </data>
+  <data name="AboutToolkitAndSerilog" xml:space="preserve">
+    <value>MVVM ve günlükleme · MIT / Apache-2.0</value>
+  </data>
+  <data name="AboutFontAndIcons" xml:space="preserve">
+    <value>Yazı tipi ve simgeler · OFL-1.1 / Apache-2.0</value>
+  </data>
+  <data name="CommandBoxPlaceholder" xml:space="preserve">
+    <value>Ara ya da komut yaz: çevir, boyut, bir altyazı satırı…</value>
+  </data>
+  <data name="SearchOrTypeACommand" xml:space="preserve">
+    <value>Ara ya da komut yaz</value>
+  </data>
+  <data name="NothingMatches" xml:space="preserve">
+    <value>Eşleşen bir şey yok. Daha kısa bir kelime deneyin.</value>
+  </data>
+  <data name="Correct" xml:space="preserve">
+    <value>Düzelt</value>
+  </data>
+  <data name="CorrectWithAI" xml:space="preserve">
+    <value>Yapay zekâ ile düzelt</value>
+  </data>
+  <data name="CorrectDialogInfo" xml:space="preserve">
+    <value>izindeki tanıma hataları, özel isimler, noktalama ve yazım düzeltilir. Zamanlamaya dokunulmaz; sonuç yeni bir “Düzeltilmiş” izi olur, orijinal iz korunur.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Başlat</value>
+  </data>
+  <data name="LinesTile" xml:space="preserve">
+    <value>satır</value>
+  </data>
+  <data name="LockedTile" xml:space="preserve">
+    <value>kilitli, atlanır</value>
+  </data>
+  <data name="GlossaryTermsTile" xml:space="preserve">
+    <value>sözlük terimi</value>
+  </data>
+  <data name="Engine" xml:space="preserve">
+    <value>Motor</value>
+  </data>
+  <data name="OptionsHeading" xml:space="preserve">
+    <value>SEÇENEKLER</value>
+  </data>
+  <data name="RefreshContextForCorrection" xml:space="preserve">
+    <value>Önce videonun bağlamını çıkar (özet, ton, özel isimler → sözlük önerileri)</value>
+  </data>
+  <data name="UseQualityModel" xml:space="preserve">
+    <value>Kalite modu modelini kullan</value>
+  </data>
+  <data name="ReviewPassForCorrection" xml:space="preserve">
+    <value>İkinci geçişte gözden geçir (daha iyi, maliyet ~2 kat)</value>
+  </data>
+  <data name="ExportTitle" xml:space="preserve">
+    <value>Dışa Aktar</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Dışa aktar</value>
+  </data>
+  <data name="ChooseExportKind" xml:space="preserve">
+    <value>Ne üretmek istediğini seç.</value>
+  </data>
+  <data name="SubtitleFile" xml:space="preserve">
+    <value>Altyazı dosyası</value>
+  </data>
+  <data name="SubtitleFileInfo" xml:space="preserve">
+    <value>SRT, VTT, ASS. Premiere Pro veya YouTube için.</value>
+  </data>
+  <data name="BurnIntoTheVideo" xml:space="preserve">
+    <value>Videoya göm</value>
+  </data>
+  <data name="BurnInInfo" xml:space="preserve">
+    <value>Altyazı görüntünün parçası olur, önizlemedeki gibi. MP4 veya MOV.</value>
+  </data>
+  <data name="TurnOnAndOff" xml:space="preserve">
+    <value>Açılır-kapanır</value>
+  </data>
+  <data name="SoftSubtitlesInfo" xml:space="preserve">
+    <value>Video yeniden kodlanmaz, hızlıdır. MP4 veya MKV.</value>
+  </data>
+  <data name="SubtitleOverlay" xml:space="preserve">
+    <value>Altyazı katmanı</value>
+  </data>
+  <data name="OverlayInfo" xml:space="preserve">
+    <value>Saydam video, Premiere / Resolve'da üst ize. Görüntü kalitesine dokunmaz. MOV.</value>
+  </data>
+  <data name="TracksHeading" xml:space="preserve">
+    <value>İZLER</value>
+  </data>
+  <data name="SplitByLanguageTip" xml:space="preserve">
+    <value>Örnek: film.tr.srt, film.en.srt, film.ko.srt; video dışa aktarmada her dil ayrı altyazı akışı olur</value>
+  </data>
+  <data name="SplitByLanguage" xml:space="preserve">
+    <value>Karışık dilli izi dile göre ayrı dosyalara böl</value>
+  </data>
+  <data name="PremiereCompatible" xml:space="preserve">
+    <value>Premiere Pro uyumlu (UTF-8 BOM)</value>
+  </data>
+  <data name="PremiereSrtHelp" xml:space="preserve">
+    <value>Premiere Pro: Dosya → İçe Aktar ile SRT'yi seçin, zaman çizelgesine sürükleyin. Stil Premiere'de verilir; SRT yalnızca metin ve zaman taşır. Birden çok iz seçerseniz her biri ayrı dosyaya yazılır.</value>
+  </data>
+  <data name="Track" xml:space="preserve">
+    <value>İz</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Biçim</value>
+  </data>
+  <data name="Encoder" xml:space="preserve">
+    <value>Kodlayıcı</value>
+  </data>
+  <data name="Quality" xml:space="preserve">
+    <value>Kalite</value>
+  </data>
+  <data name="IncludeFades" xml:space="preserve">
+    <value>Yumuşak geçişleri (fade) katmana dahil et</value>
+  </data>
+  <data name="OverlayFadeHelp" xml:space="preserve">
+    <value>Stilde giriş/çıkış geçişi var. Katmana dahil edilirse dosya yaklaşık 10 kat büyür (4K, 40 dakikada ~160 MB yerine ~1,7 GB). Geçişi Premiere'de de ekleyebilirsiniz. Önizleme ve videoya gömme etkilenmez.</value>
+  </data>
+  <data name="Codec" xml:space="preserve">
+    <value>Kodek</value>
+  </data>
+  <data name="PremiereOverlayHelp" xml:space="preserve">
+    <value>Premiere Pro: MOV'u içe aktarın ve videonun üstündeki V2 izine, 00:00'a koyun. Katman videoyla aynı boyutta, kare hızında ve uzunlukta; arka planı saydam. Son dışa aktarmayı Premiere tek seferde yapar, görüntü yeniden kodlanmaz. Altyazıyı düzeltirseniz yalnızca katmanı yeniden üretin.</value>
+  </data>
+  <data name="Mp4SoftSubtitles" xml:space="preserve">
+    <value>MP4 — her oynatıcıda ve telefonda çalışır; stil taşımaz</value>
+  </data>
+  <data name="MkvSoftSubtitles" xml:space="preserve">
+    <value>MKV — stil, karaoke ve fontlar korunur (VLC, mpv, IINA)</value>
+  </data>
+  <data name="FirstTrackIsDefault" xml:space="preserve">
+    <value>İlk seçilen iz varsayılan olarak açık gelir.</value>
+  </data>
+  <data name="GlossaryAndContext" xml:space="preserve">
+    <value>Sözlük ve bağlam</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Özet</value>
+  </data>
+  <data name="SummaryPlaceholder" xml:space="preserve">
+    <value>Videonun konusu (LLM bağlamı için; ilk düzeltmede otomatik doldurulur)</value>
+  </data>
+  <data name="Tone" xml:space="preserve">
+    <value>Ton</value>
+  </data>
+  <data name="TonePlaceholder" xml:space="preserve">
+    <value>ör. samimi, resmi, esprili</value>
+  </data>
+  <data name="FormOfAddress" xml:space="preserve">
+    <value>Hitap</value>
+  </data>
+  <data name="Speakers" xml:space="preserve">
+    <value>Konuşmacılar</value>
+  </data>
+  <data name="SeparateWithCommas" xml:space="preserve">
+    <value>Virgülle ayırın</value>
+  </data>
+  <data name="AcceptSuggestions" xml:space="preserve">
+    <value>Önerileri onayla</value>
+  </data>
+  <data name="AcceptSuggestionsTip" xml:space="preserve">
+    <value>Yapay zekânın önerdiği terimleri onaylanmış say</value>
+  </data>
+  <data name="AddTerm" xml:space="preserve">
+    <value>+ Terim</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="GlossaryHelp" xml:space="preserve">
+    <value>Kilitli terimler LLM tarafından aynen kullanılır. 'Doğru yazım' boşsa terim olduğu gibi korunur. Çeviri dili doluysa satır bir çeviri karşılığıdır (ör. en).</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Kilitli</value>
+  </data>
+  <data name="Term" xml:space="preserve">
+    <value>Terim</value>
+  </data>
+  <data name="CorrectSpelling" xml:space="preserve">
+    <value>Doğru yazım / karşılık</value>
+  </data>
+  <data name="TranslationLanguage" xml:space="preserve">
+    <value>Çeviri dili</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Not</value>
+  </data>
+  <data name="Suggestion" xml:space="preserve">
+    <value>Öneri</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="UnsavedChangesTip" xml:space="preserve">
+    <value>Kaydedilmemiş değişiklik var</value>
+  </data>
+  <data name="TranscribeTip" xml:space="preserve">
+    <value>Konuşmayı tanı ve altyazı oluştur (Ctrl+T / ⌘T)</value>
+  </data>
+  <data name="Transcribe" xml:space="preserve">
+    <value>Transkribe</value>
+  </data>
+  <data name="CorrectTip" xml:space="preserve">
+    <value>Yapay zekâ ile tanıma hatalarını düzelt</value>
+  </data>
+  <data name="TranslateTip" xml:space="preserve">
+    <value>Bir izi yapay zekâ ile başka dile çevirir (yeni iz, aynı zamanlama)</value>
+  </data>
+  <data name="Translate" xml:space="preserve">
+    <value>Çevir</value>
+  </data>
+  <data name="SearchOrCommand" xml:space="preserve">
+    <value>Ara ya da komut</value>
+  </data>
+  <data name="UndoTip" xml:space="preserve">
+    <value>Geri al (Ctrl+Z / ⌘Z)</value>
+  </data>
+  <data name="RedoTip" xml:space="preserve">
+    <value>Yinele (Ctrl+Y / ⌘⇧Z)</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Tercihler</value>
+  </data>
+  <data name="ExportTip" xml:space="preserve">
+    <value>Altyazı dosyası, altyazısı gömülü video veya açılıp kapanabilen altyazılı video (Ctrl/⌘+E)</value>
+  </data>
+  <data name="CancelJob" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="ClearFinished" xml:space="preserve">
+    <value>Bitenleri temizle</value>
+  </data>
+  <data name="ExportJobs" xml:space="preserve">
+    <value>Dışa aktarma işleri</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Göster</value>
+  </data>
+  <data name="RestartAndUpdate" xml:space="preserve">
+    <value>Yeniden başlat ve güncelle</value>
+  </data>
+  <data name="OpenReleasePage" xml:space="preserve">
+    <value>Sürüm sayfasını aç</value>
+  </data>
+  <data name="SkipThisVersion" xml:space="preserve">
+    <value>Bu sürümü atla</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Sonra</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Hoş geldin</value>
+  </data>
+  <data name="WelcomeInfo" xml:space="preserve">
+    <value>Bir video aç, konuşmayı yazıya dök, düzelt, çevir ve altyazılı olarak dışa aktar.</value>
+  </data>
+  <data name="DropFileHere" xml:space="preserve">
+    <value>Video, ses ya da proje dosyasını buraya sürükle</value>
+  </data>
+  <data name="OpenVideoOrAudio" xml:space="preserve">
+    <value>Video veya ses aç</value>
+  </data>
+  <data name="OpenProject" xml:space="preserve">
+    <value>Proje aç</value>
+  </data>
+  <data name="RecentFilesHeading" xml:space="preserve">
+    <value>SON AÇILANLAR</value>
+  </data>
+  <data name="NoFilesOpenedYet" xml:space="preserve">
+    <value>Henüz açılmış bir dosya yok.</value>
+  </data>
+  <data name="SetupHeading" xml:space="preserve">
+    <value>HAZIRLIK</value>
+  </data>
+  <data name="SubtitleHandleName" xml:space="preserve">
+    <value>Altyazının yeri; ok tuşlarıyla taşınır</value>
+  </data>
+  <data name="AudioOnlyInfo" xml:space="preserve">
+    <value>♪ Ses dosyası: görüntü yok, altyazılar burada önizlenir.</value>
+  </data>
+  <data name="EmptyVideoHelp" xml:space="preserve">
+    <value>Video veya Ses Aç ile bir dosya seçin veya buraya sürükleyin (MP4, MOV, MKV, WAV, MP3, M4A…).
+Altyazı (SRT, VTT, ASS) ve .lingocue projeleri de sürüklenebilir.</value>
+  </data>
+  <data name="BackFiveSecondsTip" xml:space="preserve">
+    <value>5 sn geri (←)</value>
+  </data>
+  <data name="PreviousFrameTip" xml:space="preserve">
+    <value>Önceki kare (Shift+←)</value>
+  </data>
+  <data name="PlayPauseTip" xml:space="preserve">
+    <value>Oynat / Duraklat (Boşluk)</value>
+  </data>
+  <data name="NextFrameTip" xml:space="preserve">
+    <value>Sonraki kare (Shift+→)</value>
+  </data>
+  <data name="ForwardFiveSecondsTip" xml:space="preserve">
+    <value>5 sn ileri (→)</value>
+  </data>
+  <data name="TimelineTip" xml:space="preserve">
+    <value>Tıkla: oraya git · Bloğu sürükle: kaydır · Kenarı sürükle: başlangıç/bitiş · Tekerlek: kaydır · Ctrl/⌘+tekerlek: yakınlaştır</value>
+  </data>
+  <data name="TracksEllipsis" xml:space="preserve">
+    <value>İzler…</value>
+  </data>
+  <data name="ManageTracksTip" xml:space="preserve">
+    <value>İzleri yönet: ad, dil, sıra, çoğalt, sil, zamanlamayı kaynaktan al</value>
+  </data>
+  <data name="TrackBeingEdited" xml:space="preserve">
+    <value>Düzenlenen iz</value>
+  </data>
+  <data name="Lines" xml:space="preserve">
+    <value>Satırlar</value>
+  </data>
+  <data name="FollowPlayback" xml:space="preserve">
+    <value>Oynatmayı takip et</value>
+  </data>
+  <data name="AddLine" xml:space="preserve">
+    <value>+ Satır</value>
+  </data>
+  <data name="AddLineTip" xml:space="preserve">
+    <value>Oynatma konumuna yeni satır ekle (Ctrl+Enter)</value>
+  </data>
+  <data name="Split" xml:space="preserve">
+    <value>Böl</value>
+  </data>
+  <data name="SplitLineTip" xml:space="preserve">
+    <value>Seçili satırı böl (Ctrl+B)</value>
+  </data>
+  <data name="Merge" xml:space="preserve">
+    <value>Birleştir</value>
+  </data>
+  <data name="MergeLinesTip" xml:space="preserve">
+    <value>Sonraki satırla birleştir (Ctrl+M)</value>
+  </data>
+  <data name="DeleteLineTip" xml:space="preserve">
+    <value>Seçili satırı sil</value>
+  </data>
+  <data name="LanguageFilterTip" xml:space="preserve">
+    <value>Yalnızca bu dildeki satırları göster</value>
+  </data>
+  <data name="FindPlaceholder" xml:space="preserve">
+    <value>Bul (Türkçe büyük/küçük harf kurallarıyla)</value>
+  </data>
+  <data name="PreviousMatchTip" xml:space="preserve">
+    <value>Önceki (Shift+Enter)</value>
+  </data>
+  <data name="NextMatchTip" xml:space="preserve">
+    <value>Sonraki (Enter)</value>
+  </data>
+  <data name="CloseFindTip" xml:space="preserve">
+    <value>Kapat (Esc)</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="ReplaceAllTip" xml:space="preserve">
+    <value>Hepsini değiştir (tek adımda geri alınabilir)</value>
+  </data>
+  <data name="MatchCase" xml:space="preserve">
+    <value>Büyük/küçük harf</value>
+  </data>
+  <data name="WholeWord" xml:space="preserve">
+    <value>Tam kelime</value>
+  </data>
+  <data name="StartTime" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="SetStartTip" xml:space="preserve">
+    <value>Başlangıcı oynatma konumuna al ([)</value>
+  </data>
+  <data name="End" xml:space="preserve">
+    <value>Bitiş</value>
+  </data>
+  <data name="SetEndTip" xml:space="preserve">
+    <value>Bitişi oynatma konumuna al (])</value>
+  </data>
+  <data name="SubtitleTextPlaceholder" xml:space="preserve">
+    <value>Altyazı metni (Enter ile yeni satır)</value>
+  </data>
+  <data name="SpeakerBadge" xml:space="preserve">
+    <value>K{0}</value>
+  </data>
+  <data name="Speaker" xml:space="preserve">
+    <value>Konuşmacı</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Adlandır…</value>
+  </data>
+  <data name="RenameSpeakersTip" xml:space="preserve">
+    <value>Konuşmacıları tüm satırlarda yeniden adlandır</value>
+  </data>
+  <data name="RenameSpeakers" xml:space="preserve">
+    <value>Konuşmacıları adlandır</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Uygula</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Dil: </value>
+  </data>
+  <data name="LineLanguageTip" xml:space="preserve">
+    <value>Satırın dilini değiştir (Ctrl+Shift+L: sıradaki dil)</value>
+  </data>
+  <data name="UncertainWords" xml:space="preserve">
+    <value>Emin olunmayan kelimeler:</value>
+  </data>
+  <data name="PlayWordTip" xml:space="preserve">
+    <value>Bu kelimeden biraz önceden oynat</value>
+  </data>
+  <data name="BackToOriginal" xml:space="preserve">
+    <value>Orijinale dön</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>Kontrol edildi</value>
+  </data>
+  <data name="OriginalLabel" xml:space="preserve">
+    <value>Orijinal: </value>
+  </data>
+  <data name="SecondsUnit" xml:space="preserve">
+    <value> sn</value>
+  </data>
+  <data name="LanguageOfTheLine" xml:space="preserve">
+    <value>Satırın dili</value>
+  </data>
+  <data name="ReadingSpeedTip" xml:space="preserve">
+    <value>Okuma hızı (karakter/sn)</value>
+  </data>
+  <data name="Style" xml:space="preserve">
+    <value>Stil</value>
+  </data>
+  <data name="Checks" xml:space="preserve">
+    <value>Kontrol</value>
+  </data>
+  <data name="Errors" xml:space="preserve">
+    <value>hata</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>uyarı</value>
+  </data>
+  <data name="LinesWithoutIssues" xml:space="preserve">
+    <value>sorunsuz satır</value>
+  </data>
+  <data name="FixOverlapsTip" xml:space="preserve">
+    <value>Üst üste binen satırları bir sonrakinin hemen öncesinde bitirir</value>
+  </data>
+  <data name="FixOverlaps" xml:space="preserve">
+    <value>Çakışmaları gider</value>
+  </data>
+  <data name="ExtendForSpeedTip" xml:space="preserve">
+    <value>Hızlı okunan satırları, sonraki satıra değmeden hedef okuma hızına kadar uzatır</value>
+  </data>
+  <data name="ExtendForReadingSpeed" xml:space="preserve">
+    <value>Okuma hızı için uzat</value>
+  </data>
+  <data name="LineLabel" xml:space="preserve">
+    <value>Satır </value>
+  </data>
+  <data name="LinesInTrack" xml:space="preserve">
+    <value>{0} satır</value>
+    <comment>Used by a binding, which knows {0} but not the {0|one|many} of TextFormat.</comment>
+  </data>
+  <data name="LineCount" xml:space="preserve">
+    <value>{0} satır</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="ThisComputerHeading" xml:space="preserve">
+    <value>BU BİLGİSAYAR</value>
+  </data>
+  <data name="UseRecommendedSettings" xml:space="preserve">
+    <value>Önerilen ayarları uygula</value>
+  </data>
+  <data name="DefaultTranscriptionEngine" xml:space="preserve">
+    <value>Varsayılan transkripsiyon motoru</value>
+  </data>
+  <data name="WhisperModel" xml:space="preserve">
+    <value>Whisper modeli</value>
+  </data>
+  <data name="SpokenLanguage" xml:space="preserve">
+    <value>Konuşma dili</value>
+  </data>
+  <data name="WhisperAccuracy" xml:space="preserve">
+    <value>Whisper doğruluğu</value>
+  </data>
+  <data name="GlossaryHintOption" xml:space="preserve">
+    <value>Sözlükteki adları Whisper'a yazım ipucu olarak ver (özel isimler daha doğru yazılır)</value>
+  </data>
+  <data name="NeuralEngineOption" xml:space="preserve">
+    <value>Neural Engine hızlandırması (Apple Silicon; ilk kullanımda ~1,2 GB indirilir, ilk çalıştırma birkaç dakika sürebilir)</value>
+  </data>
+  <data name="EngineHelp" xml:space="preserve">
+    <value>Whisper yereldir ve ücretsizdir. Gemini 3.5 Transcribe gürültülü ve çok konuşmacılı videolarda daha iyidir ama ücretlidir (~0,005 $/dk).</value>
+  </data>
+  <data name="UpdatesHeading" xml:space="preserve">
+    <value>GÜNCELLEMELER</value>
+  </data>
+  <data name="AutoUpdateOption" xml:space="preserve">
+    <value>Açılışta yeni sürümü denetle (günde en fazla bir kez)</value>
+  </data>
+  <data name="AutoUpdateHelp" xml:space="preserve">
+    <value>GitHub'a yalnızca en son sürümün numarası sorulur; videolarınız, projeleriniz ya da anahtarlarınız gönderilmez. Windows'ta kurulumla yüklenen sürüm güncellemeyi kendisi indirir; macOS'ta sürüm sayfası açılır.</value>
+  </data>
+  <data name="LanguageModel" xml:space="preserve">
+    <value>Dil modeli (LLM)</value>
+  </data>
+  <data name="DefaultEngine" xml:space="preserve">
+    <value>Varsayılan motor</value>
+  </data>
+  <data name="LocalModelOllamaHeading" xml:space="preserve">
+    <value>YEREL MODEL (OLLAMA)</value>
+  </data>
+  <data name="OllamaHelp" xml:space="preserve">
+    <value>Ücretsizdir, içerik bilgisayardan çıkmaz ve hız sınırı yoktur. Ollama'yı kurun (Windows: winget install Ollama.Ollama · macOS: brew install ollama), bir model indirin (ör. ollama pull gemma3:12b) ve buradan seçin. 8 GB ve üzeri ekran kartı belleği önerilir.</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="ConnectAndList" xml:space="preserve">
+    <value>Bağlan ve listele</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="LinesPerRequest" xml:space="preserve">
+    <value>İstek başına satır</value>
+  </data>
+  <data name="RequestsAtOnce" xml:space="preserve">
+    <value>Aynı anda istek</value>
+  </data>
+  <data name="ParallelHelp" xml:space="preserve">
+    <value>1'den fazlası için ekran kartında boş bellek gerekir; Ollama'da OLLAMA_NUM_PARALLEL de en az bu kadar olmalı.</value>
+  </data>
+  <data name="ThinkingOption" xml:space="preserve">
+    <value>Düşünme modu (gemma4, qwen3 gibi modellerde; çok daha yavaş, nadiren daha isabetli)</value>
+  </data>
+  <data name="GeminiCloudHeading" xml:space="preserve">
+    <value>GEMINI (BULUT)</value>
+  </data>
+  <data name="EverydayModel" xml:space="preserve">
+    <value>Günlük model</value>
+  </data>
+  <data name="RefreshModels" xml:space="preserve">
+    <value>Modelleri yenile</value>
+  </data>
+  <data name="QualityModeModel" xml:space="preserve">
+    <value>Kalite modu modeli</value>
+  </data>
+  <data name="UseQualityMode" xml:space="preserve">
+    <value>Kalite modunu kullan (daha yavaş, daha pahalı)</value>
+  </data>
+  <data name="ReflectOption" xml:space="preserve">
+    <value>İkinci geçişte gözden geçir (reflect; maliyeti yaklaşık iki katına çıkarır)</value>
+  </data>
+  <data name="ShortenOption" xml:space="preserve">
+    <value>Okuma hızını aşan satırları anlamı koruyarak kısalt</value>
+  </data>
+  <data name="CircumflexOption" xml:space="preserve">
+    <value>Şapkalı yazımları koru (rüzgâr, kâr, hâlâ)</value>
+  </data>
+  <data name="FreeTierOption" xml:space="preserve">
+    <value>Ücretsiz katman (tek istek, küçük paketler, dakikadaki istek sınırına uy)</value>
+  </data>
+  <data name="FreeTierHelp" xml:space="preserve">
+    <value>Ücretsiz Gemini anahtarlarında zaman aşımı ve 429 hatalarını önler; çeviri daha yavaş ama kesintisiz sürer.</value>
+  </data>
+  <data name="MostRequestsPerMinute" xml:space="preserve">
+    <value>Dakikada en fazla istek</value>
+  </data>
+  <data name="SubtitleRules" xml:space="preserve">
+    <value>Altyazı kuralları</value>
+  </data>
+  <data name="MostCharactersPerLine" xml:space="preserve">
+    <value>Satır başına en fazla karakter</value>
+  </data>
+  <data name="MostLines" xml:space="preserve">
+    <value>En fazla satır</value>
+  </data>
+  <data name="ShortestDuration" xml:space="preserve">
+    <value>En kısa süre (sn)</value>
+  </data>
+  <data name="LongestDuration" xml:space="preserve">
+    <value>En uzun süre (sn)</value>
+  </data>
+  <data name="TargetReadingSpeed" xml:space="preserve">
+    <value>Hedef okuma hızı (karakter/sn)</value>
+  </data>
+  <data name="HighestReadingSpeed" xml:space="preserve">
+    <value>En yüksek okuma hızı (karakter/sn)</value>
+  </data>
+  <data name="RulesHelp" xml:space="preserve">
+    <value>Bu kurallar uyarıları, yeni transkripsiyonların satırlara bölünmesini ve LLM kısaltmasını etkiler.</value>
+  </data>
+  <data name="APIKeys" xml:space="preserve">
+    <value>API anahtarları</value>
+  </data>
+  <data name="KeysKeptIn" xml:space="preserve">
+    <value>Anahtarlar yalnızca bu bilgisayarın güvenli deposunda saklanır:</value>
+  </data>
+  <data name="KeysNeverWritten" xml:space="preserve">
+    <value>. Proje dosyalarına, ayarlara veya loglara yazılmaz.</value>
+  </data>
+  <data name="PasteGeminiKey" xml:space="preserve">
+    <value>Yeni Gemini API anahtarını yapıştırın</value>
+  </data>
+  <data name="SaveKey" xml:space="preserve">
+    <value>Anahtarı kaydet</value>
+  </data>
+  <data name="DeleteSavedKey" xml:space="preserve">
+    <value>Kayıtlı anahtarı sil</value>
+  </data>
+  <data name="KeyboardShortcuts" xml:space="preserve">
+    <value>Klavye kısayolları</value>
+  </data>
+  <data name="ShortcutsHelp" xml:space="preserve">
+    <value>macOS'ta Ctrl yerine ⌘ kullanılır. Metin kutusunda yazarken satır kısayolları (Alt+ok, [ ]) devre dışıdır.</value>
+  </data>
+  <data name="Playback" xml:space="preserve">
+    <value>Oynatma</value>
+  </data>
+  <data name="Space" xml:space="preserve">
+    <value>Boşluk</value>
+  </data>
+  <data name="ShortcutPlayPause" xml:space="preserve">
+    <value>Oynat / duraklat</value>
+  </data>
+  <data name="ShortcutFiveSeconds" xml:space="preserve">
+    <value>5 sn geri / ileri</value>
+  </data>
+  <data name="ShortcutOneFrame" xml:space="preserve">
+    <value>Bir kare geri / ileri</value>
+  </data>
+  <data name="ShortcutMoveLine" xml:space="preserve">
+    <value>Seçili satırı 100 ms geri / ileri kaydır</value>
+  </data>
+  <data name="ShortcutMoveStart" xml:space="preserve">
+    <value>Yalnızca başlangıcı 100 ms kaydır</value>
+  </data>
+  <data name="ShortcutSetStartEnd" xml:space="preserve">
+    <value>Başlangıcı / bitişi oynatma konumuna al</value>
+  </data>
+  <data name="ShortcutAddLine" xml:space="preserve">
+    <value>Oynatma konumuna yeni satır ekle</value>
+  </data>
+  <data name="ShortcutSplit" xml:space="preserve">
+    <value>Satırı böl (metin kutusundaysa imleçten, değilse konuşulan kelimeden ya da ortadan)</value>
+  </data>
+  <data name="ShortcutMerge" xml:space="preserve">
+    <value>Sonraki satırla birleştir</value>
+  </data>
+  <data name="EnterInATimeBox" xml:space="preserve">
+    <value>Enter (saat kutusunda)</value>
+  </data>
+  <data name="ConfirmTheValue" xml:space="preserve">
+    <value>Değeri onayla</value>
+  </data>
+  <data name="EditAndFile" xml:space="preserve">
+    <value>Düzen ve dosya</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
+  <data name="Redo" xml:space="preserve">
+    <value>Yinele</value>
+  </data>
+  <data name="ShortcutFind" xml:space="preserve">
+    <value>Bul ve değiştir (Enter: sonraki, Shift+Enter: önceki, Esc: kapat)</value>
+  </data>
+  <data name="ShortcutSave" xml:space="preserve">
+    <value>Kaydet / farklı kaydet</value>
+  </data>
+  <data name="ImportSubtitles" xml:space="preserve">
+    <value>Altyazı içe aktar</value>
+  </data>
+  <data name="TranscribeTitle" xml:space="preserve">
+    <value>Transkribe et</value>
+  </data>
+  <data name="ShortcutCommandBox" xml:space="preserve">
+    <value>Ara ya da komut çalıştır</value>
+  </data>
+  <data name="TimelineMouse" xml:space="preserve">
+    <value>Zaman çizelgesi (fare)</value>
+  </data>
+  <data name="ClickDragOnEmptySpace" xml:space="preserve">
+    <value>Tıkla / sürükle (boşta)</value>
+  </data>
+  <data name="ShortcutGoToMoment" xml:space="preserve">
+    <value>O ana git</value>
+  </data>
+  <data name="DragABlock" xml:space="preserve">
+    <value>Bloğu sürükle</value>
+  </data>
+  <data name="ShortcutMoveBlock" xml:space="preserve">
+    <value>Satırı zamanda kaydır (komşulara binmez)</value>
+  </data>
+  <data name="DragAnEdge" xml:space="preserve">
+    <value>Kenarı sürükle</value>
+  </data>
+  <data name="ShortcutMoveEdge" xml:space="preserve">
+    <value>Başlangıç veya bitişi değiştir</value>
+  </data>
+  <data name="Wheel" xml:space="preserve">
+    <value>Tekerlek</value>
+  </data>
+  <data name="ScrollSideways" xml:space="preserve">
+    <value>Yatay kaydır</value>
+  </data>
+  <data name="CtrlWheel" xml:space="preserve">
+    <value>Ctrl+tekerlek</value>
+  </data>
+  <data name="ZoomInOut" xml:space="preserve">
+    <value>Yakınlaştır / uzaklaştır</value>
+  </data>
+  <data name="StyleTabMouse" xml:space="preserve">
+    <value>Stil sekmesi (fare)</value>
+  </data>
+  <data name="DragTheSubtitle" xml:space="preserve">
+    <value>Altyazıyı sürükle</value>
+  </data>
+  <data name="ShortcutMoveSubtitle" xml:space="preserve">
+    <value>Videonun üstünde taşı (Alt: kılavuzlara oturmaz)</value>
+  </data>
+  <data name="DragACorner" xml:space="preserve">
+    <value>Köşeyi sürükle</value>
+  </data>
+  <data name="ShortcutResizeText" xml:space="preserve">
+    <value>Yazıyı büyüt / küçült</value>
+  </data>
+  <data name="ArrowShiftArrow" xml:space="preserve">
+    <value>Ok / Shift+ok</value>
+  </data>
+  <data name="ShortcutMoveInSteps" xml:space="preserve">
+    <value>Tutulan altyazıyı küçük / büyük adımla taşı</value>
+  </data>
+  <data name="DragANumber" xml:space="preserve">
+    <value>Sayıyı sürükle</value>
+  </data>
+  <data name="ShortcutChangeValue" xml:space="preserve">
+    <value>Değeri değiştir (Shift: ince ayar)</value>
+  </data>
+  <data name="DoubleClickALabel" xml:space="preserve">
+    <value>Etikete çift tıkla</value>
+  </data>
+  <data name="ShortcutResetValue" xml:space="preserve">
+    <value>Varsayılan değere dön</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Şablon</value>
+  </data>
+  <data name="TemplatesHelp" xml:space="preserve">
+    <value>Her kart, şablonun bu videodaki görünümüdür. Tıklayınca uygulanır; Ctrl+Z ile geri alabilirsiniz.</value>
+  </data>
+  <data name="PreparingThePreview" xml:space="preserve">
+    <value>Önizleme hazırlanıyor…</value>
+  </data>
+  <data name="BuiltInMark" xml:space="preserve">
+    <value>· hazır</value>
+  </data>
+  <data name="SaveAsTemplateEllipsis" xml:space="preserve">
+    <value>Şablon olarak kaydet…</value>
+  </data>
+  <data name="SaveAsTemplateTip" xml:space="preserve">
+    <value>Şu anki görünümü tüm projelerde kullanmak üzere kaydet</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>İçe aktar…</value>
+  </data>
+  <data name="ExportEllipsis" xml:space="preserve">
+    <value>Dışa aktar…</value>
+  </data>
+  <data name="DeleteTemplateTip" xml:space="preserve">
+    <value>Yalnızca kendi şablonlarınız silinebilir</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Yazı</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="AddFromFile" xml:space="preserve">
+    <value>Dosyadan ekle…</value>
+  </data>
+  <data name="AddFontTip" xml:space="preserve">
+    <value>TTF/OTF dosyasını projenin yanındaki fonts klasörüne kopyalar; önizleme ve video bu fontu kullanır, proje başka bilgisayara taşındığında da çalışır</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Boyut</value>
+  </data>
+  <data name="LetterSpacing" xml:space="preserve">
+    <value>Harf aralığı</value>
+  </data>
+  <data name="Bold" xml:space="preserve">
+    <value>Kalın</value>
+  </data>
+  <data name="Italic" xml:space="preserve">
+    <value>İtalik</value>
+  </data>
+  <data name="Underline" xml:space="preserve">
+    <value>Altı çizili</value>
+  </data>
+  <data name="UppercaseHeading" xml:space="preserve">
+    <value>BÜYÜK HARF</value>
+  </data>
+  <data name="UppercaseTip" xml:space="preserve">
+    <value>Her satır kendi dilinin kurallarıyla büyütülür (Türkçede i → İ)</value>
+  </data>
+  <data name="ShowTheSpeakersName" xml:space="preserve">
+    <value>Konuşmacı adını göster</value>
+  </data>
+  <data name="ShowSpeakerTip" xml:space="preserve">
+    <value>Konuşmacı değişince adı satırın başına yazılır («Enes: …»)</value>
+  </data>
+  <data name="ColorAndOutline" xml:space="preserve">
+    <value>Renk ve kenarlık</value>
+  </data>
+  <data name="TextColor" xml:space="preserve">
+    <value>Yazı rengi</value>
+  </data>
+  <data name="OutlineWidth" xml:space="preserve">
+    <value>Kontur kalınlığı</value>
+  </data>
+  <data name="OutlineColor" xml:space="preserve">
+    <value>Kontur rengi</value>
+  </data>
+  <data name="Shadow" xml:space="preserve">
+    <value>Gölge</value>
+  </data>
+  <data name="ShadowColor" xml:space="preserve">
+    <value>Gölge rengi</value>
+  </data>
+  <data name="Box" xml:space="preserve">
+    <value>Kutu</value>
+  </data>
+  <data name="BoxColor" xml:space="preserve">
+    <value>Kutu rengi</value>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>Opaklık (%)</value>
+  </data>
+  <data name="HorizontalPadding" xml:space="preserve">
+    <value>Yatay iç boşluk</value>
+  </data>
+  <data name="VerticalPadding" xml:space="preserve">
+    <value>Dikey iç boşluk</value>
+  </data>
+  <data name="CornerRadius" xml:space="preserve">
+    <value>Köşe yuvarlaklığı</value>
+  </data>
+  <data name="CornerRadiusHelp" xml:space="preserve">
+    <value>0 = köşeli. Yuvarlak kutu yazının genişliği font dosyasından ölçülerek çizilir; ölçülemeyen ya da otomatik kaydırılacak kadar uzun satırlarda köşeli kutu kullanılır.</value>
+  </data>
+  <data name="BorderWidth" xml:space="preserve">
+    <value>Çerçeve kalınlığı</value>
+  </data>
+  <data name="BorderColor" xml:space="preserve">
+    <value>Çerçeve rengi</value>
+  </data>
+  <data name="Position" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="Alignment" xml:space="preserve">
+    <value>Hizalama</value>
+  </data>
+  <data name="TopLeft" xml:space="preserve">
+    <value>Üst sol</value>
+  </data>
+  <data name="TopCenter" xml:space="preserve">
+    <value>Üst orta</value>
+  </data>
+  <data name="TopRight" xml:space="preserve">
+    <value>Üst sağ</value>
+  </data>
+  <data name="MiddleLeft" xml:space="preserve">
+    <value>Orta sol</value>
+  </data>
+  <data name="Center" xml:space="preserve">
+    <value>Tam orta</value>
+  </data>
+  <data name="MiddleRight" xml:space="preserve">
+    <value>Orta sağ</value>
+  </data>
+  <data name="BottomLeft" xml:space="preserve">
+    <value>Alt sol</value>
+  </data>
+  <data name="BottomCenter" xml:space="preserve">
+    <value>Alt orta (en yaygın)</value>
+  </data>
+  <data name="BottomRight" xml:space="preserve">
+    <value>Alt sağ</value>
+  </data>
+  <data name="TopBottomMargin" xml:space="preserve">
+    <value>Alt/üst boşluk</value>
+  </data>
+  <data name="LeftMargin" xml:space="preserve">
+    <value>Sol boşluk</value>
+  </data>
+  <data name="RightMargin" xml:space="preserve">
+    <value>Sağ boşluk</value>
+  </data>
+  <data name="ShowTheSafeAreaGuides" xml:space="preserve">
+    <value>Güvenli alan kılavuzlarını göster</value>
+  </data>
+  <data name="SafeAreaHelp" xml:space="preserve">
+    <value>Beyaz: aksiyon güvenli alanı (%93), sarı: başlık güvenli alanı (%90). Yalnızca önizlemede görünür, videoya yazılmaz.</value>
+  </data>
+  <data name="DragSubtitleHelp" xml:space="preserve">
+    <value>Altyazıyı videonun üstünde tutup taşıyabilir, köşesinden büyütebilirsiniz. Ortaya ve güvenli alana kendisi oturur; Alt tuşu bunu kapatır.</value>
+  </data>
+  <data name="Effects" xml:space="preserve">
+    <value>Efekt</value>
+  </data>
+  <data name="FadeInAndOut" xml:space="preserve">
+    <value>Belirme ve kaybolma</value>
+  </data>
+  <data name="FadeInMs" xml:space="preserve">
+    <value>Belirme (ms)</value>
+  </data>
+  <data name="FadeOutMs" xml:space="preserve">
+    <value>Kaybolma (ms)</value>
+  </data>
+  <data name="WordByWordHighlight" xml:space="preserve">
+    <value>Kelime kelime vurgulama (karaoke)</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Mod</value>
+  </data>
+  <data name="HighlightColor" xml:space="preserve">
+    <value>Vurgu rengi</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Diller</value>
+  </data>
+  <data name="BilingualMode" xml:space="preserve">
+    <value>İki dilli mod</value>
+  </data>
+  <data name="BilingualModeTip" xml:space="preserve">
+    <value>Seçili izin altında ikinci bir iz göster</value>
+  </data>
+  <data name="SecondTrack" xml:space="preserve">
+    <value>İkinci iz</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Renk</value>
+  </data>
+  <data name="SpaceBetween" xml:space="preserve">
+    <value>Aradaki boşluk</value>
+  </data>
+  <data name="SubtitlesByLanguage" xml:space="preserve">
+    <value>Dile göre altyazı</value>
+  </data>
+  <data name="PlanOption" xml:space="preserve">
+    <value>Konuşulan dile göre farklı altyazı göster</value>
+  </data>
+  <data name="Above" xml:space="preserve">
+    <value>Üstte</value>
+  </data>
+  <data name="Below" xml:space="preserve">
+    <value>Altta</value>
+  </data>
+  <data name="TranslateWhatIsMissing" xml:space="preserve">
+    <value>Eksik çevirileri yap</value>
+  </data>
+  <data name="FillPlanTip" xml:space="preserve">
+    <value>Yalnızca eksik satırları yapay zekâya gönderir (ücretli API kullanılabilir)</value>
+  </data>
+  <data name="Tracks" xml:space="preserve">
+    <value>İzler</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Yukarı taşı</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Aşağı taşı</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Çoğalt</value>
+  </data>
+  <data name="AddAnEmptyTrack" xml:space="preserve">
+    <value>Boş iz ekle</value>
+  </data>
+  <data name="TakeTimingFromTheSource" xml:space="preserve">
+    <value>Zamanlamayı kaynaktan al</value>
+  </data>
+  <data name="TakeTimingTip" xml:space="preserve">
+    <value>Kaynak izde zamanlamayı düzelttiyseniz, bu izin satırlarına aynı başlangıç/bitiş zamanlarını kopyalar (metin değişmez)</value>
+  </data>
+  <data name="DeleteEllipsis" xml:space="preserve">
+    <value>Sil…</value>
+  </data>
+  <data name="TracksHelp" xml:space="preserve">
+    <value>Sıra, dışa aktarmada izlerin sırasıdır. Ad ve dili listede düzenleyebilirsiniz.</value>
+  </data>
+  <data name="LanguageCodeTip" xml:space="preserve">
+    <value>Dil kodu: tr, en, de…</value>
+  </data>
+  <data name="TranscribeWindowTitle" xml:space="preserve">
+    <value>Transkribe Et</value>
+  </data>
+  <data name="TranscribeInfo" xml:space="preserve">
+    <value>Konuşma kelime zamanlarıyla tanınır ve okunur satırlara bölünür; sonuç yeni bir “Kaynak” izi olur.</value>
+  </data>
+  <data name="TellSpeakersApart" xml:space="preserve">
+    <value>Konuşmacıları ayır</value>
+  </data>
+  <data name="NumberOfSpeakers" xml:space="preserve">
+    <value>Kişi sayısı</value>
+  </data>
+  <data name="UseCachedResult" xml:space="preserve">
+    <value>Projedeki önceki sonucu kullan (ücretsiz, anında)</value>
+  </data>
+  <data name="TranslateInfo" xml:space="preserve">
+    <value>Seçilen iz yeni bir iz olarak çevrilir; zamanlama birebir kopyalanır, kaynak iz değişmez. Düzenlediğin metin esas alınır.</value>
+  </data>
+  <data name="SourceTrack" xml:space="preserve">
+    <value>Kaynak iz</value>
+  </data>
+  <data name="TargetLanguages" xml:space="preserve">
+    <value>Hedef diller</value>
+  </data>
+  <data name="NoTargetLanguage" xml:space="preserve">
+    <value>En az bir hedef dil seçin (kaynak izin kendi dili seçilemez).</value>
+  </data>
+  <data name="KoreanInfo" xml:space="preserve">
+    <value>Korece: kibar konuşma dili (해요체), isimler Hangul ile; satır başına 16 karakter ve saniyede en fazla 12 karakter kuralı uygulanır. Videoya gömmek için Hangul içeren bir font gerekir.</value>
+  </data>
+  <data name="RefreshContextForTranslation" xml:space="preserve">
+    <value>Önce videonun bağlamını çıkar (özet, ton, konuşmacılar → tutarlı terimler ve zamirler)</value>
+  </data>
+  <data name="ReviewPassForTranslation" xml:space="preserve">
+    <value>İkinci geçişte gözden geçir (daha doğal ve tutarlı, maliyet ~2 kat)</value>
+  </data>
+  <data name="DiagnosticsFileName" xml:space="preserve">
+    <value>LingoCue-tanilama-{0:yyyyMMdd-HHmm}.zip</value>
+  </data>
+  <data name="Installation" xml:space="preserve">
+    <value>Kurulum</value>
+  </data>
+  <data name="InstalledWithSetup" xml:space="preserve">
+    <value>Setup.exe (kendini günceller)</value>
+  </data>
+  <data name="InstalledOtherwise" xml:space="preserve">
+    <value>taşınabilir / macOS / geliştirme</value>
+  </data>
+  <data name="OperatingSystem" xml:space="preserve">
+    <value>İşletim sistemi</value>
+  </data>
+  <data name="Runtime" xml:space="preserve">
+    <value>Çalışma zamanı</value>
+  </data>
+  <data name="LanguageAndRegion" xml:space="preserve">
+    <value>Dil/bölge</value>
+  </data>
+  <data name="Hardware" xml:space="preserve">
+    <value>Donanım</value>
+  </data>
+  <data name="SystemMemory" xml:space="preserve">
+    <value>Sistem belleği</value>
+  </data>
+  <data name="Best" xml:space="preserve">
+    <value>en iyi</value>
+  </data>
+  <data name="Fast" xml:space="preserve">
+    <value>hızlı</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>otomatik</value>
+  </data>
+  <data name="LanguageModelProvider" xml:space="preserve">
+    <value>Dil modeli sağlayıcısı</value>
+  </data>
+  <data name="FreeTier" xml:space="preserve">
+    <value>Ücretsiz katman</value>
+  </data>
+  <data name="On" xml:space="preserve">
+    <value>açık</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>kapalı</value>
+  </data>
+  <data name="UpdateCheck" xml:space="preserve">
+    <value>Güncelleme denetimi</value>
+  </data>
+  <data name="FFmpegVersion" xml:space="preserve">
+    <value>FFmpeg sürümü</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>bulunamadı</value>
+  </data>
+  <data name="ModelFolder" xml:space="preserve">
+    <value>Model klasörü</value>
+  </data>
+  <data name="DownloadedModels" xml:space="preserve">
+    <value>İndirilmiş modeller</value>
+  </data>
+  <data name="AddSubtitleQuestion" xml:space="preserve">
+    <value>"{0}" nasıl eklensin? "{1}" izinde {2} satır var.</value>
+  </data>
+  <data name="AddAsANewTrack" xml:space="preserve">
+    <value>Yeni iz olarak ekle</value>
+  </data>
+  <data name="ReplaceTheCurrentTrack" xml:space="preserve">
+    <value>Mevcut izi değiştir</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>Kaydedilmemiş değişiklikler</value>
+  </data>
+  <data name="SaveChangesQuestion" xml:space="preserve">
+    <value>"{0}" üzerinde kaydedilmemiş değişiklikler var. Kaydetmek ister misiniz?</value>
+  </data>
+  <data name="DontSave" xml:space="preserve">
+    <value>Kaydetme</value>
+  </data>
+  <data name="VideoOrAudio" xml:space="preserve">
+    <value>Video veya ses</value>
+  </data>
+  <data name="LingoCueProject" xml:space="preserve">
+    <value>LingoCue projesi</value>
+  </data>
+  <data name="SubtitlesSRTVTTASS" xml:space="preserve">
+    <value>Altyazı (SRT, VTT, ASS)</value>
+  </data>
+  <data name="LingoCueStyleTemplateJSON" xml:space="preserve">
+    <value>LingoCue stil şablonu (JSON)</value>
+  </data>
+  <data name="FontTTFOTF" xml:space="preserve">
+    <value>Font (TTF, OTF)</value>
+  </data>
+  <data name="ImportAStyleTemplate" xml:space="preserve">
+    <value>Stil şablonu içe aktar</value>
+  </data>
+  <data name="ExportTheStyleTemplate" xml:space="preserve">
+    <value>Stil şablonunu dışa aktar</value>
+  </data>
+  <data name="AddAFontFile" xml:space="preserve">
+    <value>Font dosyası ekle</value>
+  </data>
+  <data name="MatroskaVideoMKV" xml:space="preserve">
+    <value>Matroska video (MKV)</value>
+  </data>
+  <data name="ExportTheVideo" xml:space="preserve">
+    <value>Videoyu dışa aktar</value>
+  </data>
+  <data name="SaveTheProject" xml:space="preserve">
+    <value>Projeyi kaydet</value>
+  </data>
+  <data name="ExportTheSubtitles" xml:space="preserve">
+    <value>Altyazıyı dışa aktar</value>
+  </data>
+  <data name="MacOSKeychain" xml:space="preserve">
+    <value>macOS Anahtar Zinciri (Keychain)</value>
+  </data>
+  <data name="WindowsCredentialManager" xml:space="preserve">
+    <value>Windows Kimlik Bilgisi Yöneticisi</value>
+  </data>
+  <data name="KeyFromEnvironment" xml:space="preserve">
+    <value>GEMINI_API_KEY ortam değişkeni kullanılıyor (kayıtlı anahtarı geçersiz kılar).</value>
+  </data>
+  <data name="AKeyIsSaved" xml:space="preserve">
+    <value>Kayıtlı bir anahtar var.</value>
+  </data>
+  <data name="NoKeyEntered" xml:space="preserve">
+    <value>Anahtar girilmemiş.</value>
+  </data>
+  <data name="KeySavedIn" xml:space="preserve">
+    <value>Anahtar {0} içine kaydedildi.</value>
+  </data>
+  <data name="KeyNotSaved" xml:space="preserve">
+    <value>Kaydedilemedi: {0}</value>
+  </data>
+  <data name="KeyDeleted" xml:space="preserve">
+    <value>Kayıtlı anahtar silindi.</value>
+  </data>
+  <data name="KeyNotDeleted" xml:space="preserve">
+    <value>Silinemedi: {0}</value>
+  </data>
+  <data name="FindingTheModel" xml:space="preserve">
+    <value>Model belirleniyor…</value>
+  </data>
+  <data name="ModelListFailed" xml:space="preserve">
+    <value>Model listesi alınamadı: {0}</value>
+  </data>
+  <data name="PriceWithPaidKey" xml:space="preserve">
+    <value>~{0} $ (ücretli anahtarla)</value>
+  </data>
+  <data name="PriceUnknown" xml:space="preserve">
+    <value>fiyat bilinmiyor</value>
+  </data>
+  <data name="FreeTierPrice" xml:space="preserve">
+    <value> · ücretsiz katmanda 0 $ (sınırlı hız)</value>
+  </data>
+  <data name="NoFreeTier" xml:space="preserve">
+    <value> · bu modelin ücretsiz katmanı yok</value>
+  </data>
+  <data name="CorrectionEstimate" xml:space="preserve">
+    <value>Model: {0} · tahmini {1:N0} giriş + {2:N0} çıkış token · {3}{4}</value>
+  </data>
+  <data name="LineNotProcessed" xml:space="preserve">
+    <value>Yapay zekâ bu satırı işleyemedi; orijinal metin bırakıldı.</value>
+  </data>
+  <data name="DoubtfulLine" xml:space="preserve">
+    <value>Ses tanıma bu satırdan emin değil (ya da sessizlikten uydurmuş olabilir); dinleyip kontrol edin.</value>
+  </data>
+  <data name="LineChangedALot" xml:space="preserve">
+    <value>Çok değişti, kontrol edin.</value>
+  </data>
+  <data name="LineChanged" xml:space="preserve">
+    <value>Yapay zekâ ya da siz değiştirdiniz.</value>
+  </data>
+  <data name="CueReadingSpeedError" xml:space="preserve">
+    <value>Okuma hızı çok yüksek ({0} &gt; {1} CPS)</value>
+  </data>
+  <data name="CueReadingSpeedWarning" xml:space="preserve">
+    <value>Okuma hızı yüksek ({0} &gt; {1} CPS)</value>
+  </data>
+  <data name="GeminiCloud" xml:space="preserve">
+    <value>Gemini (bulut)</value>
+  </data>
+  <data name="LocalModelEstimate" xml:space="preserve">
+    <value>Yerel model: {0} · ücretsiz, içerik bilgisayardan çıkmaz · süre bilgisayarın ve ekran kartının hızına bağlı (ilk istekte model yüklenir).</value>
+  </data>
+  <data name="MixedTrackDetails" xml:space="preserve">
+    <value>{0} · karışık ({1}) · {2} satır</value>
+  </data>
+  <data name="TrackWithLanguageDetails" xml:space="preserve">
+    <value>{0} · {1} · {2} satır</value>
+  </data>
+  <data name="FormatSrt" xml:space="preserve">
+    <value>SRT — Premiere Pro, YouTube, çoğu oynatıcı</value>
+  </data>
+  <data name="FormatVtt" xml:space="preserve">
+    <value>WebVTT — web oynatıcılar</value>
+  </data>
+  <data name="FormatAss" xml:space="preserve">
+    <value>ASS — stil, karaoke ve iki dilli düzen dahil</value>
+  </data>
+  <data name="EncoderX264" xml:space="preserve">
+    <value>İşlemci (x264) — en iyi kalite/boyut, her yerde çalışır</value>
+  </data>
+  <data name="EncoderNvenc" xml:space="preserve">
+    <value>NVIDIA ekran kartı (NVENC) — çok daha hızlı, dosya biraz büyük</value>
+  </data>
+  <data name="EncoderAmf" xml:space="preserve">
+    <value>AMD ekran kartı (AMF) — çok daha hızlı, dosya biraz büyük</value>
+  </data>
+  <data name="EncoderQuickSync" xml:space="preserve">
+    <value>Intel grafik (Quick Sync) — hızlı, dosya biraz büyük</value>
+  </data>
+  <data name="EncoderVideoToolbox" xml:space="preserve">
+    <value>Apple donanımı (VideoToolbox) — çok daha hızlı, dosya biraz büyük</value>
+  </data>
+  <data name="ExportFontMissing" xml:space="preserve">
+    <value>"{0}" fontu bu bilgisayarda yok; videoda başka bir font kullanılır. Stil panelinden font dosyasını projeye ekleyin.</value>
+  </data>
+  <data name="ExportFontLacksLetters" xml:space="preserve">
+    <value>"{0}" fontunda bazı Türkçe harfler yok; o harfler başka fontla çizilir.</value>
+  </data>
+  <data name="BilingualModeAdds" xml:space="preserve">
+    <value>İki dilli mod açık: "{0}" alta eklenir.</value>
+  </data>
+  <data name="CodecQuickTimeAnimation" xml:space="preserve">
+    <value>QuickTime Animation — kayıpsız, çok küçük dosya</value>
+  </data>
+  <data name="CodecProRes4444" xml:space="preserve">
+    <value>Apple ProRes 4444 — en geniş uyum, büyük dosya</value>
+  </data>
+  <data name="FormatH264" xml:space="preserve">
+    <value>H.264 · MP4 — paylaşım (YouTube, sosyal medya), 8 bit</value>
+  </data>
+  <data name="FormatHevc" xml:space="preserve">
+    <value>HEVC 10 bit · MP4 — yüksek kalite, 4K ve 10 bit kaynaklar için</value>
+  </data>
+  <data name="FormatProRes" xml:space="preserve">
+    <value>ProRes 422 HQ · MOV — kurgu için ana kopya (4K'da dakikası ~2,6 GB)</value>
+  </data>
+  <data name="HevcNeedsProcessor" xml:space="preserve">
+    <value>Seçili donanım HEVC 10 bit kodlayamıyor; işlemci (x265) kullanılacak. Daha yavaştır (4K'da gerçek sürenin ~2 katı).</value>
+  </data>
+  <data name="HevcOnProcessor" xml:space="preserve">
+    <value>İşlemciyle x265 kullanılır: en iyi kalite/boyut ama yavaş (4K'da gerçek sürenin ~2 katı).</value>
+  </data>
+  <data name="ProResInfo" xml:space="preserve">
+    <value>ProRes işlemciyle kodlanır ve kalite ayarı yoktur. Görüntü yine de bir kez yeniden kodlanır; hiç kayıp istemiyorsanız "Altyazı katmanı"nı kullanın.</value>
+  </data>
+  <data name="QualityVeryHigh" xml:space="preserve">
+    <value>Çok yüksek kalite (büyük dosya)</value>
+  </data>
+  <data name="QualityHigh" xml:space="preserve">
+    <value>Yüksek kalite (önerilen)</value>
+  </data>
+  <data name="QualityBalanced" xml:space="preserve">
+    <value>Dengeli</value>
+  </data>
+  <data name="QualitySmallFile" xml:space="preserve">
+    <value>Küçük dosya</value>
+  </data>
+  <data name="SaveEllipsis" xml:space="preserve">
+    <value>Kaydet…</value>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Kuyruğa ekle…</value>
+  </data>
+  <data name="NewTerm" xml:space="preserve">
+    <value>yeni terim</value>
+  </data>
+  <data name="CommandBoxTip" xml:space="preserve">
+    <value>Komut, ayar, iz ya da satır ara ({0})</value>
+  </data>
+  <data name="Command" xml:space="preserve">
+    <value>Komut</value>
+  </data>
+  <data name="TranscribeEllipsis" xml:space="preserve">
+    <value>Transkribe et…</value>
+  </data>
+  <data name="KeywordsTranscribe" xml:space="preserve">
+    <value>yazıya dök konuşma tanı altyazı oluştur whisper</value>
+  </data>
+  <data name="CorrectEllipsis" xml:space="preserve">
+    <value>Düzelt…</value>
+  </data>
+  <data name="KeywordsCorrect" xml:space="preserve">
+    <value>yapay zeka yazım hataları ai</value>
+  </data>
+  <data name="TranslateEllipsis" xml:space="preserve">
+    <value>Çevir…</value>
+  </data>
+  <data name="KeywordsTranslate" xml:space="preserve">
+    <value>çeviri tercüme dil ingilizce türkçe korece translate</value>
+  </data>
+  <data name="KeywordsExport" xml:space="preserve">
+    <value>srt vtt ass mp4 video göm export kaydet</value>
+  </data>
+  <data name="OpenVideoOrAudioEllipsis" xml:space="preserve">
+    <value>Video veya ses aç…</value>
+  </data>
+  <data name="KeywordsOpenVideo" xml:space="preserve">
+    <value>dosya mp4 mov wav mp3 open</value>
+  </data>
+  <data name="OpenProjectEllipsis" xml:space="preserve">
+    <value>Proje aç…</value>
+  </data>
+  <data name="KeywordsOpenProject" xml:space="preserve">
+    <value>dosya lingocue open</value>
+  </data>
+  <data name="KeywordsTrack" xml:space="preserve">
+    <value>iz altyazı {0} {1}</value>
+  </data>
+  <data name="KeywordsSave" xml:space="preserve">
+    <value>proje save</value>
+  </data>
+  <data name="SaveAs" xml:space="preserve">
+    <value>Farklı kaydet…</value>
+  </data>
+  <data name="KeywordsSaveAs" xml:space="preserve">
+    <value>proje save as</value>
+  </data>
+  <data name="ImportSubtitlesEllipsis" xml:space="preserve">
+    <value>Altyazı içe aktar…</value>
+  </data>
+  <data name="KeywordsImport" xml:space="preserve">
+    <value>srt vtt ass import</value>
+  </data>
+  <data name="KeywordsRedo" xml:space="preserve">
+    <value>ileri al redo</value>
+  </data>
+  <data name="FindAndReplace" xml:space="preserve">
+    <value>Bul ve değiştir…</value>
+  </data>
+  <data name="KeywordsFind" xml:space="preserve">
+    <value>ara metin find replace</value>
+  </data>
+  <data name="NewLine" xml:space="preserve">
+    <value>Yeni satır</value>
+  </data>
+  <data name="KeywordsNewLine" xml:space="preserve">
+    <value>ekle altyazı</value>
+  </data>
+  <data name="SplitLine" xml:space="preserve">
+    <value>Satırı böl</value>
+  </data>
+  <data name="KeywordsSplit" xml:space="preserve">
+    <value>ayır split</value>
+  </data>
+  <data name="MergeWithNext" xml:space="preserve">
+    <value>Sonrakiyle birleştir</value>
+  </data>
+  <data name="KeywordsMerge" xml:space="preserve">
+    <value>satır merge</value>
+  </data>
+  <data name="KeywordsOverlaps" xml:space="preserve">
+    <value>kontrol üst üste binen satırlar</value>
+  </data>
+  <data name="KeywordsReadingSpeed" xml:space="preserve">
+    <value>kontrol hızlı okunan satırlar süre</value>
+  </data>
+  <data name="RetryFailedLines" xml:space="preserve">
+    <value>Başarısız satırları yeniden dene</value>
+  </data>
+  <data name="KeywordsRetry" xml:space="preserve">
+    <value>çeviri düzeltme hata</value>
+  </data>
+  <data name="KeywordsTracks" xml:space="preserve">
+    <value>iz yönet sil çoğalt ad</value>
+  </data>
+  <data name="GlossaryAndContextEllipsis" xml:space="preserve">
+    <value>Sözlük ve bağlam…</value>
+  </data>
+  <data name="KeywordsGlossary" xml:space="preserve">
+    <value>terim glossary</value>
+  </data>
+  <data name="ChecksTab" xml:space="preserve">
+    <value>Kontrol sekmesi</value>
+  </data>
+  <data name="Go" xml:space="preserve">
+    <value>Git</value>
+  </data>
+  <data name="KeywordsChecks" xml:space="preserve">
+    <value>hata uyarı kalite okuma hızı</value>
+  </data>
+  <data name="KeywordsStyle" xml:space="preserve">
+    <value>stil görünüm </value>
+  </data>
+  <data name="PreferencesEllipsis" xml:space="preserve">
+    <value>Tercihler…</value>
+  </data>
+  <data name="KeywordsPreferences" xml:space="preserve">
+    <value>ayarlar api anahtarı gemini ollama model settings</value>
+  </data>
+  <data name="ThemeSystem" xml:space="preserve">
+    <value>Tema: Sistem</value>
+  </data>
+  <data name="KeywordsTheme" xml:space="preserve">
+    <value>görünüm</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>Tema: Açık</value>
+  </data>
+  <data name="KeywordsThemeLight" xml:space="preserve">
+    <value>görünüm aydınlık light</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>Tema: Koyu</value>
+  </data>
+  <data name="KeywordsThemeDark" xml:space="preserve">
+    <value>görünüm karanlık gece dark</value>
+  </data>
+  <data name="UserGuide" xml:space="preserve">
+    <value>Kullanım kılavuzu</value>
+  </data>
+  <data name="KeywordsGuide" xml:space="preserve">
+    <value>yardım help</value>
+  </data>
+  <data name="KeyboardShortcutsEllipsis" xml:space="preserve">
+    <value>Klavye kısayolları…</value>
+  </data>
+  <data name="KeywordsShortcuts" xml:space="preserve">
+    <value>yardım tuş</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Güncellemeleri denetle</value>
+  </data>
+  <data name="KeywordsUpdates" xml:space="preserve">
+    <value>sürüm yeni update</value>
+  </data>
+  <data name="CreateADiagnosticsPackageEllipsis" xml:space="preserve">
+    <value>Tanılama paketi oluştur…</value>
+  </data>
+  <data name="KeywordsDiagnostics" xml:space="preserve">
+    <value>yardım hata log</value>
+  </data>
+  <data name="OpenTheLogFolder" xml:space="preserve">
+    <value>Log klasörünü aç</value>
+  </data>
+  <data name="KeywordsLogs" xml:space="preserve">
+    <value>yardım hata</value>
+  </data>
+  <data name="ReportABugGitHub" xml:space="preserve">
+    <value>Hata bildir (GitHub)</value>
+  </data>
+  <data name="KeywordsBug" xml:space="preserve">
+    <value>yardım sorun issue</value>
+  </data>
+  <data name="KeywordsAbout" xml:space="preserve">
+    <value>sürüm lisans version</value>
+  </data>
+  <data name="RecentFile" xml:space="preserve">
+    <value>Son dosya</value>
+  </data>
+  <data name="KeywordsRecentFile" xml:space="preserve">
+    <value>aç </value>
+  </data>
+  <data name="Templates" xml:space="preserve">
+    <value>Şablonlar</value>
+  </data>
+  <data name="KeywordsTemplates" xml:space="preserve">
+    <value>hazır youtube netflix shorts</value>
+  </data>
+  <data name="KeywordsSize" xml:space="preserve">
+    <value>yazı büyüklüğü punto font size</value>
+  </data>
+  <data name="KeywordsFont" xml:space="preserve">
+    <value>yazı tipi</value>
+  </data>
+  <data name="KeywordsLetterSpacing" xml:space="preserve">
+    <value>yazı</value>
+  </data>
+  <data name="KeywordsTextColor" xml:space="preserve">
+    <value>renk color</value>
+  </data>
+  <data name="KeywordsOutlineWidth" xml:space="preserve">
+    <value>kenarlık dış çizgi outline</value>
+  </data>
+  <data name="KeywordsOutlineColor" xml:space="preserve">
+    <value>kenarlık renk outline</value>
+  </data>
+  <data name="BackgroundBox" xml:space="preserve">
+    <value>Arka plan kutusu</value>
+  </data>
+  <data name="KeywordsBox" xml:space="preserve">
+    <value>zemin şerit bant background</value>
+  </data>
+  <data name="KeywordsOpacity" xml:space="preserve">
+    <value>kutu saydamlık</value>
+  </data>
+  <data name="KeywordsCornerRadius" xml:space="preserve">
+    <value>kutu</value>
+  </data>
+  <data name="KeywordsAlignment" xml:space="preserve">
+    <value>konum üst alt orta sol sağ</value>
+  </data>
+  <data name="KeywordsMargin" xml:space="preserve">
+    <value>konum kenar yükseklik</value>
+  </data>
+  <data name="SafeAreaGuides" xml:space="preserve">
+    <value>Güvenli alan kılavuzları</value>
+  </data>
+  <data name="KeywordsSafeArea" xml:space="preserve">
+    <value>konum</value>
+  </data>
+  <data name="KeywordsFade" xml:space="preserve">
+    <value>efekt fade solma</value>
+  </data>
+  <data name="Karaoke" xml:space="preserve">
+    <value>Karaoke</value>
+  </data>
+  <data name="KeywordsKaraoke" xml:space="preserve">
+    <value>kelime kelime vurgulama shorts</value>
+  </data>
+  <data name="KeywordsBilingual" xml:space="preserve">
+    <value>ikinci iz çift dil</value>
+  </data>
+  <data name="KeywordsPlan" xml:space="preserve">
+    <value>plan karışık dil</value>
+  </data>
+  <data name="LineAtTime" xml:space="preserve">
+    <value>Satır {0} · {1:m\:ss}</value>
+  </data>
+  <data name="SampleSubtitle" xml:space="preserve">
+    <value>Örnek altyazı satırı
+ikinci satır</value>
+  </data>
+  <data name="UntitledProject" xml:space="preserve">
+    <value>Adsız proje</value>
+  </data>
+  <data name="ReadyToBegin" xml:space="preserve">
+    <value>Hazır. Başlamak için bir video ya da proje açın veya sürükleyip bırakın.</value>
+  </data>
+  <data name="AudioOnlyTile" xml:space="preserve">
+    <value>Yalnızca ses</value>
+  </data>
+  <data name="Canceling" xml:space="preserve">
+    <value>İptal ediliyor…</value>
+  </data>
+  <data name="NoAudioOrVideo" xml:space="preserve">
+    <value>Bu dosyada ses ya da video akışı yok.</value>
+  </data>
+  <data name="FfmpegNotFoundTitle" xml:space="preserve">
+    <value>FFmpeg bulunamadı</value>
+  </data>
+  <data name="VideoNotOpened" xml:space="preserve">
+    <value>Video açılamadı: {0}</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Hazır</value>
+  </data>
+  <data name="AudioTrackCount" xml:space="preserve">
+    <value>{0} ses izi</value>
+  </data>
+  <data name="NoAudio" xml:space="preserve">
+    <value>ses yok</value>
+  </data>
+  <data name="AudioFileStatus" xml:space="preserve">
+    <value>{0} · yalnızca ses · {1} · {2}</value>
+  </data>
+  <data name="FfmpegLacksLibass" xml:space="preserve">
+    <value>Kullanılan FFmpeg altyazıyı videoya gömemiyor (libass yok). LingoCue'yu yeniden kurmak bunu düzeltir; ayarlarınız ve projeleriniz silinmez.</value>
+  </data>
+  <data name="FfmpegMissingHelp" xml:space="preserve">
+    <value>FFmpeg bulunamadı: uygulamanın bir dosyası eksik. LingoCue'yu yeniden kurun; ayarlarınız ve projeleriniz silinmez.</value>
+  </data>
+  <data name="ProjectNotSaved" xml:space="preserve">
+    <value>Proje kaydedilemedi: {0}</value>
+  </data>
+  <data name="SavedAs" xml:space="preserve">
+    <value>Kaydedildi: {0}</value>
+  </data>
+  <data name="NotExported" xml:space="preserve">
+    <value>Dışa aktarılamadı: {0}</value>
+  </data>
+  <data name="SubtitleFilesFolder" xml:space="preserve">
+    <value>Altyazı dosyalarının klasörü</value>
+  </data>
+  <data name="ExportedOne" xml:space="preserve">
+    <value>Dışa aktarıldı ({0}): {1}</value>
+  </data>
+  <data name="ExportedFiles" xml:space="preserve">
+    <value>{0} altyazı dosyası dışa aktarıldı ({1}): {2}</value>
+  </data>
+  <data name="FileSuffixOverlay" xml:space="preserve">
+    <value>altyazi-katmani</value>
+  </data>
+  <data name="FileSuffixBurnIn" xml:space="preserve">
+    <value>altyazili</value>
+  </data>
+  <data name="FileSuffixSoftSubtitles" xml:space="preserve">
+    <value>altyazi-izli</value>
+  </data>
+  <data name="AddedToQueue" xml:space="preserve">
+    <value>Kuyruğa eklendi: {0} — ilerlemeyi sağ alttaki İşler'den izleyebilirsiniz.</value>
+  </data>
+  <data name="ExportRunningTitle" xml:space="preserve">
+    <value>Dışa aktarma sürüyor</value>
+  </data>
+  <data name="ExportsRunning" xml:space="preserve">
+    <value>{0} dışa aktarma işi bitmedi. Kapatırsanız iptal edilecek.</value>
+  </data>
+  <data name="CancelAndClose" xml:space="preserve">
+    <value>İptal et ve kapat</value>
+  </data>
+  <data name="DiagnosticsReady" xml:space="preserve">
+    <value>Tanılama paketi hazır</value>
+  </data>
+  <data name="DiagnosticsSaved" xml:space="preserve">
+    <value>{0} masaüstüne kaydedildi. İçinde özet, son log'lar ve ayarlar var. Ev klasörünüzün yolu gizlendi; son açılan dosyalar ve API anahtarları pakette yok. Log'larda açtığınız video ve proje dosyalarının adları görünebilir; paylaşmadan önce zip'in içine bakabilirsiniz. Hiçbir şey otomatik gönderilmez.</value>
+  </data>
+  <data name="DiagnosticsFailed" xml:space="preserve">
+    <value>Tanılama paketi oluşturulamadı</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Beklenmeyen bir hata oluştu</value>
+  </data>
+  <data name="UnexpectedErrorHelp" xml:space="preserve">
+    <value>{0}
+
+Çalışmanızı kaydetmeniz önerilir. Bir tanılama paketi oluşturup hata bildirimine ekleyebilirsiniz.</value>
+  </data>
+  <data name="CreateADiagnosticsPackage" xml:space="preserve">
+    <value>Tanılama paketi oluştur</value>
+  </data>
+  <data name="Undone" xml:space="preserve">
+    <value>Geri alındı.</value>
+  </data>
+  <data name="Redone" xml:space="preserve">
+    <value>Yinelendi.</value>
+  </data>
+  <data name="UnsupportedFile" xml:space="preserve">
+    <value>Desteklenmeyen dosya türü: {0}. Video ({1}), ses ({2}), altyazı ({3}) veya {4} projesi açılabilir.</value>
+  </data>
+  <data name="OpeningFile" xml:space="preserve">
+    <value>Açılıyor: {0}</value>
+  </data>
+  <data name="OpeningTheProject" xml:space="preserve">
+    <value>Proje açılıyor: {0}</value>
+  </data>
+  <data name="ProjectNotOpened" xml:space="preserve">
+    <value>Proje açılamadı: {0}</value>
+  </data>
+  <data name="ProjectVideoMissing" xml:space="preserve">
+    <value>Projenin videosu bulunamadı: {0}. Video Aç ile yeni konumunu seçebilirsiniz.</value>
+  </data>
+  <data name="ProjectOpened" xml:space="preserve">
+    <value>{0} açıldı · {1}</value>
+  </data>
+  <data name="SubtitlesNotRead" xml:space="preserve">
+    <value>Altyazı okunamadı: {0}</value>
+  </data>
+  <data name="ImportWarnings" xml:space="preserve">
+    <value> · {0} uyarı (log'a bakın)</value>
+  </data>
+  <data name="SubtitleImported" xml:space="preserve">
+    <value>{0} içe aktarıldı ({1}, {2}) · {3}{4}</value>
+  </data>
+  <data name="RecentFileMissing" xml:space="preserve">
+    <value>Dosya bulunamadı, listeden çıkarıldı: {0}</value>
+  </data>
+  <data name="GlossaryUpdated" xml:space="preserve">
+    <value>Sözlük güncellendi: {0} terim.</value>
+  </data>
+  <data name="FailedLines" xml:space="preserve">
+    <value>{0} başarısız satır</value>
+  </data>
+  <data name="LinesCompleted" xml:space="preserve">
+    <value>{0} satır tamamlandı.</value>
+  </data>
+  <data name="LinesPartlyCompleted" xml:space="preserve">
+    <value>{0} satır tamamlandı, {1} satır yine yanıt alamadı; biraz sonra tekrar deneyin.</value>
+  </data>
+  <data name="Correcting" xml:space="preserve">
+    <value>Düzeltiliyor</value>
+  </data>
+  <data name="Translating" xml:space="preserve">
+    <value>Çevriliyor</value>
+  </data>
+  <data name="PassCanceled" xml:space="preserve">
+    <value>{0} iptal edildi; mevcut izler değişmedi.</value>
+  </data>
+  <data name="PassFailedBecause" xml:space="preserve">
+    <value>{0} başarısız: {1}</value>
+  </data>
+  <data name="PassFailed" xml:space="preserve">
+    <value>{0} başarısız</value>
+  </data>
+  <data name="PassCost" xml:space="preserve">
+    <value> · ücretli anahtarla ~{0:0.000} $</value>
+  </data>
+  <data name="PassCachedTokens" xml:space="preserve">
+    <value> · {0:N0} token önbellekten</value>
+  </data>
+  <data name="CacheSaving" xml:space="preserve">
+    <value> (~{0:0.000} $ tasarruf)</value>
+  </data>
+  <data name="PassSuggestions" xml:space="preserve">
+    <value> · sözlüğe {0} öneri eklendi</value>
+  </data>
+  <data name="CorrectionCounts" xml:space="preserve">
+    <value>{0} değişti, {1} kontrol bekliyor, {2} başarısız</value>
+  </data>
+  <data name="TranslationCounts" xml:space="preserve">
+    <value>{0} satır çevrildi, {1} kontrol bekliyor, {2} başarısız</value>
+  </data>
+  <data name="PassFinished" xml:space="preserve">
+    <value>{0} bitti ({1}): {2} · {3:N0}+{4:N0} token{5}{6}</value>
+  </data>
+  <data name="LinesNotProcessed" xml:space="preserve">
+    <value>{0} satır işlenemedi (✕) ve kaynak metniyle bırakıldı. Altyazı → Başarısız satırları yeniden dene ile yalnızca bu satırları tekrar gönderebilirsiniz</value>
+  </data>
+  <data name="FreeKeyHint" xml:space="preserve">
+    <value>; ücretsiz anahtar kullanıyorsanız Tercihler'de "Ücretsiz katman"ı açın.</value>
+  </data>
+  <data name="PlanRunLabel" xml:space="preserve">
+    <value>plan: {0} · {1} satır{2}</value>
+  </data>
+  <data name="PlanTranslated" xml:space="preserve">
+    <value>Plan için {0} satır çevrildi.</value>
+  </data>
+  <data name="PlanPartlyTranslated" xml:space="preserve">
+    <value>Plan için {0} satır çevrildi, {1} satır yanıt alamadı; tekrar deneyebilirsiniz.</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>Ayarlar kaydedildi.</value>
+  </data>
+  <data name="RecognitionFinished" xml:space="preserve">
+    <value>Tanıma bitti: {0} kelime, {1:mm\:ss} sürdü · {2}</value>
+  </data>
+  <data name="TranscriptionCanceled" xml:space="preserve">
+    <value>Transkripsiyon iptal edildi.</value>
+  </data>
+  <data name="TranscriptionFailedBecause" xml:space="preserve">
+    <value>Transkripsiyon başarısız: {0}</value>
+  </data>
+  <data name="TranscriptionFailed" xml:space="preserve">
+    <value>Transkripsiyon başarısız</value>
+  </data>
+  <data name="LinesCreated" xml:space="preserve">
+    <value> · {0} satır oluşturuldu ({1})</value>
+  </data>
+  <data name="LinesMarkedForReview" xml:space="preserve">
+    <value> · {0} satır kontrol için işaretlendi (!)</value>
+  </data>
+  <data name="Preparing" xml:space="preserve">
+    <value>Hazırlanıyor</value>
+  </data>
+  <data name="DownloadingTheModel" xml:space="preserve">
+    <value>Model indiriliyor</value>
+  </data>
+  <data name="ExtractingTheAudio" xml:space="preserve">
+    <value>Ses ayıklanıyor</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Yükleniyor</value>
+  </data>
+  <data name="RecognizingSpeech" xml:space="preserve">
+    <value>Konuşma tanınıyor</value>
+  </data>
+  <data name="TellingSpeakersApart" xml:space="preserve">
+    <value>Konuşmacılar ayrılıyor</value>
+  </data>
+  <data name="Finishing" xml:space="preserve">
+    <value>Bitiriliyor</value>
+  </data>
+  <data name="UpdateDownloaded" xml:space="preserve">
+    <value>LingoCue {0} indirildi; uygulama yeniden başlatılınca kurulur.</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>LingoCue {0} indiriliyor… %{1}</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>LingoCue {0} çıktı (şu an {1}). Yeni sürümü sürüm sayfasından indirebilirsiniz.</value>
+  </data>
+  <data name="UpToDate" xml:space="preserve">
+    <value>Güncel</value>
+  </data>
+  <data name="UsingLatestVersion" xml:space="preserve">
+    <value>En güncel sürümü kullanıyorsunuz (LingoCue {0}).</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Güncelleme denetlenemedi</value>
+  </data>
+  <data name="GitHubNotReached" xml:space="preserve">
+    <value>GitHub'a ulaşılamadı: {0}</value>
+  </data>
+  <data name="ToolReady" xml:space="preserve">
+    <value>hazır</value>
+  </data>
+  <data name="ToolMissing" xml:space="preserve">
+    <value>eksik — LingoCue'yu yeniden kurun</value>
+  </data>
+  <data name="GeminiKey" xml:space="preserve">
+    <value>Gemini anahtarı</value>
+  </data>
+  <data name="KeySaved" xml:space="preserve">
+    <value>kayıtlı</value>
+  </data>
+  <data name="NoGeminiKey" xml:space="preserve">
+    <value>yok — düzeltme ve çeviri için</value>
+  </data>
+  <data name="ModelDownloadsLater" xml:space="preserve">
+    <value>ilk transkripsiyonda iner (~{0:0.#} GB)</value>
+  </data>
+  <data name="SettingsSuitHardware" xml:space="preserve">
+    <value> · ayarlar bu donanıma uygun</value>
+  </data>
+  <data name="RecommendedWhisperModel" xml:space="preserve">
+    <value> · önerilen Whisper modeli: {0} (Ayarlar → Genel → Önerilen ayarları uygula)</value>
+  </data>
+  <data name="OllamaRunning" xml:space="preserve">
+    <value>çalışıyor · {0} model</value>
+  </data>
+  <data name="OllamaWithoutModel" xml:space="preserve">
+    <value>çalışıyor, model indirilmemiş (ollama pull gemma3:12b)</value>
+  </data>
+  <data name="NoOllama" xml:space="preserve">
+    <value>yok — isteğe bağlı: ücretsiz, çevrimdışı çeviri için</value>
+  </data>
+  <data name="LocalModelOllama" xml:space="preserve">
+    <value>Yerel model (Ollama)</value>
+  </data>
+  <data name="TranscriptionDone" xml:space="preserve">
+    <value>Yazıya dökme bitti: {0} satır.</value>
+  </data>
+  <data name="LinesWithDoubtfulWords" xml:space="preserve">
+    <value> {0} satırda emin olunmayan kelime var.</value>
+  </data>
+  <data name="LinesWithWarnings" xml:space="preserve">
+    <value> {0} satırda hız ya da uzunluk uyarısı var.</value>
+  </data>
+  <data name="ShowWarnings" xml:space="preserve">
+    <value>Uyarıları göster</value>
+  </data>
+  <data name="CorrectNow" xml:space="preserve">
+    <value>Şimdi düzelt…</value>
+  </data>
+  <data name="CorrectionDone" xml:space="preserve">
+    <value>Düzeltme bitti: {0} satır değişti</value>
+  </data>
+  <data name="CorrectionChangedNothing" xml:space="preserve">
+    <value>Düzeltme bitti: değişen satır yok</value>
+  </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>Değişenleri göster</value>
+  </data>
+  <data name="TranslationDone" xml:space="preserve">
+    <value>Çeviri bitti ({0}): {1} satır</value>
+  </data>
+  <data name="ShowLinesToReview" xml:space="preserve">
+    <value>Bekleyenleri göster</value>
+  </data>
+  <data name="ExportFinished" xml:space="preserve">
+    <value>Dışa aktarma bitti: {0}</value>
+  </data>
+  <data name="ShowInFolder" xml:space="preserve">
+    <value>Klasörde göster</value>
+  </data>
+  <data name="AndLinesToReview" xml:space="preserve">
+    <value>, {0} satır kontrolünü bekliyor</value>
+  </data>
+  <data name="AndLinesUnanswered" xml:space="preserve">
+    <value>, {0} satır yanıt alamadı</value>
+  </data>
+  <data name="RetryLines" xml:space="preserve">
+    <value>{0} satırı yeniden dene</value>
+  </data>
+  <data name="NoTrack" xml:space="preserve">
+    <value>Altyazı yok</value>
+  </data>
+  <data name="OverlapsFixed" xml:space="preserve">
+    <value>çakışma giderildi</value>
+  </data>
+  <data name="LinesExtended" xml:space="preserve">
+    <value>satırın süresi uzatıldı</value>
+  </data>
+  <data name="FixApplied" xml:space="preserve">
+    <value>{0} {1} (Ctrl+Z ile geri alınır)</value>
+  </data>
+  <data name="NothingToFix" xml:space="preserve">
+    <value>Değiştirilebilecek satır yok (komşu satırlar yer bırakmıyor)</value>
+  </data>
+  <data name="NoProblems" xml:space="preserve">
+    <value>Sorun yok</value>
+  </data>
+  <data name="ErrorsAndWarnings" xml:space="preserve">
+    <value>{0} hata · {1} uyarı</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Proje</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Queued" xml:space="preserve">
+    <value>Sırada</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>Çalışıyor</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Bitti</value>
+  </data>
+  <data name="Canceled" xml:space="preserve">
+    <value>İptal edildi</value>
+  </data>
+  <data name="ErrorLabel" xml:space="preserve">
+    <value>Hata: </value>
+  </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value> · kalan {0}</value>
+  </data>
+  <data name="JobsWithCount" xml:space="preserve">
+    <value>İşler ({0})</value>
+  </data>
+  <data name="Jobs" xml:space="preserve">
+    <value>İşler</value>
+  </data>
+  <data name="Exported" xml:space="preserve">
+    <value>Dışa aktarıldı: {0}</value>
+  </data>
+  <data name="ExportCanceled" xml:space="preserve">
+    <value>Dışa aktarma iptal edildi: {0}</value>
+  </data>
+  <data name="FfmpegNotFound" xml:space="preserve">
+    <value>FFmpeg bulunamadı.</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>Dışa aktarma başarısız: {0}</value>
+  </data>
+  <data name="AutomaticFlash" xml:space="preserve">
+    <value>Otomatik — en güncel kararlı Flash</value>
+  </data>
+  <data name="AutomaticPro" xml:space="preserve">
+    <value>Otomatik — en güncel Pro (yoksa Flash)</value>
+  </data>
+  <data name="AutomaticBeamSearch" xml:space="preserve">
+    <value>Otomatik — GPU varsa en iyi, yoksa hızlı</value>
+  </data>
+  <data name="BeamSearchBest" xml:space="preserve">
+    <value>En iyi (beam search, 5 aday; yaklaşık 2 kat yavaş)</value>
+  </data>
+  <data name="BeamSearchFast" xml:space="preserve">
+    <value>Hızlı (tek aday)</value>
+  </data>
+  <data name="RecommendedSettingsChosen" xml:space="preserve">
+    <value>Önerilen ayarlar seçildi; kaydetmek için Kaydet'e basın.</value>
+  </data>
+  <data name="AdviceNoLocalModel" xml:space="preserve">
+    <value>yerel dil modeli işlemcide yavaş çalışır; Gemini önerilir</value>
+  </data>
+  <data name="AdviceLocalModel" xml:space="preserve">
+    <value>yerel dil modeli olarak ~{0}B boyutunda (4-bit, ~{1:0.#} GB) bir Ollama modeli</value>
+  </data>
+  <data name="HardwareAdvice" xml:space="preserve">
+    <value>Öneri: Whisper {0}{1}; {2}; yerel modelde istek başına {3} satır, aynı anda {4} istek.</value>
+  </data>
+  <data name="GeminiPrivacyNote" xml:space="preserve">
+    <value>Ücretsiz katmanda Google, gönderilen içeriği ürünlerini geliştirmek için kullanabilir. Kişisel ya da gizli videolar için faturalandırması açık (ücretli) bir anahtar kullanın; ücretli kullanımda içerik bu amaçla kullanılmaz.</value>
+  </data>
+  <data name="ConnectingToOllama" xml:space="preserve">
+    <value>Ollama'ya bağlanılıyor…</value>
+  </data>
+  <data name="OllamaHasNoModel" xml:space="preserve">
+    <value>Ollama çalışıyor ama indirilmiş model yok. Terminalde: ollama pull gemma3:12b (Korece için qwen3:8b de iyi bir seçenek).</value>
+  </data>
+  <data name="OllamaModels" xml:space="preserve">
+    <value>Ollama çalışıyor · {0} model: {1}</value>
+  </data>
+  <data name="OllamaNotReached" xml:space="preserve">
+    <value>Ollama'ya bağlanılamadı: {0}</value>
+  </data>
+  <data name="LoadingModelList" xml:space="preserve">
+    <value>Model listesi alınıyor…</value>
+  </data>
+  <data name="ModelsFound" xml:space="preserve">
+    <value>{0} model bulundu. Otomatik seçimler: {1} / kalite: {2}.</value>
+  </data>
+  <data name="PreviewModel" xml:space="preserve">
+    <value>{0} (önizleme)</value>
+  </data>
+  <data name="KaraokeOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="KaraokeFill" xml:space="preserve">
+    <value>Dolan renk (söylendikçe dolar)</value>
+  </data>
+  <data name="KaraokeActiveWord" xml:space="preserve">
+    <value>Aktif kelime (Shorts tarzı)</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Yok</value>
+  </data>
+  <data name="NoBoxInfo" xml:space="preserve">
+    <value>Yalnızca kontur ve gölge.</value>
+  </data>
+  <data name="BlockBox" xml:space="preserve">
+    <value>Blok kutusu</value>
+  </data>
+  <data name="BlockBoxInfo" xml:space="preserve">
+    <value>Tüm satırların arkasında tek dikdörtgen; yazının konturu kalır.</value>
+  </data>
+  <data name="LineBox" xml:space="preserve">
+    <value>Satır kutusu</value>
+  </data>
+  <data name="LineBoxInfo" xml:space="preserve">
+    <value>Her satırın arkasında ayrı kutu; kontur görünmez.</value>
+  </data>
+  <data name="FullWidthBand" xml:space="preserve">
+    <value>Tam genişlik şerit</value>
+  </data>
+  <data name="BandInfo" xml:space="preserve">
+    <value>Videonun bir ucundan öbür ucuna, yazı yüksekliğinde şerit.</value>
+  </data>
+  <data name="LineBoxHidesOutline" xml:space="preserve">
+    <value>Satır kutusunda yazının konturu çizilmez; kutu konturun yerini alır.</value>
+  </data>
+  <data name="TransparentBoxInfo" xml:space="preserve">
+    <value>Kutu saydamken çerçeve rengi kutunun içinden de görünür; net bir çerçeve için kutuyu opak yapın.</value>
+  </data>
+  <data name="BandCompatibility" xml:space="preserve">
+    <value>Önizleme ve videoya gömme birebir aynıdır. Ayrı altyazı dosyası (ASS/MKV) olarak dışa aktarıldığında libass kullanmayan oynatıcılar bu kutuyu göstermeyebilir.</value>
+  </data>
+  <data name="FontMissing" xml:space="preserve">
+    <value>Bu font bu bilgisayarda yok; önizleme ve video başka bir font kullanır. "Font dosyası ekle" ile projeye ekleyebilirsiniz.</value>
+  </data>
+  <data name="FontLacksTurkish" xml:space="preserve">
+    <value>Bu fontta bazı Türkçe harfler (ğ, ş, ı, İ…) yok; o harfler başka bir fontla çizilir.</value>
+  </data>
+  <data name="FontNotEverywhere" xml:space="preserve">
+    <value>Bu font her bilgisayarda (ör. Mac'te) olmayabilir; projeyi taşıyacaksanız font dosyasını projeye ekleyin.</value>
+  </data>
+  <data name="FontLacksKorean" xml:space="preserve">
+    <value>Bu fontta Korece (Hangul) harfleri yok; Korece satırlar kutu (□) olarak görünebilir. Öneri: {0}.</value>
+  </data>
+  <data name="NoKoreanFont" xml:space="preserve">
+    <value>Bu fontta Korece (Hangul) harfleri yok ve bilgisayarda Korece font bulunamadı. Noto Sans KR'yi indirip "Font dosyası ekle" ile projeye ekleyin.</value>
+  </data>
+  <data name="SaveTheProjectFirst" xml:space="preserve">
+    <value>Önce projeyi kaydedin</value>
+  </data>
+  <data name="SaveProjectFirstHelp" xml:space="preserve">
+    <value>Font dosyaları projenin yanındaki "fonts" klasörüne kopyalanır; bunun için proje bir kez kaydedilmiş olmalı.</value>
+  </data>
+  <data name="FontNotAdded" xml:space="preserve">
+    <value>Font eklenemedi</value>
+  </data>
+  <data name="FontNotReadable" xml:space="preserve">
+    <value>Bu dosya okunabilir bir TrueType/OpenType font değil.</value>
+  </data>
+  <data name="NoWordTimings" xml:space="preserve">
+    <value>Bu izde kelime zamanı yok (ör. çeviri ya da içe aktarılan altyazı); karaoke uygulanmaz.</value>
+  </data>
+  <data name="SomeWordTimings" xml:space="preserve">
+    <value>{0} satırın {1} tanesinde kelime zamanı var; diğerleri düz gösterilir.</value>
+  </data>
+  <data name="BilingualNeedsTrack" xml:space="preserve">
+    <value>İki dilli mod için projede ikinci bir iz gerekir (ör. çeviri ya da içe aktarılan İngilizce altyazı).</value>
+  </data>
+  <data name="SaveAsTemplate" xml:space="preserve">
+    <value>Şablon olarak kaydet</value>
+  </data>
+  <data name="TemplateNamePrompt" xml:space="preserve">
+    <value>Şablon adı (tüm projelerde kullanılabilir):</value>
+  </data>
+  <data name="MyStyle" xml:space="preserve">
+    <value>Benim stilim</value>
+  </data>
+  <data name="TemplateNotSaved" xml:space="preserve">
+    <value>Şablon kaydedilemedi</value>
+  </data>
+  <data name="TemplateNameTaken" xml:space="preserve">
+    <value>"{0}" hazır bir şablonun adı; başka bir ad seçin.</value>
+  </data>
+  <data name="DeleteTemplate" xml:space="preserve">
+    <value>Şablonu sil</value>
+  </data>
+  <data name="DeleteTemplateQuestion" xml:space="preserve">
+    <value>"{0}" şablonu silinecek.</value>
+  </data>
+  <data name="ImportedSuffix" xml:space="preserve">
+    <value> (içe aktarılan)</value>
+  </data>
+  <data name="TemplateNotImported" xml:space="preserve">
+    <value>Şablon içe aktarılamadı</value>
+  </data>
+  <data name="TemplateNotExported" xml:space="preserve">
+    <value>Şablon dışa aktarılamadı</value>
+  </data>
+  <data name="PlanNeedsSourceTrack" xml:space="preserve">
+    <value>Plan, kaynak veya düzeltilmiş izde uygulanır; şu an bir çeviri izi seçili.</value>
+  </data>
+  <data name="PlanHelp" xml:space="preserve">
+    <value>Her konuşma dili için üstte ve altta ne gösterileceğini seçin. Alt satır ikinci dil stilini kullanır. Plan açıkken "İki dilli" ayarı kullanılmaz.</value>
+  </data>
+  <data name="TranslationInto" xml:space="preserve">
+    <value>{0} çeviri</value>
+  </data>
+  <data name="DoNotShow" xml:space="preserve">
+    <value>Gösterme</value>
+  </data>
+  <data name="OriginalSpoken" xml:space="preserve">
+    <value>Orijinal (konuşulan)</value>
+  </data>
+  <data name="PlanMissing" xml:space="preserve">
+    <value>{0} satırlar için {1} çeviri yok ({2} satır).</value>
+  </data>
+  <data name="Turkish" xml:space="preserve">
+    <value>Türkçe</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>İngilizce</value>
+  </data>
+  <data name="Korean" xml:space="preserve">
+    <value>Korece</value>
+  </data>
+  <data name="German" xml:space="preserve">
+    <value>Almanca</value>
+  </data>
+  <data name="French" xml:space="preserve">
+    <value>Fransızca</value>
+  </data>
+  <data name="Spanish" xml:space="preserve">
+    <value>İspanyolca</value>
+  </data>
+  <data name="Arabic" xml:space="preserve">
+    <value>Arapça</value>
+  </data>
+  <data name="Russian" xml:space="preserve">
+    <value>Rusça</value>
+  </data>
+  <data name="Japanese" xml:space="preserve">
+    <value>Japonca</value>
+  </data>
+  <data name="Italian" xml:space="preserve">
+    <value>İtalyanca</value>
+  </data>
+  <data name="TrackSummary" xml:space="preserve">
+    <value>{0} satır · {1} hata · {2} uyarı</value>
+  </data>
+  <data name="SummaryToReview" xml:space="preserve">
+    <value> · {0} kontrol bekliyor</value>
+  </data>
+  <data name="SummaryChangedAndToReview" xml:space="preserve">
+    <value> · {0} değişti · {1} kontrol bekliyor</value>
+  </data>
+  <data name="ToReview" xml:space="preserve">
+    <value>Kontrol bekleyenler</value>
+  </data>
+  <data name="Changed" xml:space="preserve">
+    <value>Değişenler</value>
+  </data>
+  <data name="ShowToReviewTip" xml:space="preserve">
+    <value>Yalnızca kontrol bekleyen ya da çevrilemeyen satırları göster</value>
+  </data>
+  <data name="ShowChangedTip" xml:space="preserve">
+    <value>Yalnızca yapay zekânın değiştirdiği ya da kontrol bekleyen satırları göster</value>
+  </data>
+  <data name="AllLanguages" xml:space="preserve">
+    <value>Tüm diller</value>
+  </data>
+  <data name="NoMatch" xml:space="preserve">
+    <value>Bulunamadı</value>
+  </data>
+  <data name="MatchCount" xml:space="preserve">
+    <value>{0} eşleşme</value>
+  </data>
+  <data name="AllReplaced" xml:space="preserve">
+    <value>Hepsi değiştirildi</value>
+  </data>
+  <data name="ReplacedCount" xml:space="preserve">
+    <value>{0} yerde değiştirildi</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Kaynak</value>
+  </data>
+  <data name="TrackDetailsWithSource" xml:space="preserve">
+    <value>{0} · {1} satır · kaynağı: {2}</value>
+  </data>
+  <data name="TrackDetails" xml:space="preserve">
+    <value>{0} · {1} satır</value>
+  </data>
+  <data name="TrackCreated" xml:space="preserve">
+    <value>"{0}" oluşturuldu.</value>
+  </data>
+  <data name="NewTrack" xml:space="preserve">
+    <value>Yeni iz</value>
+  </data>
+  <data name="EmptyTrackAdded" xml:space="preserve">
+    <value>Boş bir iz eklendi; satırları editörde ekleyebilirsiniz.</value>
+  </data>
+  <data name="DeleteTrackDependents" xml:space="preserve">
+    <value> Bu izden üretilmiş {0} iz kendi kaynağına bağlanmaya devam eder.</value>
+  </data>
+  <data name="DeleteTrack" xml:space="preserve">
+    <value>İzi sil</value>
+  </data>
+  <data name="DeleteTrackQuestion" xml:space="preserve">
+    <value>"{0}" ({1} satır) silinecek. Bu işlem geri alınamaz.{2}</value>
+  </data>
+  <data name="TrackDeleted" xml:space="preserve">
+    <value>"{0}" silindi.</value>
+  </data>
+  <data name="TimingUnmatched" xml:space="preserve">
+    <value>; {0} satırın kaynakta karşılığı yok, değişmedi</value>
+  </data>
+  <data name="TimingTaken" xml:space="preserve">
+    <value>{0} satırın zamanlaması "{1}" izinden alındı{2}.</value>
+  </data>
+  <data name="DetectAutomatically" xml:space="preserve">
+    <value>Otomatik algıla</value>
+  </data>
+  <data name="MixedSeveralLanguages" xml:space="preserve">
+    <value>Karışık (birden çok dil)</value>
+  </data>
+  <data name="ChooseSpokenLanguages" xml:space="preserve">
+    <value>Videoda konuşulan dilleri seçin (en az 2, en çok 3).</value>
+  </data>
+  <data name="MixedLanguageHelp" xml:space="preserve">
+    <value>Her konuşma bölümünün dili seçilen diller arasından algılanır ve satırlar dil etiketi alır. Aynı cümle içindeki dil geçişleri ayrılmaz.</value>
+  </data>
+  <data name="DiarizationHelp" xml:space="preserve">
+    <value>Kimin konuştuğu bu bilgisayarda bulunur (ilk kullanımda ~36 MB indirilir). Kişi sayısını doğru seçmek sonucu belirgin iyileştirir; aynı anda konuşulan satırlar kontrol için işaretlenir.</value>
+  </data>
+  <data name="CloudDiarizationHelp" xml:space="preserve">
+    <value>Konuşmacıları bulut motoru ayırır.</value>
+  </data>
+  <data name="CachedResultInfo" xml:space="preserve">
+    <value>Bu ayarlarla {0} tarihinde yapılmış sonuç projede kayıtlı ({1} kelime). Yeniden tanıma yapmadan kullanılabilir.</value>
+  </data>
+  <data name="ModelInstalled" xml:space="preserve">
+    <value> · Model bilgisayarda yüklü.</value>
+  </data>
+  <data name="ModelToDownload" xml:space="preserve">
+    <value> · İlk kullanımda {0:0.0} GB indirilecek.</value>
+  </data>
+  <data name="TranscriptionCost" xml:space="preserve">
+    <value> · Bu video için tahmini maliyet: ~{0} $.</value>
+  </data>
+  <data name="FellBackToWhisper" xml:space="preserve">
+    <value>{0} Yerel Whisper seçildi; Gemini için {1}</value>
+  </data>
+  <data name="Azerbaijani" xml:space="preserve">
+    <value>Azerbaycan Türkçesi</value>
+  </data>
+  <data name="TranslateSourceInfo" xml:space="preserve">
+    <value>{0} satır · {1} · sözlükte {2} terim</value>
+  </data>
+  <data name="OriginalAsReference" xml:space="preserve">
+    <value> · orijinal konuşma metni referans olarak eklenir</value>
+  </data>
+  <data name="LanguagesPart" xml:space="preserve">
+    <value>{0} dil · </value>
+  </data>
+  <data name="TranslationEstimate" xml:space="preserve">
+    <value>Model: {0} · {1}tahmini {2:N0} giriş + {3:N0} çıkış token · {4}{5}</value>
+  </data>
+  <data name="AppVersion" xml:space="preserve">
+    <value>Sürüm {0}</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="MenuFile" xml:space="preserve">
+    <value>_Dosya</value>
+  </data>
+  <data name="MenuOpenVideo" xml:space="preserve">
+    <value>_Video veya Ses Aç…</value>
+  </data>
+  <data name="MenuOpenProject" xml:space="preserve">
+    <value>_Proje Aç…</value>
+  </data>
+  <data name="MenuRecentFiles" xml:space="preserve">
+    <value>_Son açılanlar</value>
+  </data>
+  <data name="MenuSave" xml:space="preserve">
+    <value>_Kaydet</value>
+  </data>
+  <data name="MenuSaveAs" xml:space="preserve">
+    <value>_Farklı Kaydet…</value>
+  </data>
+  <data name="MenuImport" xml:space="preserve">
+    <value>Altyazı _İçe Aktar…</value>
+  </data>
+  <data name="MenuExport" xml:space="preserve">
+    <value>_Dışa Aktar…</value>
+  </data>
+  <data name="MenuEdit" xml:space="preserve">
+    <value>_Düzen</value>
+  </data>
+  <data name="MenuUndo" xml:space="preserve">
+    <value>_Geri al</value>
+  </data>
+  <data name="MenuRedo" xml:space="preserve">
+    <value>_Yinele</value>
+  </data>
+  <data name="MenuCommandBox" xml:space="preserve">
+    <value>_Ara ya da komut…</value>
+  </data>
+  <data name="MenuFind" xml:space="preserve">
+    <value>_Bul ve değiştir…</value>
+  </data>
+  <data name="MenuSplit" xml:space="preserve">
+    <value>Satırı _böl</value>
+  </data>
+  <data name="MenuMerge" xml:space="preserve">
+    <value>Sonrakiyle _birleştir</value>
+  </data>
+  <data name="MoveLineBack" xml:space="preserve">
+    <value>100 ms geri kaydır</value>
+  </data>
+  <data name="MoveLineForward" xml:space="preserve">
+    <value>100 ms ileri kaydır</value>
+  </data>
+  <data name="MenuSetStart" xml:space="preserve">
+    <value>Başlangıcı oynatma konumuna al   [</value>
+  </data>
+  <data name="MenuSetEnd" xml:space="preserve">
+    <value>Bitişi oynatma konumuna al   ]</value>
+  </data>
+  <data name="MenuSubtitle" xml:space="preserve">
+    <value>_Altyazı</value>
+  </data>
+  <data name="MenuTranscribe" xml:space="preserve">
+    <value>_Transkribe Et…</value>
+  </data>
+  <data name="MenuCorrect" xml:space="preserve">
+    <value>_Düzelt…</value>
+  </data>
+  <data name="MenuTranslate" xml:space="preserve">
+    <value>Çe_vir…</value>
+  </data>
+  <data name="MenuRetry" xml:space="preserve">
+    <value>Başarısız satırları _yeniden dene</value>
+  </data>
+  <data name="MenuRetryTip" xml:space="preserve">
+    <value>Yapay zekânın yanıt vermediği satırları (✕) yeniden gönderir; biten satırlar tekrar ücretlendirilmez.</value>
+  </data>
+  <data name="MenuTracks" xml:space="preserve">
+    <value>_İzler…</value>
+  </data>
+  <data name="MenuGlossary" xml:space="preserve">
+    <value>_Sözlük ve Bağlam…</value>
+  </data>
+  <data name="MenuStyle" xml:space="preserve">
+    <value>S_til</value>
+  </data>
+  <data name="MenuView" xml:space="preserve">
+    <value>_Görünüm</value>
+  </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>A_yarlar</value>
+  </data>
+  <data name="MenuPreferences" xml:space="preserve">
+    <value>_Tercihler…</value>
+  </data>
+  <data name="MenuHelp" xml:space="preserve">
+    <value>_Yardım</value>
+  </data>
+  <data name="MenuGuide" xml:space="preserve">
+    <value>_Kullanım kılavuzu</value>
+  </data>
+  <data name="MenuShortcuts" xml:space="preserve">
+    <value>_Klavye kısayolları…</value>
+  </data>
+  <data name="MenuUpdates" xml:space="preserve">
+    <value>_Güncellemeleri denetle</value>
+  </data>
+  <data name="MenuDiagnostics" xml:space="preserve">
+    <value>_Tanılama paketi oluştur…</value>
+  </data>
+  <data name="MenuLogs" xml:space="preserve">
+    <value>_Log klasörünü aç</value>
+  </data>
+  <data name="MenuBug" xml:space="preserve">
+    <value>_Hata bildir (GitHub)</value>
+  </data>
+  <data name="MenuAbout" xml:space="preserve">
+    <value>LingoCue _hakkında</value>
+  </data>
+  <data name="MacAbout" xml:space="preserve">
+    <value>LingoCue Hakkında</value>
+  </data>
+  <data name="MacUpdates" xml:space="preserve">
+    <value>Güncellemeleri Denetle…</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>Beyaz</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Sarı</value>
+  </data>
+  <data name="Cyan" xml:space="preserve">
+    <value>Camgöbeği</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Yeşil</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Siyah</value>
+  </data>
+  <data name="PreparingTheWaveform" xml:space="preserve">
+    <value>Ses dalgası hazırlanıyor…</value>
+  </data>
+</root>

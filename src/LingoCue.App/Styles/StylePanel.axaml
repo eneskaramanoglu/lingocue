@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:LingoCue.App.Resources"
         xmlns:views="using:LingoCue.App.Views">
 
   <!-- Rows of the Stil panel. Every row has the same 130 px label column (NumberSlider, ColorField and
@@ -36,7 +37,7 @@
           <WrapPanel Grid.Column="1" ItemSpacing="10" LineSpacing="6" VerticalAlignment="Center">
             <StackPanel Name="PART_Swatches" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" />
             <ColorPicker Color="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
-                         VerticalAlignment="Center" Height="28" ToolTip.Tip="Başka bir renk seç" />
+                         VerticalAlignment="Center" Height="28" ToolTip.Tip="{x:Static s:Strings.ChooseAnotherColor}" />
           </WrapPanel>
         </Grid>
       </ControlTemplate>

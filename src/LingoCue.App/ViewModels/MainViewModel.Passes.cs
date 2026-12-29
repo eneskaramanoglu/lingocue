@@ -56,7 +56,7 @@ public partial class MainViewModel
         if (_dialogs is not null && Project is { } project && await _dialogs.EditGlossaryAsync(new GlossaryViewModel(project)))
         {
             MarkDirty();
-            StatusText = $"Sözlük güncellendi: {project.Glossary.Count} terim.";
+            StatusText = Strings.GlossaryUpdated.With(project.Glossary.Count);
         }
     }
 
@@ -109,7 +109,7 @@ public partial class MainViewModel
 
         var kind = target.Kind == TrackKind.Translation ? TrackPassKind.Translation : TrackPassKind.Correction;
         await RunTrackPassAsync(project, source, kind, modelId, reflect: false, refreshContext: false,
-            kind == TrackPassKind.Translation ? target.Language : null, runLabel: $"{ids.Count} başarısız satır", onlySourceCueIds: ids,
+            kind == TrackPassKind.Translation ? target.Language : null, runLabel: Strings.FailedLines.With(ids.Count), onlySourceCueIds: ids,
             onResult: result =>
             {
                 var (fixedCount, stillFailed) = TrackPassRunner.MergeInto(target, result.Pipeline);
@@ -117,8 +117,8 @@ public partial class MainViewModel
                 MarkDirty();
                 RefreshPreview(immediate: true);
                 StatusText = stillFailed == 0
-                    ? $"{fixedCount} satır tamamlandı."
-                    : $"{fixedCount} satır tamamlandı, {stillFailed} satır yine yanıt alamadı; biraz sonra tekrar deneyin.";
+                    ? Strings.LinesCompleted.With(fixedCount)
+                    : Strings.LinesPartlyCompleted.With(fixedCount, stillFailed);
             });
         RetryFailedLinesCommand.NotifyCanExecuteChanged();
     }
@@ -166,7 +166,7 @@ public partial class MainViewModel
         var provider = _resolver.ProviderFor(providerId ?? settings.Llm.Provider);
         var options = PassPlanning.Options(settings, local: provider.Id == OllamaProvider.ProviderId, reflect, targetLanguage ?? source.Language);
         var request = new TrackPassRequest(project, source, kind, options, refreshContext, settings.Llm.KeepCircumflex, targetLanguage, onlySourceCueIds);
-        var verb = kind == TrackPassKind.Correction ? "Düzeltme" : "Çeviri";
+        var verb = kind == TrackPassKind.Correction ? CoreStrings.Correction : CoreStrings.Translation;
 
         using var cts = new CancellationTokenSource();
         _jobCts = cts;
@@ -177,7 +177,7 @@ public partial class MainViewModel
         var progress = new Progress<PipelineProgress>(p =>
         {
             Progress = p.Fraction;
-            StatusText = $"{(kind == TrackPassKind.Correction ? "Düzeltiliyor" : "Çevriliyor")}{(runLabel is null ? string.Empty : $" · {runLabel}")} ({modelId}) · {p.Stage} {p.Done}/{p.Total}";
+            StatusText = $"{(kind == TrackPassKind.Correction ? Strings.Correcting : Strings.Translating)}{(runLabel is null ? string.Empty : $" · {runLabel}")} ({modelId}) · {p.Stage} {p.Done}/{p.Total}";
         });
 
         try
@@ -189,21 +189,21 @@ public partial class MainViewModel
         }
         catch (OperationCanceledException)
         {
-            StatusText = $"{verb} iptal edildi; mevcut izler değişmedi.";
+            StatusText = Strings.PassCanceled.With(verb);
         }
         catch (LlmException ex)
         {
             LogFailed(ex, modelId);
-            ErrorText = ex.Remedy is null ? $"{verb} başarısız: {ex.Message}" : $"{ex.Remedy} ({ex.Message})";
-            StatusText = $"{verb} başarısız";
+            ErrorText = ex.Remedy is null ? Strings.PassFailedBecause.With(verb, ex.Message) : $"{ex.Remedy} ({ex.Message})";
+            StatusText = Strings.PassFailed.With(verb);
         }
 #pragma warning disable CA1031 // The provider SDK throws its own exception types; any failure is shown and the source track is untouched.
         catch (Exception ex)
 #pragma warning restore CA1031
         {
             LogFailed(ex, modelId);
-            ErrorText = $"{verb} başarısız: {ex.Message}";
-            StatusText = $"{verb} başarısız";
+            ErrorText = Strings.PassFailedBecause.With(verb, ex.Message);
+            StatusText = Strings.PassFailed.With(verb);
         }
         finally
         {
@@ -226,27 +226,26 @@ public partial class MainViewModel
 
         var usage = result.TotalUsage;
         var price = _resolver?.Provider.PriceFor(modelId);
-        var cost = price is null ? string.Empty : string.Create(CultureInfo.InvariantCulture, $" · ücretli anahtarla ~{price.Cost(usage):0.000} $");
+        var cost = price is null ? string.Empty : Strings.PassCost.With(CultureInfo.InvariantCulture, price.Cost(usage));
         // Tokens Gemini served from its prompt cache (the same system prompt, context and glossary in every batch).
         var cached = usage.CachedInputTokens > 0
-            ? string.Create(CultureInfo.GetCultureInfo("tr-TR"), $" · {usage.CachedInputTokens:N0} token önbellekten") +
-              (price is { } p && p.CacheSavings(usage) > 0 ? string.Create(CultureInfo.InvariantCulture, $" (~{p.CacheSavings(usage):0.000} $ tasarruf)") : string.Empty)
+            ? Strings.PassCachedTokens.With(CultureInfo.GetCultureInfo("tr-TR"), usage.CachedInputTokens) +
+              (price is { } p && p.CacheSavings(usage) > 0 ? Strings.CacheSaving.With(CultureInfo.InvariantCulture, p.CacheSavings(usage)) : string.Empty)
             : string.Empty;
         cost += cached;
-        var suggestions = result.NewGlossarySuggestions > 0 ? $" · sözlüğe {result.NewGlossarySuggestions} öneri eklendi" : string.Empty;
+        var suggestions = result.NewGlossarySuggestions > 0 ? Strings.PassSuggestions.With(result.NewGlossarySuggestions) : string.Empty;
         var tr = CultureInfo.GetCultureInfo("tr-TR");
         var counts = kind == TrackPassKind.Correction
-            ? string.Create(tr, $"{changed} değişti, {review} kontrol bekliyor, {failed} başarısız")
-            : string.Create(tr, $"{total - failed} satır çevrildi, {review} kontrol bekliyor, {failed} başarısız");
-        StatusText = string.Create(tr,
-            $"{(kind == TrackPassKind.Correction ? "Düzeltme" : "Çeviri")} bitti ({track.Name}): {counts} · {usage.InputTokens:N0}+{usage.OutputTokens:N0} token{cost}{suggestions}");
+            ? Strings.CorrectionCounts.With(tr, changed, review, failed)
+            : Strings.TranslationCounts.With(tr, total - failed, review, failed);
+        StatusText = Strings.PassFinished.With(tr, kind == TrackPassKind.Correction ? CoreStrings.Correction : CoreStrings.Translation, track.Name, counts, usage.InputTokens, usage.OutputTokens, cost, suggestions);
         NextStep = kind == TrackPassKind.Correction
             ? NextStep.AfterCorrection(changed, review, failed, new RelayCommand(ShowLinesToReview), RetryFailedLinesCommand, TranslateCommand)
             : NextStep.AfterTranslation(track.Name, total - failed, review, failed, new RelayCommand(ShowLinesToReview), RetryFailedLinesCommand, ExportCommand);
         if (failed > 0)
         {
-            ErrorText = $"{failed} satır işlenemedi (✕) ve kaynak metniyle bırakıldı. Altyazı → Başarısız satırları yeniden dene ile yalnızca bu satırları tekrar gönderebilirsiniz" +
-                        (_settings?.Current.Llm.FreeTier == true ? "." : "; ücretsiz anahtar kullanıyorsanız Tercihler'de \"Ücretsiz katman\"ı açın.");
+            ErrorText = Strings.LinesNotProcessed.With(failed) +
+                        (_settings?.Current.Llm.FreeTier == true ? "." : Strings.FreeKeyHint);
         }
     }
 }

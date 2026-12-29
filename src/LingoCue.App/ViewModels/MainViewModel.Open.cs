@@ -82,8 +82,7 @@ public partial class MainViewModel
         }
         else
         {
-            ErrorText = $"Desteklenmeyen dosya türü: {extension}. Video ({string.Join(", ", SupportedMedia.VideoExtensions)}), ses ({string.Join(", ", SupportedMedia.AudioExtensions)}), " +
-                        $"altyazı ({string.Join(", ", SubtitleFormats.AllExtensions)}) veya {AppInfo.ProjectFileExtension} projesi açılabilir.";
+            ErrorText = Strings.UnsupportedFile.With(extension, string.Join(", ", SupportedMedia.VideoExtensions), string.Join(", ", SupportedMedia.AudioExtensions), string.Join(", ", SubtitleFormats.AllExtensions), AppInfo.ProjectFileExtension);
         }
     }
 
@@ -96,7 +95,7 @@ public partial class MainViewModel
             return;
         }
 
-        await RunBusyAsync($"Açılıyor: {Path.GetFileName(path)}", async () =>
+        await RunBusyAsync(Strings.OpeningFile.With(Path.GetFileName(path)), async () =>
         {
             if (!await LoadVideoAsync(path))
             {
@@ -126,7 +125,7 @@ public partial class MainViewModel
             return;
         }
 
-        await RunBusyAsync($"Proje açılıyor: {Path.GetFileName(path)}", async () =>
+        await RunBusyAsync(Strings.OpeningTheProject.With(Path.GetFileName(path)), async () =>
         {
             Project project;
             try
@@ -136,7 +135,7 @@ public partial class MainViewModel
             catch (Exception ex) when (ex is ProjectFormatException or IOException or UnauthorizedAccessException)
             {
                 LogFailed(ex, path);
-                ErrorText = $"Proje açılamadı: {ex.Message}";
+                ErrorText = Strings.ProjectNotOpened.With(ex.Message);
                 return;
             }
 
@@ -151,13 +150,13 @@ public partial class MainViewModel
                 }
                 else
                 {
-                    ErrorText = $"Projenin videosu bulunamadı: {video}. Video Aç ile yeni konumunu seçebilirsiniz.";
+                    ErrorText = Strings.ProjectVideoMissing.With(video);
                     project.VideoPath = null;
                 }
             }
 
             RefreshPreview(immediate: true);
-            StatusText = $"{Path.GetFileName(path)} açıldı · {Editor?.Summary}";
+            StatusText = Strings.ProjectOpened.With(Path.GetFileName(path), Editor?.Summary);
         });
     }
 
@@ -171,7 +170,7 @@ public partial class MainViewModel
         catch (Exception ex) when (ex is SubtitleFormatException or IOException or UnauthorizedAccessException)
         {
             LogFailed(ex, path);
-            ErrorText = $"Altyazı okunamadı: {ex.Message}";
+            ErrorText = Strings.SubtitlesNotRead.With(ex.Message);
             return;
         }
 
@@ -217,13 +216,13 @@ public partial class MainViewModel
         RefreshPreview(immediate: true);
 
         var fileName = Path.GetFileName(path);
-        var warnings = result.Document.Warnings.Count > 0 ? $" · {result.Document.Warnings.Count} uyarı (log'a bakın)" : string.Empty;
+        var warnings = result.Document.Warnings.Count > 0 ? Strings.ImportWarnings.With(result.Document.Warnings.Count) : string.Empty;
         foreach (var warning in result.Document.Warnings)
         {
             LogImportWarning(fileName, warning);
         }
 
-        StatusText = $"{fileName} içe aktarıldı ({result.Format.Name}, {result.Encoding.WebName}) · {Editor?.Summary}{warnings}";
+        StatusText = Strings.SubtitleImported.With(fileName, result.Format.Name, result.Encoding.WebName, Editor?.Summary, warnings);
     }
 
 
@@ -259,7 +258,7 @@ public partial class MainViewModel
     {
         if (!File.Exists(path))
         {
-            ErrorText = $"Dosya bulunamadı, listeden çıkarıldı: {path}";
+            ErrorText = Strings.RecentFileMissing.With(path);
             if (_settings is not null)
             {
                 _settings.Save(_settings.Current.WithoutRecentFile(path));

@@ -18,11 +18,11 @@ public sealed partial class ApiKeysViewModel(ApiKeyProvider keys, ISecretStore s
 
     public bool IsStoreSupported => store.IsSupported;
 
-    public string StoreName => platform.Platform == OsPlatform.MacOS ? "macOS Anahtar Zinciri (Keychain)" : "Windows Kimlik Bilgisi Yöneticisi";
+    public string StoreName => platform.Platform == OsPlatform.MacOS ? Strings.MacOSKeychain : Strings.WindowsCredentialManager;
 
     public string GeminiStatus => ApiKeyProvider.GeminiKeyFromEnvironment
-        ? $"GEMINI_API_KEY ortam değişkeni kullanılıyor (kayıtlı anahtarı geçersiz kılar)."
-        : keys.HasGeminiKey ? "Kayıtlı bir anahtar var." : "Anahtar girilmemiş.";
+        ? Strings.KeyFromEnvironment
+        : keys.HasGeminiKey ? Strings.AKeyIsSaved : Strings.NoKeyEntered;
 
     public bool HasStoredKey => keys.HasGeminiKey && !ApiKeyProvider.GeminiKeyFromEnvironment;
 
@@ -35,11 +35,11 @@ public sealed partial class ApiKeysViewModel(ApiKeyProvider keys, ISecretStore s
         {
             keys.SetGeminiKey(GeminiKeyInput);
             GeminiKeyInput = string.Empty;
-            Message = $"Anahtar {StoreName} içine kaydedildi.";
+            Message = Strings.KeySavedIn.With(StoreName);
         }
         catch (SecretStoreException ex)
         {
-            Message = $"Kaydedilemedi: {ex.Message}";
+            Message = Strings.KeyNotSaved.With(ex.Message);
         }
 
         OnPropertyChanged(nameof(GeminiStatus));
@@ -52,11 +52,11 @@ public sealed partial class ApiKeysViewModel(ApiKeyProvider keys, ISecretStore s
         try
         {
             keys.SetGeminiKey(null);
-            Message = "Kayıtlı anahtar silindi.";
+            Message = Strings.KeyDeleted;
         }
         catch (SecretStoreException ex)
         {
-            Message = $"Silinemedi: {ex.Message}";
+            Message = Strings.KeyNotDeleted.With(ex.Message);
         }
 
         OnPropertyChanged(nameof(GeminiStatus));

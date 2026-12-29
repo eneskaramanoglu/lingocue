@@ -1,3 +1,4 @@
+using System.Globalization;
 using LingoCue.Core.Subtitles;
 
 namespace LingoCue.Transcription.Diarization;
@@ -8,8 +9,26 @@ public static class SpeakerAssignment
     /// <summary>Farthest a word may be from every speaker turn and still take the nearest one.</summary>
     private static readonly TimeSpan s_nearest = TimeSpan.FromSeconds(1);
 
+    /// <summary>A project keeps the labels in the language they were written in.</summary>
+    private static readonly CultureInfo[] s_labelLanguages = [CultureInfo.GetCultureInfo("tr"), CultureInfo.GetCultureInfo("en")];
+
     /// <summary>The label of the n-th speaker (1-based) to be heard; the user renames them in the editor.</summary>
-    public static string Label(int number) => $"Konuşmacı {number}";
+    public static string Label(int number) => CoreStrings.SpeakerNumber.With(number);
+
+    /// <summary>The number in an automatic label, in whichever language the app wrote it; null for a name.</summary>
+    public static int? NumberOf(string label)
+    {
+        foreach (var language in s_labelLanguages)
+        {
+            var prefix = CoreStrings.ResourceManager.GetString(nameof(CoreStrings.SpeakerNumber), language)!.Replace("{0}", string.Empty, StringComparison.Ordinal);
+            if (label.StartsWith(prefix, StringComparison.Ordinal) && int.TryParse(label.AsSpan(prefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out var number))
+            {
+                return number;
+            }
+        }
+
+        return null;
+    }
 
     /// <summary>A pause this long between words starts a new phrase even without punctuation.</summary>
     private static readonly TimeSpan s_phrasePause = TimeSpan.FromMilliseconds(500);

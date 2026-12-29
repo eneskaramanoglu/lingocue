@@ -55,7 +55,7 @@ public sealed class TrackPassRunner(IChatClient client, ILoggerFactory loggers)
         var suggestions = 0;
         if (request.RefreshContext || project.Context.Summary is null)
         {
-            progress?.Report(new PipelineProgress("Bağlam çıkarılıyor", 0, 1));
+            progress?.Report(new PipelineProgress(CoreStrings.WorkingOutContext, 0, 1));
             var context = await new ContextExtractor(client) { Policy = request.Options }.ExtractAsync(lines, source.Language, project.Glossary, cancellationToken);
             project.Context = context.Context;
             var before = project.Glossary.Count;
@@ -172,7 +172,7 @@ public sealed class TrackPassRunner(IChatClient client, ILoggerFactory loggers)
         var byId = pipeline.Lines.ToDictionary(l => l.Id);
         var track = new SubtitleTrack
         {
-            Name = kind == TrackPassKind.Correction ? "Düzeltilmiş" : $"Çeviri · {targetLanguage}",
+            Name = kind == TrackPassKind.Correction ? CoreStrings.Corrected : CoreStrings.TranslationTrackName.With(targetLanguage),
             Language = kind == TrackPassKind.Correction ? source.Language : targetLanguage!,
             Kind = kind == TrackPassKind.Correction ? TrackKind.Corrected : TrackKind.Translation,
             SourceTrackId = source.Id,

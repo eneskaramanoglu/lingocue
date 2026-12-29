@@ -35,36 +35,36 @@ public static class QualityCheck
 
             if (flags.HasFlag(CueIssues.Empty))
             {
-                Add(QaSeverity.Error, nameof(CueIssues.Empty), "Boş satır");
+                Add(QaSeverity.Error, nameof(CueIssues.Empty), CoreStrings.EmptyLine);
             }
 
             if (flags.HasFlag(CueIssues.ReadingSpeedTooHigh))
             {
-                Add(QaSeverity.Error, nameof(CueIssues.ReadingSpeedTooHigh), string.Create(s_tr, $"Okuma hızı çok yüksek ({rules.Cps(cue):0.0} CPS > {rules.MaxCps})"));
+                Add(QaSeverity.Error, nameof(CueIssues.ReadingSpeedTooHigh), CoreStrings.ReadingSpeedError.With(s_tr, rules.Cps(cue), rules.MaxCps));
             }
             else if (flags.HasFlag(CueIssues.ReadingSpeedHigh))
             {
-                Add(QaSeverity.Warning, nameof(CueIssues.ReadingSpeedHigh), string.Create(s_tr, $"Okuma hızı yüksek ({rules.Cps(cue):0.0} CPS > {rules.TargetCps})"));
+                Add(QaSeverity.Warning, nameof(CueIssues.ReadingSpeedHigh), CoreStrings.ReadingSpeedWarning.With(s_tr, rules.Cps(cue), rules.TargetCps));
             }
 
             if (flags.HasFlag(CueIssues.TooManyLines))
             {
-                Add(QaSeverity.Error, nameof(CueIssues.TooManyLines), $"{rules.MaxLines} satırdan fazla");
+                Add(QaSeverity.Error, nameof(CueIssues.TooManyLines), CoreStrings.MoreThanLines.With(rules.MaxLines));
             }
 
             if (flags.HasFlag(CueIssues.LineTooLong))
             {
-                Add(QaSeverity.Warning, nameof(CueIssues.LineTooLong), $"Satır {rules.MaxCharsPerLine} karakterden uzun");
+                Add(QaSeverity.Warning, nameof(CueIssues.LineTooLong), CoreStrings.LineLongerThanCharacters.With(rules.MaxCharsPerLine));
             }
 
             if (flags.HasFlag(CueIssues.TooShort))
             {
-                Add(QaSeverity.Warning, nameof(CueIssues.TooShort), string.Create(s_tr, $"{rules.MinDuration.TotalSeconds:0.0} sn'den kısa"));
+                Add(QaSeverity.Warning, nameof(CueIssues.TooShort), CoreStrings.ShorterThan.With(s_tr, rules.MinDuration.TotalSeconds));
             }
 
             if (flags.HasFlag(CueIssues.TooLong))
             {
-                Add(QaSeverity.Warning, nameof(CueIssues.TooLong), string.Create(s_tr, $"{rules.MaxDuration.TotalSeconds:0} sn'den uzun"));
+                Add(QaSeverity.Warning, nameof(CueIssues.TooLong), CoreStrings.LongerThan.With(s_tr, rules.MaxDuration.TotalSeconds));
             }
 
             if (i + 1 < cues.Count)
@@ -72,11 +72,11 @@ public static class QualityCheck
                 var gap = cues[i + 1].Start - cue.End;
                 if (gap < TimeSpan.Zero)
                 {
-                    Add(QaSeverity.Error, "Overlap", string.Create(s_tr, $"Sonraki satırla {-gap.TotalMilliseconds:0} ms çakışıyor"));
+                    Add(QaSeverity.Error, "Overlap", CoreStrings.OverlapsNextLine.With(s_tr, -gap.TotalMilliseconds));
                 }
                 else if (gap > TimeSpan.Zero && gap < MinNoticeableGap)
                 {
-                    Add(QaSeverity.Warning, "SmallGap", string.Create(s_tr, $"Sonraki satırla arası çok kısa ({gap.TotalMilliseconds:0} ms)"));
+                    Add(QaSeverity.Warning, "SmallGap", CoreStrings.GapTooShort.With(s_tr, gap.TotalMilliseconds));
                 }
             }
         }

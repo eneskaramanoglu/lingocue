@@ -35,7 +35,7 @@ public sealed class DiagnosticsService(
             folder = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         }
 
-        var path = Path.Combine(folder, string.Create(CultureInfo.InvariantCulture, $"LingoCue-tanilama-{DateTime.Now:yyyyMMdd-HHmm}.zip"));
+        var path = Path.Combine(folder, Strings.DiagnosticsFileName.With(CultureInfo.InvariantCulture, DateTime.Now));
         var summary = DiagnosticsReport.Redact(DiagnosticsReport.Summary(await FactsAsync(cancellationToken)), home);
 
         await using var stream = File.Create(path);
@@ -72,35 +72,35 @@ public sealed class DiagnosticsService(
         var facts = new List<KeyValuePair<string, string?>>
         {
             new("LingoCue", AppInfo.Version),
-            new("Kurulum", updates.CanInstallInPlace ? "Setup.exe (kendini günceller)" : "taşınabilir / macOS / geliştirme"),
-            new("İşletim sistemi", RuntimeInformation.OSDescription),
-            new("Çalışma zamanı", $"{RuntimeInformation.FrameworkDescription} · {platform.RuntimeIdentifier} · {RuntimeInformation.ProcessArchitecture}"),
-            new("Dil/bölge", CultureInfo.CurrentCulture.Name),
-            new("Donanım", HardwareAdvisor.Describe(info)),
-            new("Sistem belleği", string.Create(CultureInfo.InvariantCulture, $"{info.SystemMemoryBytes / (1024d * 1024 * 1024):0.#} GB")),
-            new("Whisper modeli", s.Transcription.WhisperModel),
-            new("Whisper doğruluğu", s.Transcription.BeamSearch switch { true => "en iyi", false => "hızlı", null => "otomatik" }),
-            new("Varsayılan motor", s.Transcription.DefaultEngine),
-            new("Dil modeli sağlayıcısı", s.Llm.Provider),
-            new("Ücretsiz katman", s.Llm.FreeTier ? "açık" : "kapalı"),
-            new("Güncelleme denetimi", s.Updates.AutoCheck ? "açık" : "kapalı"),
+            new(Strings.Installation, updates.CanInstallInPlace ? Strings.InstalledWithSetup : Strings.InstalledOtherwise),
+            new(Strings.OperatingSystem, RuntimeInformation.OSDescription),
+            new(Strings.Runtime, $"{RuntimeInformation.FrameworkDescription} · {platform.RuntimeIdentifier} · {RuntimeInformation.ProcessArchitecture}"),
+            new(Strings.LanguageAndRegion, CultureInfo.CurrentCulture.Name),
+            new(Strings.Hardware, HardwareAdvisor.Describe(info)),
+            new(Strings.SystemMemory, string.Create(CultureInfo.InvariantCulture, $"{info.SystemMemoryBytes / (1024d * 1024 * 1024):0.#} GB")),
+            new(Strings.WhisperModel, s.Transcription.WhisperModel),
+            new(Strings.WhisperAccuracy, s.Transcription.BeamSearch switch { true => Strings.Best, false => Strings.Fast, null => Strings.Automatic }),
+            new(Strings.DefaultEngine, s.Transcription.DefaultEngine),
+            new(Strings.LanguageModelProvider, s.Llm.Provider),
+            new(Strings.FreeTier, s.Llm.FreeTier ? Strings.On : Strings.Off),
+            new(Strings.UpdateCheck, s.Updates.AutoCheck ? Strings.On : Strings.Off),
         };
 
         if (tools.TryLocate(out var found) && found is not null)
         {
             facts.Add(new("FFmpeg", found.FfmpegPath));
-            facts.Add(new("FFmpeg sürümü", await FirstLineAsync(found.FfmpegPath, cancellationToken)));
+            facts.Add(new(Strings.FFmpegVersion, await FirstLineAsync(found.FfmpegPath, cancellationToken)));
         }
         else
         {
-            facts.Add(new("FFmpeg", "bulunamadı"));
+            facts.Add(new("FFmpeg", Strings.NotFound));
         }
 
-        facts.Add(new("Model klasörü", Path.Combine(platform.AppDataDirectory, "models")));
+        facts.Add(new(Strings.ModelFolder, Path.Combine(platform.AppDataDirectory, "models")));
         var models = Path.Combine(platform.AppDataDirectory, "models");
         if (Directory.Exists(models))
         {
-            facts.Add(new("İndirilmiş modeller", string.Join(", ", Directory.GetFiles(models, "*.bin").Select(Path.GetFileName))));
+            facts.Add(new(Strings.DownloadedModels, string.Join(", ", Directory.GetFiles(models, "*.bin").Select(Path.GetFileName))));
         }
 
         return facts;

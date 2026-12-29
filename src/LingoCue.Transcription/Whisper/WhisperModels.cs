@@ -18,9 +18,9 @@ public static class WhisperModels
 
     public static IReadOnlyList<TranscriptionModel> All { get; } =
     [
-        new(LargeV3Q5, "large-v3 (q5_0)", "Türkçe için önerilen; tam modele çok yakın. ~1,1 GB, 4 GB GPU'ya sığar.", 1_081_140_203),
-        new(LargeV3, "large-v3 (tam)", "Sıkıştırılmamış model; en yüksek isabet. ~3,1 GB, 6 GB ve üstü GPU ister.", 3_095_033_483),
-        new(LargeV3TurboQ5, "large-v3-turbo (q5_0)", "Yaklaşık 3-4 kat hızlı, Türkçede biraz daha az isabetli. ~0,6 GB; GPU'suz bilgisayarlar için.", 574_041_195),
+        new(LargeV3Q5, "large-v3 (q5_0)", CoreStrings.WhisperLargeInfo, 1_081_140_203),
+        new(LargeV3, CoreStrings.WhisperLargeFullName, CoreStrings.WhisperLargeFullInfo, 3_095_033_483),
+        new(LargeV3TurboQ5, "large-v3-turbo (q5_0)", CoreStrings.WhisperTurboInfo, 574_041_195),
     ];
 
     /// <summary>The catalogue model for a size suggested by <see cref="Core.Platform.HardwareAdvisor"/>.</summary>

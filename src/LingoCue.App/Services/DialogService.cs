@@ -32,7 +32,7 @@ public interface IDialogService
 
     Task<UnsavedChangesChoice> AskUnsavedChangesAsync(string documentName);
 
-    Task<bool> ConfirmAsync(string title, string message, string confirmText, string cancelText = "Vazgeç");
+    Task<bool> ConfirmAsync(string title, string message, string confirmText, string? cancelText = null);
 
     Task<TranscribeOptions?> AskTranscribeOptionsAsync(TranscribeDialogViewModel viewModel);
 
@@ -75,12 +75,12 @@ internal sealed class DialogService : IDialogService
 
     public Task<ImportMode> AskImportModeAsync(string fileName, string trackName, int existingLines)
         => ShowAsync(
-            "Altyazı içe aktar",
-            $"\"{fileName}\" nasıl eklensin? \"{trackName}\" izinde {existingLines} satır var.",
+            Strings.ImportSubtitles,
+            Strings.AddSubtitleQuestion.With(fileName, trackName, existingLines),
             ImportMode.Cancel,
-            ("Yeni iz olarak ekle", ImportMode.AddTrack, true),
-            ("Mevcut izi değiştir", ImportMode.Replace, false),
-            ("Vazgeç", ImportMode.Cancel, false));
+            (Strings.AddAsANewTrack, ImportMode.AddTrack, true),
+            (Strings.ReplaceTheCurrentTrack, ImportMode.Replace, false),
+            (Strings.Cancel, ImportMode.Cancel, false));
 
     public async Task ShowTracksAsync(TracksViewModel viewModel)
     {
@@ -119,7 +119,7 @@ internal sealed class DialogService : IDialogService
         var box = new TextBox { Text = initial };
         var ok = new Button { Content = confirmText, IsDefault = true, MinWidth = 90, HorizontalContentAlignment = HorizontalAlignment.Center };
         ok.Classes.Add("accent");
-        var cancel = new Button { Content = "Vazgeç", IsCancel = true, MinWidth = 90, HorizontalContentAlignment = HorizontalAlignment.Center };
+        var cancel = new Button { Content = Strings.Cancel, IsCancel = true, MinWidth = 90, HorizontalContentAlignment = HorizontalAlignment.Center };
         ok.Click += (_, _) => dialog.Close(box.Text);
         cancel.Click += (_, _) => dialog.Close(null);
         dialog.Content = new StackPanel
@@ -144,22 +144,22 @@ internal sealed class DialogService : IDialogService
     }
 
     public Task ShowMessageAsync(string title, string message)
-        => ShowAsync(title, message, true, ("Tamam", true, true));
+        => ShowAsync(title, message, true, (Strings.OK, true, true));
 
     private static Window? Owner()
         => Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: { } w } ? w : null;
 
     public Task<UnsavedChangesChoice> AskUnsavedChangesAsync(string documentName)
         => ShowAsync(
-            "Kaydedilmemiş değişiklikler",
-            $"\"{documentName}\" üzerinde kaydedilmemiş değişiklikler var. Kaydetmek ister misiniz?",
+            Strings.UnsavedChanges,
+            Strings.SaveChangesQuestion.With(documentName),
             UnsavedChangesChoice.Cancel,
-            ("Kaydet", UnsavedChangesChoice.Save, true),
-            ("Kaydetme", UnsavedChangesChoice.Discard, false),
-            ("Vazgeç", UnsavedChangesChoice.Cancel, false));
+            (Strings.Save, UnsavedChangesChoice.Save, true),
+            (Strings.DontSave, UnsavedChangesChoice.Discard, false),
+            (Strings.Cancel, UnsavedChangesChoice.Cancel, false));
 
-    public Task<bool> ConfirmAsync(string title, string message, string confirmText, string cancelText = "Vazgeç")
-        => ShowAsync(title, message, false, (confirmText, true, true), (cancelText, false, false));
+    public Task<bool> ConfirmAsync(string title, string message, string confirmText, string? cancelText = null)
+        => ShowAsync(title, message, false, (confirmText, true, true), (cancelText ?? Strings.Cancel, false, false));
 
     /// <param name="dismissed">Result when the window is closed without pressing a button (Esc / close box).</param>
     private static async Task<T> ShowAsync<T>(string title, string message, T dismissed, params (string Text, T Value, bool IsDefault)[] buttons)

@@ -36,13 +36,13 @@ public static class StyleTemplates
     [
         new()
         {
-            Name = "YouTube klasik",
+            Name = CoreStrings.TemplateYouTube,
             BuiltIn = true,
             Style = new SubtitleStyle { FontName = "Arial", FontSize = 52, Outline = 3, Shadow = 1, MarginV = 50 },
         },
         new()
         {
-            Name = "Netflix tarzı",
+            Name = CoreStrings.NetflixStyle,
             BuiltIn = true,
             Style = new SubtitleStyle
             {
@@ -58,7 +58,7 @@ public static class StyleTemplates
         },
         new()
         {
-            Name = "Shorts / Reels (9:16)",
+            Name = CoreStrings.TemplateShorts,
             BuiltIn = true,
             Style = new SubtitleStyle
             {
@@ -79,7 +79,7 @@ public static class StyleTemplates
         },
         new()
         {
-            Name = "Belgesel",
+            Name = CoreStrings.TemplateDocumentary,
             BuiltIn = true,
             Style = new SubtitleStyle
             {
@@ -94,7 +94,7 @@ public static class StyleTemplates
         },
         new()
         {
-            Name = "Haber şeridi",
+            Name = CoreStrings.NewsBand,
             BuiltIn = true,
             Style = new SubtitleStyle
             {

@@ -26,7 +26,7 @@ public sealed partial class GeminiTranscribeEngine(
 
     public string Id => "gemini";
 
-    public string DisplayName => "Gemini 3.5 Transcribe (bulut)";
+    public string DisplayName => CoreStrings.GeminiEngineName;
 
     public bool IsCloud => true;
 
@@ -34,7 +34,7 @@ public sealed partial class GeminiTranscribeEngine(
 
     public IReadOnlyList<TranscriptionModel> Models { get; } =
     [
-        new(ModelId, "Gemini 3.5 Transcribe", "Bulut; kelime zaman damgası ve konuşmacı ayrımı. ~0,005 $/dk."),
+        new(ModelId, "Gemini 3.5 Transcribe", CoreStrings.GeminiEngineInfo),
     ];
 
     public string DefaultModelId => ModelId;
@@ -43,7 +43,7 @@ public sealed partial class GeminiTranscribeEngine(
 
     public Task<EngineAvailability> CheckAvailabilityAsync(CancellationToken cancellationToken = default)
         => Task.FromResult(string.IsNullOrWhiteSpace(apiKey())
-            ? new EngineAvailability(false, "Gemini API anahtarı girilmemiş.", "Ayarlar → API anahtarları bölümünden Gemini anahtarınızı girin (Google AI Studio'dan alınır).")
+            ? new EngineAvailability(false, CoreStrings.NoGeminiKeyEntered, CoreStrings.EnterGeminiKeyWithSource)
             : EngineAvailability.Ready);
 
     public async Task<TranscriptionResult> TranscribeAsync(
@@ -55,7 +55,7 @@ public sealed partial class GeminiTranscribeEngine(
         {
             throw new TranscriptionException("Gemini API key is missing.")
             {
-                Remedy = "Ayarlar → API anahtarları bölümünden Gemini anahtarınızı girin.",
+                Remedy = CoreStrings.EnterGeminiKey,
             };
         }
 
@@ -75,7 +75,7 @@ public sealed partial class GeminiTranscribeEngine(
             cancellationToken.ThrowIfCancellationRequested();
             var share = 1.0 / chunks.Count;
             var baseFraction = chunk.Index * share;
-            var detail = chunks.Count > 1 ? $"Parça {chunk.Index + 1}/{chunks.Count}" : null;
+            var detail = chunks.Count > 1 ? CoreStrings.AudioPart.With(chunk.Index + 1, chunks.Count) : null;
             var flac = Path.Combine(work, $"asr-{Guid.NewGuid():N}.flac");
             UploadedFile? uploaded = null;
             try

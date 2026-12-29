@@ -103,7 +103,7 @@ public partial class MainViewModel
         FlushHistory();
         if (Project is not null && _history.Undo(Project) is { } previous)
         {
-            ApplyHistoryState(previous, "Geri alındı.");
+            ApplyHistoryState(previous, Strings.Undone);
         }
     }
 
@@ -112,7 +112,7 @@ public partial class MainViewModel
     {
         if (Project is not null && _history.Redo(Project) is { } next)
         {
-            ApplyHistoryState(next, "Yinelendi.");
+            ApplyHistoryState(next, Strings.Redone);
         }
     }
 

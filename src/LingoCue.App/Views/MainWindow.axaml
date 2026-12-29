@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:LingoCue.App.Resources"
         xmlns:vm="using:LingoCue.App.ViewModels"
         xmlns:mpv="using:HanumanInstitute.LibMpv.Avalonia"
         xmlns:sub="using:LingoCue.Core.Subtitles"
@@ -58,7 +59,7 @@
             WindowDecorationProperties.ElementRole="TitleBar">
      <views:AppBarPanel x:Name="AppBarLayout">
       <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="10" VerticalAlignment="Center">
-        <Button x:Name="MenuButton" Classes="icon" Focusable="False" ToolTip.Tip="Menü" AutomationProperties.Name="Menü"
+        <Button x:Name="MenuButton" Classes="icon" Focusable="False" ToolTip.Tip="{x:Static s:Strings.Menu}" AutomationProperties.Name="{x:Static s:Strings.Menu}"
                 WindowDecorationProperties.ElementRole="User">
           <PathIcon Data="{StaticResource IconMenu}" />
         </Button>
@@ -73,7 +74,7 @@
           <TextBlock Grid.Column="1" Text="{Binding DocumentName}" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"
                      MaxWidth="260" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
           <Ellipse Grid.Column="2" Width="7" Height="7" Fill="{DynamicResource DirtyDotBrush}" IsVisible="{Binding IsDirty}"
-                   VerticalAlignment="Center" ToolTip.Tip="Kaydedilmemiş değişiklik var" WindowDecorationProperties.ElementRole="TitleBar" />
+                   VerticalAlignment="Center" ToolTip.Tip="{x:Static s:Strings.UnsavedChangesTip}" WindowDecorationProperties.ElementRole="TitleBar" />
         </Grid>
       </Grid>
 
@@ -81,35 +82,35 @@
       <Border Classes="workflow" VerticalAlignment="Center" WindowDecorationProperties.ElementRole="User">
         <StackPanel Orientation="Horizontal" Spacing="2">
           <Button Classes="step" Command="{Binding TranscribeCommand}" Focusable="False"
-                  ToolTip.Tip="Konuşmayı tanı ve altyazı oluştur (Ctrl+T / ⌘T)">
+                  ToolTip.Tip="{x:Static s:Strings.TranscribeTip}">
             <StackPanel Orientation="Horizontal" Spacing="7">
               <Panel>
                 <PathIcon Data="{StaticResource IconMic}" Width="14" Height="14" IsVisible="{Binding !IsTranscribed}" />
                 <PathIcon Data="{StaticResource IconCheck}" Width="14" Height="14" Classes="done" IsVisible="{Binding IsTranscribed}" />
               </Panel>
-              <TextBlock Text="Transkribe" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static s:Strings.Transcribe}" VerticalAlignment="Center" />
             </StackPanel>
           </Button>
           <PathIcon Data="{StaticResource IconChevronRight}" Width="14" Height="14" Classes="joiner" />
           <Button Classes="step" Command="{Binding CorrectCommand}" Focusable="False"
-                  ToolTip.Tip="Yapay zekâ ile tanıma hatalarını düzelt">
+                  ToolTip.Tip="{x:Static s:Strings.CorrectTip}">
             <StackPanel Orientation="Horizontal" Spacing="7">
               <Panel>
                 <PathIcon Data="{StaticResource IconWand}" Width="14" Height="14" IsVisible="{Binding !IsCorrected}" />
                 <PathIcon Data="{StaticResource IconCheck}" Width="14" Height="14" Classes="done" IsVisible="{Binding IsCorrected}" />
               </Panel>
-              <TextBlock Text="Düzelt" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static s:Strings.Correct}" VerticalAlignment="Center" />
             </StackPanel>
           </Button>
           <PathIcon Data="{StaticResource IconChevronRight}" Width="14" Height="14" Classes="joiner" />
           <Button Classes="step" Command="{Binding TranslateCommand}" Focusable="False"
-                  ToolTip.Tip="Bir izi yapay zekâ ile başka dile çevirir (yeni iz, aynı zamanlama)">
+                  ToolTip.Tip="{x:Static s:Strings.TranslateTip}">
             <StackPanel Orientation="Horizontal" Spacing="7">
               <Panel>
                 <PathIcon Data="{StaticResource IconTranslate}" Width="14" Height="14" IsVisible="{Binding !IsTranslated}" />
                 <PathIcon Data="{StaticResource IconCheck}" Width="14" Height="14" Classes="done" IsVisible="{Binding IsTranslated}" />
               </Panel>
-              <TextBlock Text="Çevir" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static s:Strings.Translate}" VerticalAlignment="Center" />
             </StackPanel>
           </Button>
         </StackPanel>
@@ -118,29 +119,29 @@
       <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" WindowDecorationProperties.ElementRole="User">
         <!-- The words leave when the window is narrow (code-behind); the icon stays. -->
         <Button Classes="search" Command="{Binding CommandBox.ToggleCommand}" Focusable="False" ToolTip.Tip="{Binding CommandBoxTip}"
-                AutomationProperties.Name="Ara ya da komut">
+                AutomationProperties.Name="{x:Static s:Strings.SearchOrCommand}">
           <StackPanel Orientation="Horizontal" Spacing="8">
             <PathIcon Data="{StaticResource IconSearch}" Width="14" Height="14" />
             <StackPanel x:Name="SearchWords" Orientation="Horizontal" Spacing="14">
-              <TextBlock Text="Ara ya da komut" FontSize="12" VerticalAlignment="Center" />
+              <TextBlock Text="{x:Static s:Strings.SearchOrCommand}" FontSize="12" VerticalAlignment="Center" />
               <TextBlock Text="{Binding CommandBoxShortcut}" FontSize="11" VerticalAlignment="Center" />
             </StackPanel>
           </StackPanel>
         </Button>
-        <Button Classes="icon" Command="{Binding UndoCommand}" Focusable="False" ToolTip.Tip="Geri al (Ctrl+Z / ⌘Z)">
+        <Button Classes="icon" Command="{Binding UndoCommand}" Focusable="False" ToolTip.Tip="{x:Static s:Strings.UndoTip}">
           <PathIcon Data="{StaticResource IconUndo}" />
         </Button>
-        <Button Classes="icon" Command="{Binding RedoCommand}" Focusable="False" ToolTip.Tip="Yinele (Ctrl+Y / ⌘⇧Z)">
+        <Button Classes="icon" Command="{Binding RedoCommand}" Focusable="False" ToolTip.Tip="{x:Static s:Strings.RedoTip}">
           <PathIcon Data="{StaticResource IconRedo}" />
         </Button>
-        <Button Classes="icon" Command="{Binding PreferencesCommand}" Focusable="False" ToolTip.Tip="Tercihler">
+        <Button Classes="icon" Command="{Binding PreferencesCommand}" Focusable="False" ToolTip.Tip="{x:Static s:Strings.Preferences}">
           <PathIcon Data="{StaticResource IconCog}" />
         </Button>
         <Button Classes="accent" Command="{Binding ExportCommand}" Focusable="False" Margin="4,0,0,0"
-                ToolTip.Tip="Altyazı dosyası, altyazısı gömülü video veya açılıp kapanabilen altyazılı video (Ctrl/⌘+E)">
+                ToolTip.Tip="{x:Static s:Strings.ExportTip}">
           <StackPanel Orientation="Horizontal" Spacing="8">
             <PathIcon Data="{StaticResource IconDownload}" Width="15" Height="15" />
-            <TextBlock Text="Dışa aktar" VerticalAlignment="Center" />
+            <TextBlock Text="{x:Static s:Strings.Export}" VerticalAlignment="Center" />
           </StackPanel>
         </Button>
       </StackPanel>
@@ -156,7 +157,7 @@
           <ProgressBar Width="110" MinWidth="0" Height="4" MinHeight="4" CornerRadius="2" Minimum="0" Maximum="1" Value="{Binding Progress}"
                        IsIndeterminate="{Binding IsProgressIndeterminate}" VerticalAlignment="Center" />
           </Border>
-          <Button Classes="small" Content="İptal" Command="{Binding CancelJobCommand}" IsVisible="{Binding CanCancel}"
+          <Button Classes="small" Content="{x:Static s:Strings.CancelJob}" Command="{Binding CancelJobCommand}" IsVisible="{Binding CanCancel}"
                   Padding="10,2" Focusable="False" />
 
           <!-- Export queue: a button with a flyout listing the jobs (progress, cancel, show file). -->
@@ -166,8 +167,8 @@
               <Flyout Placement="TopEdgeAlignedRight">
                 <DockPanel Width="460" MaxHeight="420" Margin="4">
                   <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                    <Button DockPanel.Dock="Right" Content="Bitenleri temizle" Command="{Binding ClearFinishedCommand}" Padding="8,2" />
-                    <TextBlock Text="Dışa aktarma işleri" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button DockPanel.Dock="Right" Content="{x:Static s:Strings.ClearFinished}" Command="{Binding ClearFinishedCommand}" Padding="8,2" />
+                    <TextBlock Text="{x:Static s:Strings.ExportJobs}" FontWeight="SemiBold" VerticalAlignment="Center" />
                   </DockPanel>
                   <ScrollViewer>
                     <ItemsControl ItemsSource="{Binding Jobs}">
@@ -177,8 +178,8 @@
                             <StackPanel Spacing="4">
                               <DockPanel>
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
-                                  <Button Content="Göster" Command="{Binding RevealCommand}" IsVisible="{Binding IsDone}" Padding="8,2" />
-                                  <Button Content="İptal" Command="{Binding CancelCommand}" IsVisible="{Binding IsActive}" Padding="8,2" />
+                                  <Button Content="{x:Static s:Strings.Show}" Command="{Binding RevealCommand}" IsVisible="{Binding IsDone}" Padding="8,2" />
+                                  <Button Content="{x:Static s:Strings.CancelJob}" Command="{Binding CancelCommand}" IsVisible="{Binding IsActive}" Padding="8,2" />
                                 </StackPanel>
                                 <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding OutputPath}" VerticalAlignment="Center" />
                               </DockPanel>
@@ -207,13 +208,13 @@
     <Border DockPanel.Dock="Top" Classes="info" IsVisible="{Binding HasUpdate}" Padding="14,8">
       <DockPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-          <Button Classes="accent small" Content="Yeniden başlat ve güncelle" Command="{Binding RestartToUpdateCommand}"
+          <Button Classes="accent small" Content="{x:Static s:Strings.RestartAndUpdate}" Command="{Binding RestartToUpdateCommand}"
                   IsVisible="{Binding CanRestartToUpdate}" Focusable="False" />
-          <Button Classes="accent small" Content="Sürüm sayfasını aç" Command="{Binding OpenReleasePageCommand}"
+          <Button Classes="accent small" Content="{x:Static s:Strings.OpenReleasePage}" Command="{Binding OpenReleasePageCommand}"
                   IsVisible="{Binding OffersDownloadPage}" Focusable="False" />
-          <Button Classes="small" Content="Bu sürümü atla" Command="{Binding SkipUpdateCommand}"
+          <Button Classes="small" Content="{x:Static s:Strings.SkipThisVersion}" Command="{Binding SkipUpdateCommand}"
                   IsVisible="{Binding OffersDownloadPage}" Focusable="False" />
-          <Button Classes="ghost small" Content="Sonra" Command="{Binding DismissUpdateCommand}" Focusable="False" />
+          <Button Classes="ghost small" Content="{x:Static s:Strings.Later}" Command="{Binding DismissUpdateCommand}" Focusable="False" />
         </StackPanel>
         <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
           <PathIcon Data="{StaticResource IconLogo}" Width="16" Height="16" Foreground="{DynamicResource AccentBrush}" />
@@ -225,7 +226,7 @@
     <!-- Next step: shown when a job ends, gone when the user goes on in any way. -->
     <Border DockPanel.Dock="Top" Classes="info" Padding="14,6" Margin="12,10,12,0" IsVisible="{Binding NextStep, Converter={x:Static ObjectConverters.IsNotNull}}">
       <DockPanel>
-        <Button DockPanel.Dock="Right" Classes="ghost small" Content="Kapat" Command="{Binding DismissNextStepCommand}" Focusable="False" Margin="6,0,0,0" />
+        <Button DockPanel.Dock="Right" Classes="ghost small" Content="{x:Static s:Strings.Close}" Command="{Binding DismissNextStepCommand}" Focusable="False" Margin="6,0,0,0" />
         <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding NextStep.Actions, FallbackValue={x:Null}}" VerticalAlignment="Center">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
@@ -247,7 +248,7 @@
     <!-- Error banner (not an overlay: the native video surface would hide it on Windows). -->
     <Border DockPanel.Dock="Top" Classes="error" IsVisible="{Binding ErrorText, Converter={x:Static ObjectConverters.IsNotNull}}">
       <DockPanel>
-        <Button DockPanel.Dock="Right" Content="Kapat" Command="{Binding DismissErrorCommand}" Focusable="False" />
+        <Button DockPanel.Dock="Right" Content="{x:Static s:Strings.Close}" Command="{Binding DismissErrorCommand}" Focusable="False" />
         <SelectableTextBlock Text="{Binding ErrorText}" TextWrapping="Wrap" VerticalAlignment="Center" />
       </DockPanel>
     </Border>
@@ -258,8 +259,8 @@
     <ScrollViewer IsVisible="{Binding !HasProject}">
       <StackPanel MaxWidth="1040" Margin="40,48,40,32" Spacing="26">
         <StackPanel Spacing="6">
-          <TextBlock Text="Hoş geldin" FontSize="28" FontWeight="Bold" />
-          <TextBlock Text="Bir video aç, konuşmayı yazıya dök, düzelt, çevir ve altyazılı olarak dışa aktar." Classes="muted" FontSize="14" />
+          <TextBlock Text="{x:Static s:Strings.Welcome}" FontSize="28" FontWeight="Bold" />
+          <TextBlock Text="{x:Static s:Strings.WelcomeInfo}" Classes="muted" FontSize="14" />
         </StackPanel>
 
         <!-- Drop zone: the whole window accepts drops; this only shows where. -->
@@ -270,19 +271,19 @@
             <Border Width="56" Height="56" CornerRadius="16" Background="{DynamicResource AccentSoftBrush}" HorizontalAlignment="Center">
               <PathIcon Data="{StaticResource IconVideo}" Width="26" Height="26" Foreground="{DynamicResource AccentBrush}" />
             </Border>
-            <TextBlock Text="Video, ses ya da proje dosyasını buraya sürükle" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <TextBlock Text="{x:Static s:Strings.DropFileHere}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
             <TextBlock Text="MP4, MOV, MKV · WAV, MP3, M4A, FLAC · SRT, VTT, ASS · .lingocue" Classes="muted" HorizontalAlignment="Center" />
             <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center" Margin="0,4,0,0">
-              <Button Classes="accent" Content="Video veya ses aç" Command="{Binding OpenVideoCommand}" />
-              <Button Content="Proje aç" Command="{Binding OpenProjectCommand}" />
+              <Button Classes="accent" Content="{x:Static s:Strings.OpenVideoOrAudio}" Command="{Binding OpenVideoCommand}" />
+              <Button Content="{x:Static s:Strings.OpenProject}" Command="{Binding OpenProjectCommand}" />
             </StackPanel>
           </StackPanel>
         </Panel>
 
         <Grid ColumnDefinitions="2*,24,*">
           <StackPanel Spacing="12">
-            <TextBlock Text="SON AÇILANLAR" Classes="section" />
-            <TextBlock Text="Henüz açılmış bir dosya yok." Classes="muted" IsVisible="{Binding !HasRecentFiles}" />
+            <TextBlock Text="{x:Static s:Strings.RecentFilesHeading}" Classes="section" />
+            <TextBlock Text="{x:Static s:Strings.NoFilesOpenedYet}" Classes="muted" IsVisible="{Binding !HasRecentFiles}" />
             <ItemsControl ItemsSource="{Binding RecentFiles}">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
@@ -313,7 +314,7 @@
           </StackPanel>
 
           <StackPanel Grid.Column="2" Spacing="12">
-            <TextBlock Text="HAZIRLIK" Classes="section" />
+            <TextBlock Text="{x:Static s:Strings.SetupHeading}" Classes="section" />
             <Border Classes="panel" Padding="14,4">
               <ItemsControl ItemsSource="{Binding Readiness}">
                 <ItemsControl.ItemTemplate>
@@ -357,7 +358,7 @@
             </views:SafeAreaOverlay>
             <!-- Grab the subtitle: a transparent layer over the picture that draws only the frame and the guides. -->
             <views:SubtitleHandleOverlay VideoWidth="{Binding VideoWidth}" VideoHeight="{Binding VideoHeight}" Handles="{Binding SubtitleHandles}"
-                                         AutomationProperties.Name="Altyazının yeri; ok tuşlarıyla taşınır">
+                                         AutomationProperties.Name="{x:Static s:Strings.SubtitleHandleName}">
               <views:SubtitleHandleOverlay.IsVisible>
                 <MultiBinding Converter="{x:Static BoolConverters.And}">
                   <Binding Path="HasMedia" />
@@ -371,9 +372,9 @@
             </Border>
             <!-- An audio file plays on a blank picture (mpv makes it); the note says why it is empty. -->
             <TextBlock Classes="placeholder" IsVisible="{Binding IsAudioOnly}" Opacity="0.6"
-                       Text="♪ Ses dosyası: görüntü yok, altyazılar burada önizlenir." />
+                       Text="{x:Static s:Strings.AudioOnlyInfo}" />
             <TextBlock Classes="placeholder" IsVisible="{Binding !HasMedia}"
-                       Text="Video veya Ses Aç ile bir dosya seçin veya buraya sürükleyin (MP4, MOV, MKV, WAV, MP3, M4A…).&#x0a;Altyazı (SRT, VTT, ASS) ve .lingocue projeleri de sürüklenebilir." />
+                       Text="{x:Static s:Strings.EmptyVideoHelp}" />
           </Panel>
         </Border>
 
@@ -382,22 +383,22 @@
         <DockPanel DataContext="{Binding Player}" x:DataType="vm:PlayerViewModel"
                    IsEnabled="{Binding IsLoaded}">
           <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="4">
-            <Button Classes="transport" Command="{Binding JumpBackCommand}" ToolTip.Tip="5 sn geri (←)">
+            <Button Classes="transport" Command="{Binding JumpBackCommand}" ToolTip.Tip="{x:Static s:Strings.BackFiveSecondsTip}">
               <PathIcon Data="M11,18V6L2.5,12L11,18M11.5,12L20,18V6L11.5,12Z" />
             </Button>
-            <Button Classes="transport" Command="{Binding FrameBackCommand}" ToolTip.Tip="Önceki kare (Shift+←)">
+            <Button Classes="transport" Command="{Binding FrameBackCommand}" ToolTip.Tip="{x:Static s:Strings.PreviousFrameTip}">
               <PathIcon Data="M6,18V6H8V18H6M9.5,12L18,6V18L9.5,12Z" />
             </Button>
-            <Button Classes="transport play" Command="{Binding TogglePlayPauseCommand}" ToolTip.Tip="Oynat / Duraklat (Boşluk)">
+            <Button Classes="transport play" Command="{Binding TogglePlayPauseCommand}" ToolTip.Tip="{x:Static s:Strings.PlayPauseTip}">
               <Panel>
                 <PathIcon Data="M8,5.14V19.14L19,12.14L8,5.14Z" IsVisible="{Binding !IsPlaying}" />
                 <PathIcon Data="M14,19H18V5H14M6,19H10V5H6V19Z" IsVisible="{Binding IsPlaying}" />
               </Panel>
             </Button>
-            <Button Classes="transport" Command="{Binding FrameForwardCommand}" ToolTip.Tip="Sonraki kare (Shift+→)">
+            <Button Classes="transport" Command="{Binding FrameForwardCommand}" ToolTip.Tip="{x:Static s:Strings.NextFrameTip}">
               <PathIcon Data="M16,18H18V6H16M6,18L14.5,12L6,6V18Z" />
             </Button>
-            <Button Classes="transport" Command="{Binding JumpForwardCommand}" ToolTip.Tip="5 sn ileri (→)">
+            <Button Classes="transport" Command="{Binding JumpForwardCommand}" ToolTip.Tip="{x:Static s:Strings.ForwardFiveSecondsTip}">
               <PathIcon Data="M13,6V18L21.5,12M4,18L12.5,12L4,6V18Z" />
             </Button>
           </StackPanel>
@@ -415,7 +416,7 @@
         <!-- Timeline: drawn in code (TimelineControl); tooltip lists the mouse actions. -->
         <Border Grid.Row="3" Classes="panel" Padding="0" ClipToBounds="True">
           <views:TimelineControl DataContext="{Binding Timeline}"
-                                 ToolTip.Tip="Tıkla: oraya git · Bloğu sürükle: kaydır · Kenarı sürükle: başlangıç/bitiş · Tekerlek: kaydır · Ctrl/⌘+tekerlek: yakınlaştır" />
+                                 ToolTip.Tip="{x:Static s:Strings.TimelineTip}" />
         </Border>
       </Grid>
 
@@ -426,10 +427,10 @@
        <DockPanel>
         <!-- Tracks as buttons: one click switches; "İzler…" opens track management. Wraps with many tracks. -->
         <DockPanel DockPanel.Dock="Top" Margin="12,12,12,0" IsVisible="{Binding HasProject}">
-          <Button DockPanel.Dock="Right" Content="İzler…" Command="{Binding ManageTracksCommand}" Margin="8,0,0,0" Focusable="False" VerticalAlignment="Top"
-                  ToolTip.Tip="İzleri yönet: ad, dil, sıra, çoğalt, sil, zamanlamayı kaynaktan al" />
+          <Button DockPanel.Dock="Right" Content="{x:Static s:Strings.TracksEllipsis}" Command="{Binding ManageTracksCommand}" Margin="8,0,0,0" Focusable="False" VerticalAlignment="Top"
+                  ToolTip.Tip="{x:Static s:Strings.ManageTracksTip}" />
           <ListBox Classes="tracks" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack}" SelectionMode="AlwaysSelected" Focusable="False"
-                   MaxHeight="110" VerticalAlignment="Center" AutomationProperties.Name="Düzenlenen iz">
+                   MaxHeight="110" VerticalAlignment="Center" AutomationProperties.Name="{x:Static s:Strings.TrackBeingEdited}">
             <ListBox.ItemsPanel>
               <ItemsPanelTemplate>
                 <WrapPanel Orientation="Horizontal" />
@@ -437,7 +438,7 @@
             </ListBox.ItemsPanel>
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="sub:SubtitleTrack">
-                <StackPanel Orientation="Horizontal" Spacing="6" ToolTip.Tip="{Binding Cues.Count, StringFormat='{}{0} satır'}">
+                <StackPanel Orientation="Horizontal" Spacing="6" ToolTip.Tip="{Binding Cues.Count, StringFormat={x:Static s:Strings.LinesInTrack}}">
                   <TextBlock Text="{Binding Name}" MaxWidth="190" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                   <TextBlock Text="{Binding Language}" Classes="muted small" VerticalAlignment="Center" />
                 </StackPanel>
@@ -447,51 +448,51 @@
         </DockPanel>
         <!-- Lines / Style / QA tabs: the video stays visible while styling. -->
         <TabControl Classes="segmented" SelectedIndex="{Binding SelectedPanel}">
-          <TabItem Header="Satırlar">
+          <TabItem Header="{x:Static s:Strings.Lines}">
         <DockPanel DataContext="{Binding Editor}" x:DataType="vm:SubtitleEditorViewModel">
 
           <!-- Summary and list actions; the actions wrap in a narrow panel. -->
           <StackPanel DockPanel.Dock="Top" Margin="12,10,12,8" Spacing="8">
             <DockPanel>
-              <CheckBox DockPanel.Dock="Right" Content="Oynatmayı takip et" IsChecked="{Binding FollowPlayback}" Focusable="False" />
+              <CheckBox DockPanel.Dock="Right" Content="{x:Static s:Strings.FollowPlayback}" IsChecked="{Binding FollowPlayback}" Focusable="False" />
               <TextBlock Text="{Binding Summary}" Classes="muted small" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             </DockPanel>
             <WrapPanel ItemSpacing="6" LineSpacing="6">
-              <Button Classes="small" Content="+ Satır" Command="{Binding AddCueCommand}" Focusable="False"
-                      ToolTip.Tip="Oynatma konumuna yeni satır ekle (Ctrl+Enter)" />
-              <Button Classes="small" Content="Böl" Command="{Binding SplitCueCommand}" Focusable="False"
-                      ToolTip.Tip="Seçili satırı böl (Ctrl+B)" />
-              <Button Classes="small" Content="Birleştir" Command="{Binding MergeWithNextCommand}" Focusable="False"
-                      ToolTip.Tip="Sonraki satırla birleştir (Ctrl+M)" />
-              <Button Classes="small danger" Content="Sil" Command="{Binding DeleteCueCommand}" Focusable="False"
-                      ToolTip.Tip="Seçili satırı sil" />
+              <Button Classes="small" Content="{x:Static s:Strings.AddLine}" Command="{Binding AddCueCommand}" Focusable="False"
+                      ToolTip.Tip="{x:Static s:Strings.AddLineTip}" />
+              <Button Classes="small" Content="{x:Static s:Strings.Split}" Command="{Binding SplitCueCommand}" Focusable="False"
+                      ToolTip.Tip="{x:Static s:Strings.SplitLineTip}" />
+              <Button Classes="small" Content="{x:Static s:Strings.Merge}" Command="{Binding MergeWithNextCommand}" Focusable="False"
+                      ToolTip.Tip="{x:Static s:Strings.MergeLinesTip}" />
+              <Button Classes="small danger" Content="{x:Static s:Strings.Delete}" Command="{Binding DeleteCueCommand}" Focusable="False"
+                      ToolTip.Tip="{x:Static s:Strings.DeleteLineTip}" />
               <CheckBox Content="{Binding FilterLabel}" IsChecked="{Binding ShowChangedOnly}" Focusable="False"
                         IsVisible="{Binding HasSourceTrack}" Margin="6,0,0,0"
                         ToolTip.Tip="{Binding FilterTip}" />
               <!-- Mixed-language track: show only the lines of one language. -->
               <ComboBox Classes="small" ItemsSource="{Binding LanguageFilterOptions}" SelectedItem="{Binding SelectedLanguageFilter}"
                         IsVisible="{Binding IsMixedLanguage}" Focusable="False" MinWidth="120"
-                        ToolTip.Tip="Yalnızca bu dildeki satırları göster" />
+                        ToolTip.Tip="{x:Static s:Strings.LanguageFilterTip}" />
             </WrapPanel>
           </StackPanel>
 
           <!-- Find / replace bar (Ctrl/⌘+F); Enter in the search box finds the next match. -->
           <Border DockPanel.Dock="Top" Classes="well" Margin="12,0,12,8" IsVisible="{Binding IsFindOpen}">
             <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="6" RowSpacing="6">
-              <TextBox x:Name="FindBox" Text="{Binding FindText}" PlaceholderText="Bul (Türkçe büyük/küçük harf kurallarıyla)" />
+              <TextBox x:Name="FindBox" Text="{Binding FindText}" PlaceholderText="{x:Static s:Strings.FindPlaceholder}" />
               <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                <Button Classes="icon" Content="↑" Command="{Binding FindPreviousCommand}" ToolTip.Tip="Önceki (Shift+Enter)" Focusable="False" />
-                <Button Classes="icon" Content="↓" Command="{Binding FindNextCommand}" ToolTip.Tip="Sonraki (Enter)" Focusable="False" />
-                <Button Classes="icon" Content="✕" Command="{Binding CloseFindCommand}" ToolTip.Tip="Kapat (Esc)" Focusable="False" />
+                <Button Classes="icon" Content="↑" Command="{Binding FindPreviousCommand}" ToolTip.Tip="{x:Static s:Strings.PreviousMatchTip}" Focusable="False" />
+                <Button Classes="icon" Content="↓" Command="{Binding FindNextCommand}" ToolTip.Tip="{x:Static s:Strings.NextMatchTip}" Focusable="False" />
+                <Button Classes="icon" Content="✕" Command="{Binding CloseFindCommand}" ToolTip.Tip="{x:Static s:Strings.CloseFindTip}" Focusable="False" />
               </StackPanel>
-              <TextBox Grid.Row="1" Text="{Binding ReplaceText}" PlaceholderText="Değiştir" />
+              <TextBox Grid.Row="1" Text="{Binding ReplaceText}" PlaceholderText="{x:Static s:Strings.Replace}" />
               <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="4">
-                <Button Content="Değiştir" Command="{Binding ReplaceOneCommand}" Focusable="False" />
-                <Button Content="Tümü" Command="{Binding ReplaceAllCommand}" Focusable="False" ToolTip.Tip="Hepsini değiştir (tek adımda geri alınabilir)" />
+                <Button Content="{x:Static s:Strings.Replace}" Command="{Binding ReplaceOneCommand}" Focusable="False" />
+                <Button Content="{x:Static s:Strings.All}" Command="{Binding ReplaceAllCommand}" Focusable="False" ToolTip.Tip="{x:Static s:Strings.ReplaceAllTip}" />
               </StackPanel>
               <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12">
-                <CheckBox Content="Büyük/küçük harf" IsChecked="{Binding MatchCase}" Focusable="False" />
-                <CheckBox Content="Tam kelime" IsChecked="{Binding WholeWord}" Focusable="False" />
+                <CheckBox Content="{x:Static s:Strings.MatchCase}" IsChecked="{Binding MatchCase}" Focusable="False" />
+                <CheckBox Content="{x:Static s:Strings.WholeWord}" IsChecked="{Binding WholeWord}" Focusable="False" />
                 <TextBlock Text="{Binding FindStatus}" Classes="muted" VerticalAlignment="Center" />
               </StackPanel>
             </Grid>
@@ -502,20 +503,20 @@
             <StackPanel Spacing="8">
               <Grid ColumnDefinitions="*,12,*">
                 <StackPanel Spacing="4">
-                  <TextBlock Text="Başlangıç" Classes="muted small" />
+                  <TextBlock Text="{x:Static s:Strings.StartTime}" Classes="muted small" />
                   <DockPanel>
                     <Button DockPanel.Dock="Right" Classes="icon" Command="{Binding SetStartToPlayheadCommand}" Focusable="False"
-                            ToolTip.Tip="Başlangıcı oynatma konumuna al ([)" Margin="4,0,0,0">
+                            ToolTip.Tip="{x:Static s:Strings.SetStartTip}" Margin="4,0,0,0">
                       <PathIcon Data="{StaticResource IconClock}" />
                     </Button>
                     <TextBox Classes="mono" Text="{Binding SelectedCue.StartInput, UpdateSourceTrigger=LostFocus, FallbackValue=''}" x:Name="StartBox" />
                   </DockPanel>
                 </StackPanel>
                 <StackPanel Grid.Column="2" Spacing="4">
-                  <TextBlock Text="Bitiş" Classes="muted small" />
+                  <TextBlock Text="{x:Static s:Strings.End}" Classes="muted small" />
                   <DockPanel>
                     <Button DockPanel.Dock="Right" Classes="icon" Command="{Binding SetEndToPlayheadCommand}" Focusable="False"
-                            ToolTip.Tip="Bitişi oynatma konumuna al (])" Margin="4,0,0,0">
+                            ToolTip.Tip="{x:Static s:Strings.SetEndTip}" Margin="4,0,0,0">
                       <PathIcon Data="{StaticResource IconClock}" />
                     </Button>
                     <TextBox Classes="mono" Text="{Binding SelectedCue.EndInput, UpdateSourceTrigger=LostFocus, FallbackValue=''}" />
@@ -525,18 +526,18 @@
 
               <TextBox MinHeight="64" Text="{Binding SelectedCue.Text, FallbackValue=''}"
                        AcceptsReturn="True" TextWrapping="Wrap" x:Name="CueTextBox"
-                       PlaceholderText="Altyazı metni (Enter ile yeni satır)" />
+                       PlaceholderText="{x:Static s:Strings.SubtitleTextPlaceholder}" />
 
               <Grid ColumnDefinitions="Auto,160,Auto,*" ColumnSpacing="8">
-                <TextBlock Text="Konuşmacı" Classes="muted small" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static s:Strings.Speaker}" Classes="muted small" VerticalAlignment="Center" />
                 <TextBox Grid.Column="1" Text="{Binding SelectedCue.Speaker, FallbackValue=''}" />
                 <!-- Rename all speakers at once: the flyout lists each one with its line count; Uygula is one undo step. -->
-                <Button Grid.Column="2" Classes="small" Content="Adlandır…" IsVisible="{Binding HasSpeakers}"
-                        Command="{Binding LoadSpeakerNamesCommand}" ToolTip.Tip="Konuşmacıları tüm satırlarda yeniden adlandır">
+                <Button Grid.Column="2" Classes="small" Content="{x:Static s:Strings.Rename}" IsVisible="{Binding HasSpeakers}"
+                        Command="{Binding LoadSpeakerNamesCommand}" ToolTip.Tip="{x:Static s:Strings.RenameSpeakersTip}">
                   <Button.Flyout>
                     <Flyout Placement="BottomEdgeAlignedLeft">
                       <StackPanel Spacing="8" MinWidth="280">
-                        <TextBlock Text="Konuşmacıları adlandır" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Static s:Strings.RenameSpeakers}" FontWeight="SemiBold" />
                         <ItemsControl ItemsSource="{Binding SpeakerNames}">
                           <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:SpeakerNameRow">
@@ -548,7 +549,7 @@
                             </DataTemplate>
                           </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <Button Content="Uygula" Classes="accent" HorizontalAlignment="Right" Command="{Binding ApplySpeakerNamesCommand}" />
+                        <Button Content="{x:Static s:Strings.Apply}" Classes="accent" HorizontalAlignment="Right" Command="{Binding ApplySpeakerNamesCommand}" />
                       </StackPanel>
                     </Flyout>
                   </Button.Flyout>
@@ -560,7 +561,7 @@
               <!-- The line's language: one button per language; Ctrl+Shift+L moves to the next one. -->
               <StackPanel Orientation="Horizontal" Spacing="6">
                 <TextBlock Classes="muted small" VerticalAlignment="Center">
-                  <Run Text="Dil: " /><Run Text="{Binding SelectedCue.LanguageBadge, Mode=OneWay, FallbackValue=''}" FontWeight="SemiBold" />
+                  <Run Text="{x:Static s:Strings.LanguageLabel}" /><Run Text="{Binding SelectedCue.LanguageBadge, Mode=OneWay, FallbackValue=''}" FontWeight="SemiBold" />
                 </TextBlock>
                 <ItemsControl ItemsSource="{Binding LanguageChoices}">
                   <ItemsControl.ItemsPanel>
@@ -570,7 +571,7 @@
                     <DataTemplate x:DataType="x:String">
                       <Button Classes="small" Focusable="False" Content="{Binding Converter={x:Static views:Converters.LanguageBadge}}"
                               Command="{Binding $parent[ItemsControl].((vm:SubtitleEditorViewModel)DataContext).SetLanguageCommand}"
-                              CommandParameter="{Binding}" ToolTip.Tip="Satırın dilini değiştir (Ctrl+Shift+L: sıradaki dil)" />
+                              CommandParameter="{Binding}" ToolTip.Tip="{x:Static s:Strings.LineLanguageTip}" />
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -578,7 +579,7 @@
 
               <!-- Words speech recognition was unsure of: each one plays from just before it. -->
               <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding SelectedCue.HasDoubtfulWords, FallbackValue=False}">
-                <TextBlock Classes="muted small" Text="Emin olunmayan kelimeler:" VerticalAlignment="Center" />
+                <TextBlock Classes="muted small" Text="{x:Static s:Strings.UncertainWords}" VerticalAlignment="Center" />
                 <ItemsControl ItemsSource="{Binding SelectedCue.DoubtfulWords, FallbackValue={x:Null}}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -589,7 +590,7 @@
                     <DataTemplate x:DataType="sub:Word">
                       <Button Classes="small doubtful" Margin="0,0,6,0" Focusable="False"
                               Command="{Binding $parent[ItemsControl].((vm:SubtitleEditorViewModel)DataContext).PlayWordCommand}"
-                              CommandParameter="{Binding}" ToolTip.Tip="Bu kelimeden biraz önceden oynat">
+                              CommandParameter="{Binding}" ToolTip.Tip="{x:Static s:Strings.PlayWordTip}">
                         <TextBlock Text="{Binding Text}" />
                       </Button>
                     </DataTemplate>
@@ -600,13 +601,13 @@
               <!-- Original text from the source track, for corrected/translated tracks. -->
               <DockPanel IsVisible="{Binding SelectedCue.HasOriginal, FallbackValue=False}">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" Margin="8,0,0,0">
-                  <Button Classes="small" Content="Orijinale dön" Command="{Binding RevertToOriginalCommand}" Focusable="False"
+                  <Button Classes="small" Content="{x:Static s:Strings.BackToOriginal}" Command="{Binding RevertToOriginalCommand}" Focusable="False"
                           IsEnabled="{Binding SelectedCue.IsChanged, FallbackValue=False}" />
-                  <Button Classes="small" Content="Kontrol edildi" Command="{Binding MarkReviewedCommand}" Focusable="False"
+                  <Button Classes="small" Content="{x:Static s:Strings.Reviewed}" Command="{Binding MarkReviewedCommand}" Focusable="False"
                           IsVisible="{Binding SelectedCue.IsFlagged, FallbackValue=False}" />
                 </StackPanel>
                 <TextBlock Classes="muted small" TextWrapping="Wrap" VerticalAlignment="Center">
-                  <Run Text="Orijinal: " /><Run Text="{Binding SelectedCue.OriginalText, FallbackValue='', Mode=OneWay}" Foreground="{DynamicResource SecondaryTextBrush}" />
+                  <Run Text="{x:Static s:Strings.OriginalLabel}" /><Run Text="{Binding SelectedCue.OriginalText, FallbackValue='', Mode=OneWay}" Foreground="{DynamicResource SecondaryTextBrush}" />
                 </TextBlock>
               </DockPanel>
             </StackPanel>
@@ -623,7 +624,7 @@
                              HorizontalAlignment="Right" Margin="0,10,0,0" />
                   <StackPanel Grid.Column="2" Margin="12,8,8,8" Spacing="3">
                     <TextBlock Classes="mono muted" FontSize="11">
-                      <Run Text="{Binding StartText, Mode=OneWay}" /><Run Text=" → " /><Run Text="{Binding EndText, Mode=OneWay}" /><Run Text="   " /><Run Text="{Binding DurationText, Mode=OneWay}" /><Run Text=" sn" />
+                      <Run Text="{Binding StartText, Mode=OneWay}" /><Run Text=" → " /><Run Text="{Binding EndText, Mode=OneWay}" /><Run Text="   " /><Run Text="{Binding DurationText, Mode=OneWay}" /><Run Text="{x:Static s:Strings.SecondsUnit}" />
                     </TextBlock>
                     <TextBlock Text="{Binding OneLineText}" TextTrimming="CharacterEllipsis"
                                Classes.hasError="{Binding HasError}" ToolTip.Tip="{Binding TextTip}" />
@@ -632,13 +633,13 @@
                     <Border Classes="chip" IsVisible="{Binding HasSpeaker}" MinWidth="30" ToolTip.Tip="{Binding Speaker}">
                       <TextBlock Text="{Binding SpeakerBadge}" />
                     </Border>
-                    <Border Classes="chip" IsVisible="{Binding ShowLanguage}" MinWidth="30" ToolTip.Tip="Satırın dili">
+                    <Border Classes="chip" IsVisible="{Binding ShowLanguage}" MinWidth="30" ToolTip.Tip="{x:Static s:Strings.LanguageOfTheLine}">
                       <TextBlock Text="{Binding LanguageBadge}" />
                     </Border>
                     <TextBlock Text="{Binding MarkGlyph}" ToolTip.Tip="{Binding MarkTip}" Classes="mark"
                                Classes.review="{Binding NeedsReview}" Classes.failed="{Binding LlmFailed}" />
                     <Border Classes="chip" Classes.ok="{Binding CpsOk}" Classes.warn="{Binding CpsHigh}" Classes.err="{Binding CpsTooHigh}"
-                            MinWidth="46" ToolTip.Tip="Okuma hızı (karakter/sn)">
+                            MinWidth="46" ToolTip.Tip="{x:Static s:Strings.ReadingSpeedTip}">
                       <TextBlock Text="{Binding CpsText}" />
                     </Border>
                   </StackPanel>
@@ -648,14 +649,14 @@
           </ListBox>
         </DockPanel>
           </TabItem>
-          <TabItem Header="Stil">
+          <TabItem Header="{x:Static s:Strings.Style}">
             <views:StyleEditorView DataContext="{Binding StyleEditor}" />
           </TabItem>
           <!-- QA: every rule problem of the track; picking one selects the line and seeks there. -->
           <TabItem>
             <TabItem.Header>
               <StackPanel Orientation="Horizontal" Spacing="6">
-                <TextBlock Text="Kontrol" VerticalAlignment="Center" />
+                <TextBlock Text="{x:Static s:Strings.Checks}" VerticalAlignment="Center" />
                 <Border Classes="chip warn" Padding="6,0" IsVisible="{Binding Quality.HasIssues, FallbackValue=False}">
                   <TextBlock Text="{Binding Quality.IssueCount, FallbackValue=''}" />
                 </Border>
@@ -665,28 +666,28 @@
               <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="12,10,12,10">
                 <Grid ColumnDefinitions="*,8,*,8,*">
                   <Border Classes="tile err">
-                    <StackPanel><TextBlock Text="{Binding ErrorCount}" Classes="tilevalue" /><TextBlock Text="hata" Classes="small" /></StackPanel>
+                    <StackPanel><TextBlock Text="{Binding ErrorCount}" Classes="tilevalue" /><TextBlock Text="{x:Static s:Strings.Errors}" Classes="small" /></StackPanel>
                   </Border>
                   <Border Grid.Column="2" Classes="tile warn">
-                    <StackPanel><TextBlock Text="{Binding WarningCount}" Classes="tilevalue" /><TextBlock Text="uyarı" Classes="small" /></StackPanel>
+                    <StackPanel><TextBlock Text="{Binding WarningCount}" Classes="tilevalue" /><TextBlock Text="{x:Static s:Strings.Warnings}" Classes="small" /></StackPanel>
                   </Border>
                   <Border Grid.Column="4" Classes="tile ok">
-                    <StackPanel><TextBlock Text="{Binding CleanCount}" Classes="tilevalue" /><TextBlock Text="sorunsuz satır" Classes="small" /></StackPanel>
+                    <StackPanel><TextBlock Text="{Binding CleanCount}" Classes="tilevalue" /><TextBlock Text="{x:Static s:Strings.LinesWithoutIssues}" Classes="small" /></StackPanel>
                   </Border>
                 </Grid>
                 <Grid ColumnDefinitions="*,8,*">
                   <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding FixOverlapsCommand}" Focusable="False"
-                          ToolTip.Tip="Üst üste binen satırları bir sonrakinin hemen öncesinde bitirir">
+                          ToolTip.Tip="{x:Static s:Strings.FixOverlapsTip}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                       <PathIcon Data="{StaticResource IconWrench}" Width="14" Height="14" />
-                      <TextBlock Text="Çakışmaları gider" />
+                      <TextBlock Text="{x:Static s:Strings.FixOverlaps}" />
                     </StackPanel>
                   </Button>
                   <Button Grid.Column="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding ExtendForReadingSpeedCommand}" Focusable="False"
-                          ToolTip.Tip="Hızlı okunan satırları, sonraki satıra değmeden hedef okuma hızına kadar uzatır">
+                          ToolTip.Tip="{x:Static s:Strings.ExtendForSpeedTip}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                       <PathIcon Data="{StaticResource IconClock}" Width="14" Height="14" />
-                      <TextBlock Text="Okuma hızı için uzat" />
+                      <TextBlock Text="{x:Static s:Strings.ExtendForReadingSpeed}" />
                     </StackPanel>
                   </Button>
                 </Grid>
@@ -706,7 +707,7 @@
                       <StackPanel Grid.Column="2" Margin="12,9" Spacing="2">
                         <TextBlock Text="{Binding Issue.Message}" TextWrapping="Wrap" />
                         <TextBlock Classes="muted small">
-                          <Run Text="Satır " /><Run Text="{Binding Issue.Number, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding TimeText, Mode=OneWay}" FontFamily="{DynamicResource MonoFont}" />
+                          <Run Text="{x:Static s:Strings.LineLabel}" /><Run Text="{Binding Issue.Number, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding TimeText, Mode=OneWay}" FontFamily="{DynamicResource MonoFont}" />
                         </TextBlock>
                       </StackPanel>
                     </Grid>

@@ -60,9 +60,9 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
     public bool HasSelection => SelectedCue is not null;
 
     public string Summary => Cues.Count == 0
-        ? "Altyazı yok"
-        : $"{Cues.Count} satır · {Cues.Count(c => c.HasError)} hata · {Cues.Count(c => c.HasWarning)} uyarı" +
-          (!HasSourceTrack ? string.Empty : IsTranslation ? $" · {ReviewCount} kontrol bekliyor" : $" · {ChangedCount} değişti · {ReviewCount} kontrol bekliyor");
+        ? Strings.NoTrack
+        : Strings.TrackSummary.With(Cues.Count, Cues.Count(c => c.HasError), Cues.Count(c => c.HasWarning)) +
+          (!HasSourceTrack ? string.Empty : IsTranslation ? Strings.SummaryToReview.With(ReviewCount) : Strings.SummaryChangedAndToReview.With(ChangedCount, ReviewCount));
 
     /// <summary>Reading rules for a track language (English allows a higher reading speed than Turkish).</summary>
     public Func<string?, ReadingRules> RulesFor { get; set; } = _ => ReadingRules.Default;
@@ -104,11 +104,11 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(FilterLabel), nameof(FilterTip))]
     public partial bool IsTranslation { get; private set; }
 
-    public string FilterLabel => IsTranslation ? "Kontrol bekleyenler" : "Değişenler";
+    public string FilterLabel => IsTranslation ? Strings.ToReview : Strings.Changed;
 
     public string FilterTip => IsTranslation
-        ? "Yalnızca kontrol bekleyen ya da çevrilemeyen satırları göster"
-        : "Yalnızca yapay zekânın değiştirdiği ya da kontrol bekleyen satırları göster";
+        ? Strings.ShowToReviewTip
+        : Strings.ShowChangedTip;
 
     /// <summary>The grid's rows: the live list, or a snapshot of the interesting lines while filtering.</summary>
     public IEnumerable<CueViewModel> VisibleCues => ShowChangedOnly || LanguageFilter is not null
@@ -182,7 +182,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
 
     /// <summary>The language filter's entries: all languages, then each language of the track.</summary>
     public IReadOnlyList<LanguageOption> LanguageFilterOptions =>
-        [new(null, "Tüm diller"), .. (_track?.SpokenLanguages() ?? []).Select(l => new LanguageOption(LanguageCodes.Primary(l), $"{LanguageCodes.Badge(l)} · {LanguageCodes.DisplayName(l)}"))];
+        [new(null, Strings.AllLanguages), .. (_track?.SpokenLanguages() ?? []).Select(l => new LanguageOption(LanguageCodes.Primary(l), $"{LanguageCodes.Badge(l)} · {LanguageCodes.DisplayName(l)}"))];
 
     public LanguageOption? SelectedLanguageFilter
     {
@@ -516,7 +516,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
     {
         _matchIndex = -1;
         var count = Matches().Count;
-        FindStatus = FindText.Length == 0 ? null : count == 0 ? "Bulunamadı" : $"{count} eşleşme";
+        FindStatus = FindText.Length == 0 ? null : count == 0 ? Strings.NoMatch : Strings.MatchCount.With(count);
     }
 
     private List<Core.Text.TextMatch> Matches()
@@ -535,7 +535,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
         var matches = Matches();
         if (matches.Count == 0)
         {
-            FindStatus = FindText.Length == 0 ? null : "Bulunamadı";
+            FindStatus = FindText.Length == 0 ? null : Strings.NoMatch;
             return;
         }
 
@@ -566,7 +566,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
         var matches = Matches();
         if (matches.Count == 0)
         {
-            FindStatus = "Bulunamadı";
+            FindStatus = Strings.NoMatch;
             return;
         }
 
@@ -584,7 +584,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
         }
         else
         {
-            FindStatus = "Hepsi değiştirildi";
+            FindStatus = Strings.AllReplaced;
         }
     }
 
@@ -594,7 +594,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
         var matches = Matches();
         if (matches.Count == 0)
         {
-            FindStatus = "Bulunamadı";
+            FindStatus = Strings.NoMatch;
             return;
         }
 
@@ -614,7 +614,7 @@ public sealed partial class SubtitleEditorViewModel : ViewModelBase
         });
 
         _matchIndex = -1;
-        FindStatus = $"{matches.Count} yerde değiştirildi";
+        FindStatus = Strings.ReplacedCount.With(matches.Count);
     }
 
     // ---------------------------------------------------------------- timing and structure edits

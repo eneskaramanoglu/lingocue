@@ -16,52 +16,52 @@ public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions
 
     public static NextStep AfterTranscription(int lines, int doubtful, int withProblems, ICommand check, ICommand correct, ICommand translate)
     {
-        var text = $"Yazıya dökme bitti: {Count(lines)} satır."
-                   + (doubtful > 0 ? $" {Count(doubtful)} satırda emin olunmayan kelime var." : string.Empty)
-                   + (withProblems > 0 ? $" {Count(withProblems)} satırda hız ya da uzunluk uyarısı var." : string.Empty);
+        var text = Strings.TranscriptionDone.With(Count(lines))
+                   + (doubtful > 0 ? Strings.LinesWithDoubtfulWords.With(Count(doubtful)) : string.Empty)
+                   + (withProblems > 0 ? Strings.LinesWithWarnings.With(Count(withProblems)) : string.Empty);
         List<NextStepAction> actions = [];
         if (withProblems > 0)
         {
-            actions.Add(new("Uyarıları göster", check));
+            actions.Add(new(Strings.ShowWarnings, check));
         }
 
-        actions.Add(new("Çevir…", translate));
-        actions.Add(new("Şimdi düzelt…", correct, IsPrimary: true));
+        actions.Add(new(Strings.TranslateEllipsis, translate));
+        actions.Add(new(Strings.CorrectNow, correct, IsPrimary: true));
         return new(text, actions);
     }
 
     public static NextStep AfterCorrection(int changed, int review, int failed, ICommand showChanged, ICommand retry, ICommand translate)
     {
-        var text = (changed > 0 ? $"Düzeltme bitti: {Count(changed)} satır değişti" : "Düzeltme bitti: değişen satır yok") + Rest(review, failed);
+        var text = (changed > 0 ? Strings.CorrectionDone.With(Count(changed)) : Strings.CorrectionChangedNothing) + Rest(review, failed);
         List<NextStepAction> actions = [];
         if (changed + review > 0)
         {
-            actions.Add(new("Değişenleri göster", showChanged));
+            actions.Add(new(Strings.ShowChanges, showChanged));
         }
 
-        AddLast(actions, failed, retry, new("Çevir…", translate, IsPrimary: true));
+        AddLast(actions, failed, retry, new(Strings.TranslateEllipsis, translate, IsPrimary: true));
         return new(text, actions);
     }
 
     public static NextStep AfterTranslation(string track, int translated, int review, int failed, ICommand showReview, ICommand retry, ICommand export)
     {
-        var text = $"Çeviri bitti ({track}): {Count(translated)} satır" + Rest(review, failed);
+        var text = Strings.TranslationDone.With(track, Count(translated)) + Rest(review, failed);
         List<NextStepAction> actions = [];
         if (review > 0)
         {
-            actions.Add(new("Bekleyenleri göster", showReview));
+            actions.Add(new(Strings.ShowLinesToReview, showReview));
         }
 
-        AddLast(actions, failed, retry, new("Dışa aktar…", export, IsPrimary: true));
+        AddLast(actions, failed, retry, new(Strings.ExportEllipsis, export, IsPrimary: true));
         return new(text, actions);
     }
 
     public static NextStep AfterExport(string fileName, ICommand reveal)
-        => new($"Dışa aktarma bitti: {fileName}", [new("Klasörde göster", reveal, IsPrimary: true)]);
+        => new(Strings.ExportFinished.With(fileName), [new(Strings.ShowInFolder, reveal, IsPrimary: true)]);
 
     private static string Rest(int review, int failed)
-        => (review > 0 ? $", {Count(review)} satır kontrolünü bekliyor" : string.Empty)
-           + (failed > 0 ? $", {Count(failed)} satır yanıt alamadı" : string.Empty) + ".";
+        => (review > 0 ? Strings.AndLinesToReview.With(Count(review)) : string.Empty)
+           + (failed > 0 ? Strings.AndLinesUnanswered.With(Count(failed)) : string.Empty) + ".";
 
     /// <summary>With failed lines, finishing them comes before going on.</summary>
     private static void AddLast(List<NextStepAction> actions, int failed, ICommand retry, NextStepAction next)
@@ -69,7 +69,7 @@ public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions
         if (failed > 0)
         {
             actions.Add(next with { IsPrimary = false });
-            actions.Add(new($"{Count(failed)} satırı yeniden dene", retry, IsPrimary: true));
+            actions.Add(new(Strings.RetryLines.With(Count(failed)), retry, IsPrimary: true));
         }
         else
         {

@@ -205,7 +205,7 @@ public sealed class TimelineControl : Control, ICustomHitTest
 
         if (vm.Waveform is null && vm.IsWaveformLoading)
         {
-            DrawText(context, "Ses dalgası hazırlanıyor…", new Point(8, RulerHeight + 4), foreground, 11);
+            DrawText(context, Strings.PreparingTheWaveform, new Point(8, RulerHeight + 4), foreground, 11);
         }
     }
 

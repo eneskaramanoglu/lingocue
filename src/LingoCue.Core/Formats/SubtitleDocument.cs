@@ -21,10 +21,10 @@ public sealed class SubtitleDocument
     /// <summary>Recoverable problems found while parsing (line numbers are 1-based).</summary>
     public List<string> Warnings { get; init; } = [];
 
-    public SubtitleTrack ToTrack(string language = "tr", string name = "Altyazı") => new()
+    public SubtitleTrack ToTrack(string language = "tr", string? name = null) => new()
     {
         Language = language,
-        Name = name,
+        Name = name ?? CoreStrings.Subtitles,
         Cues = [.. Cues],
     };
 

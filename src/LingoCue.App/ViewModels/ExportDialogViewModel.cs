@@ -24,8 +24,8 @@ public sealed partial class TrackChoice(SubtitleTrack track, bool selected) : Ob
     public SubtitleTrack Track { get; } = track;
 
     public string Label => Track.IsMixedLanguage()
-        ? $"{Track.Name} · karışık ({string.Join(", ", Track.SpokenLanguages())}) · {Track.Cues.Count} satır"
-        : $"{Track.Name} · {Track.Language} · {Track.Cues.Count} satır";
+        ? Strings.MixedTrackDetails.With(Track.Name, string.Join(", ", Track.SpokenLanguages()), Track.Cues.Count)
+        : Strings.TrackWithLanguageDetails.With(Track.Name, Track.Language, Track.Cues.Count);
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; } = selected;
@@ -79,24 +79,24 @@ public sealed partial class ExportDialogViewModel : ViewModelBase
 
         Formats =
         [
-            new(SubtitleFormats.Srt, "SRT — Premiere Pro, YouTube, çoğu oynatıcı"),
-            new(SubtitleFormats.Vtt, "WebVTT — web oynatıcılar"),
-            new(SubtitleFormats.Ass, "ASS — stil, karaoke ve iki dilli düzen dahil"),
+            new(SubtitleFormats.Srt, Strings.FormatSrt),
+            new(SubtitleFormats.Vtt, Strings.FormatVtt),
+            new(SubtitleFormats.Ass, Strings.FormatAss),
         ];
         SelectedFormat = Formats[0];
         SelectedOverlayCodec = OverlayCodecs[0];
         HasFades = project.Presentation.FadeInMs > 0 || project.Presentation.FadeOutMs > 0;
         SelectedVideoFormat = VideoFormats[0];
 
-        Encoders = [new(VideoEncoder.X264, "İşlemci (x264) — en iyi kalite/boyut, her yerde çalışır")];
+        Encoders = [new(VideoEncoder.X264, Strings.EncoderX264)];
         foreach (var status in hardware.Where(h => h.Available))
         {
             Encoders.Add(new(status.Encoder, status.Encoder switch
             {
-                VideoEncoder.Nvenc => "NVIDIA ekran kartı (NVENC) — çok daha hızlı, dosya biraz büyük",
-                VideoEncoder.Amf => "AMD ekran kartı (AMF) — çok daha hızlı, dosya biraz büyük",
-                VideoEncoder.Qsv => "Intel grafik (Quick Sync) — hızlı, dosya biraz büyük",
-                _ => "Apple donanımı (VideoToolbox) — çok daha hızlı, dosya biraz büyük",
+                VideoEncoder.Nvenc => Strings.EncoderNvenc,
+                VideoEncoder.Amf => Strings.EncoderAmf,
+                VideoEncoder.Qsv => Strings.EncoderQuickSync,
+                _ => Strings.EncoderVideoToolbox,
             }, status.Hevc10));
         }
 
@@ -116,17 +116,17 @@ public sealed partial class ExportDialogViewModel : ViewModelBase
             var status = fonts.Check(project.Style.FontName, FontCatalog.ProjectFontDirectory(projectPath));
             if (status.Source == FontSource.Missing)
             {
-                warnings.Add($"\"{project.Style.FontName}\" fontu bu bilgisayarda yok; videoda başka bir font kullanılır. Stil panelinden font dosyasını projeye ekleyin.");
+                warnings.Add(Strings.ExportFontMissing.With(project.Style.FontName));
             }
             else if (!status.HasTurkishLetters)
             {
-                warnings.Add($"\"{project.Style.FontName}\" fontunda bazı Türkçe harfler yok; o harfler başka fontla çizilir.");
+                warnings.Add(Strings.ExportFontLacksLetters.With(project.Style.FontName));
             }
         }
 
         StyleWarning = warnings.Count > 0 ? string.Join("\n", warnings) : null;
         BilingualNote = AssScriptBuilder.SecondaryTrackFor(project, activeTrack) is { } second && project.Presentation.Bilingual.Enabled
-            ? $"İki dilli mod açık: \"{second.Name}\" alta eklenir."
+            ? Strings.BilingualModeAdds.With(second.Name)
             : null;
     }
 
@@ -199,8 +199,8 @@ public sealed partial class ExportDialogViewModel : ViewModelBase
     // ---- Overlay
     public IReadOnlyList<OverlayCodecChoice> OverlayCodecs { get; } =
     [
-        new(OverlayCodec.Animation, "QuickTime Animation — kayıpsız, çok küçük dosya"),
-        new(OverlayCodec.ProRes4444, "Apple ProRes 4444 — en geniş uyum, büyük dosya"),
+        new(OverlayCodec.Animation, Strings.CodecQuickTimeAnimation),
+        new(OverlayCodec.ProRes4444, Strings.CodecProRes4444),
     ];
 
     [ObservableProperty]
@@ -244,9 +244,9 @@ public sealed partial class ExportDialogViewModel : ViewModelBase
     /// <summary>H.264 for sharing; HEVC 10 bit or ProRes 422 HQ as a high-quality master.</summary>
     public IReadOnlyList<VideoFormatChoice> VideoFormats { get; } =
     [
-        new(VideoFormat.H264, "H.264 · MP4 — paylaşım (YouTube, sosyal medya), 8 bit"),
-        new(VideoFormat.Hevc10, "HEVC 10 bit · MP4 — yüksek kalite, 4K ve 10 bit kaynaklar için"),
-        new(VideoFormat.ProRes422Hq, "ProRes 422 HQ · MOV — kurgu için ana kopya (4K'da dakikası ~2,6 GB)"),
+        new(VideoFormat.H264, Strings.FormatH264),
+        new(VideoFormat.Hevc10, Strings.FormatHevc),
+        new(VideoFormat.ProRes422Hq, Strings.FormatProRes),
     ];
 
     [ObservableProperty]
@@ -265,9 +265,9 @@ public sealed partial class ExportDialogViewModel : ViewModelBase
 
     public string? FormatNote => SelectedVideoFormat.Format switch
     {
-        VideoFormat.Hevc10 when !SelectedEncoder.Hevc10 => "Seçili donanım HEVC 10 bit kodlayamıyor; işlemci (x265) kullanılacak. Daha yavaştır (4K'da gerçek sürenin ~2 katı).",
-        VideoFormat.Hevc10 when SelectedEncoder.Encoder == VideoEncoder.X264 => "İşlemciyle x265 kullanılır: en iyi kalite/boyut ama yavaş (4K'da gerçek sürenin ~2 katı).",
-        VideoFormat.ProRes422Hq => "ProRes işlemciyle kodlanır ve kalite ayarı yoktur. Görüntü yine de bir kez yeniden kodlanır; hiç kayıp istemiyorsanız \"Altyazı katmanı\"nı kullanın.",
+        VideoFormat.Hevc10 when !SelectedEncoder.Hevc10 => Strings.HevcNeedsProcessor,
+        VideoFormat.Hevc10 when SelectedEncoder.Encoder == VideoEncoder.X264 => Strings.HevcOnProcessor,
+        VideoFormat.ProRes422Hq => Strings.ProResInfo,
         _ => null,
     };
 
@@ -280,10 +280,10 @@ public sealed partial class ExportDialogViewModel : ViewModelBase
 
     public string QualityText => Quality switch
     {
-        <= 17 => "Çok yüksek kalite (büyük dosya)",
-        <= 20 => "Yüksek kalite (önerilen)",
-        <= 23 => "Dengeli",
-        _ => "Küçük dosya",
+        <= 17 => Strings.QualityVeryHigh,
+        <= 20 => Strings.QualityHigh,
+        <= 23 => Strings.QualityBalanced,
+        _ => Strings.QualitySmallFile,
     };
 
     public string? StyleWarning { get; }
@@ -300,7 +300,7 @@ public sealed partial class ExportDialogViewModel : ViewModelBase
     [ObservableProperty]
     public partial bool SplitByLanguage { get; set; }
 
-    public string StartLabel => Kind == ExportKind.SubtitleFiles ? "Kaydet…" : "Kuyruğa ekle…";
+    public string StartLabel => Kind == ExportKind.SubtitleFiles ? Strings.SaveEllipsis : Strings.AddToQueue;
 
     public bool CanStart => Kind switch
     {

@@ -44,16 +44,16 @@ public sealed partial class TrackRowViewModel(SubtitleTrack track, Project proje
 
     public string KindText => Track.Kind switch
     {
-        TrackKind.Corrected => "Düzeltilmiş",
-        TrackKind.Translation => "Çeviri",
-        _ => "Kaynak",
+        TrackKind.Corrected => CoreStrings.Corrected,
+        TrackKind.Translation => CoreStrings.Translation,
+        _ => Strings.Source,
     };
 
     public int LineCount => Track.Cues.Count;
 
     public string? SourceName => project.Tracks.FirstOrDefault(t => t.Id == Track.SourceTrackId)?.Name;
 
-    public string Details => SourceName is { } source ? $"{KindText} · {LineCount} satır · kaynağı: {source}" : $"{KindText} · {LineCount} satır";
+    public string Details => SourceName is { } source ? Strings.TrackDetailsWithSource.With(KindText, LineCount, source) : Strings.TrackDetails.With(KindText, LineCount);
 
     internal event EventHandler? Edited;
 }
@@ -102,14 +102,14 @@ public sealed partial class TracksViewModel : ViewModelBase
     private void Duplicate()
     {
         var copy = TrackOperations.Duplicate(_project, Selected!.Track);
-        Done(copy, $"\"{copy.Name}\" oluşturuldu.");
+        Done(copy, Strings.TrackCreated.With(copy.Name));
     }
 
     [RelayCommand]
     private void AddEmpty()
     {
-        var track = TrackOperations.AddEmpty(_project, "Yeni iz", _project.SourceLanguage);
-        Done(track, "Boş bir iz eklendi; satırları editörde ekleyebilirsiniz.");
+        var track = TrackOperations.AddEmpty(_project, Strings.NewTrack, _project.SourceLanguage);
+        Done(track, Strings.EmptyTrackAdded);
     }
 
     [RelayCommand(CanExecute = nameof(CanDelete))]
@@ -117,22 +117,22 @@ public sealed partial class TracksViewModel : ViewModelBase
     {
         var row = Selected!;
         var children = _project.Tracks.Count(t => t.SourceTrackId == row.Track.Id);
-        var note = children > 0 ? $" Bu izden üretilmiş {children} iz kendi kaynağına bağlanmaya devam eder." : string.Empty;
-        if (!await _dialogs.ConfirmAsync("İzi sil", $"\"{row.Name}\" ({row.LineCount} satır) silinecek. Bu işlem geri alınamaz.{note}", "Sil"))
+        var note = children > 0 ? Strings.DeleteTrackDependents.With(children) : string.Empty;
+        if (!await _dialogs.ConfirmAsync(Strings.DeleteTrack, Strings.DeleteTrackQuestion.With(row.Name, row.LineCount, note), Strings.Delete))
         {
             return;
         }
 
         TrackOperations.Delete(_project, row.Track);
-        Done(_project.ActiveTrack, $"\"{row.Name}\" silindi.");
+        Done(_project.ActiveTrack, Strings.TrackDeleted.With(row.Name));
     }
 
     [RelayCommand(CanExecute = nameof(CanSync))]
     private void SyncTiming()
     {
         var (updated, skipped) = TrackOperations.SyncTimingFromSource(_project, Selected!.Track);
-        var skippedText = skipped > 0 ? $"; {skipped} satırın kaynakta karşılığı yok, değişmedi" : string.Empty;
-        Done(Selected!.Track, $"{updated} satırın zamanlaması \"{Selected!.SourceName}\" izinden alındı{skippedText}.");
+        var skippedText = skipped > 0 ? Strings.TimingUnmatched.With(skipped) : string.Empty;
+        Done(Selected!.Track, Strings.TimingTaken.With(updated, Selected!.SourceName, skippedText));
     }
 
     private void Move(int delta)

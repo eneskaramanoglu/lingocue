@@ -22,7 +22,7 @@ public sealed class OllamaProvider(HttpClient http, Func<string> baseUrl, Func<b
 
     public string Id => ProviderId;
 
-    public string DisplayName => "Yerel (Ollama)";
+    public string DisplayName => CoreStrings.LocalOllama;
 
     /// <summary>No key needed; whether Ollama runs is checked when the model list is read.</summary>
     public bool IsConfigured => true;
@@ -54,8 +54,7 @@ public sealed class OllamaProvider(HttpClient http, Func<string> baseUrl, Func<b
     internal static LlmException NotRunning(Exception inner)
         => new("Ollama is not reachable.", inner)
         {
-            Remedy = "Yerel model için Ollama çalışmıyor. Kurun (Windows: winget install Ollama.Ollama, macOS: brew install ollama), " +
-                     "uygulamayı açın ve bir model indirin (ör. ollama pull gemma3:12b). Adres Tercihler'deki ile aynı olmalı.",
+            Remedy = CoreStrings.OllamaNotRunning,
             IsUnanswered = true,
         };
 
@@ -135,7 +134,7 @@ public sealed class OllamaChatClient(HttpClient http, Uri chatUrl, string model)
                 throw new LlmException($"Ollama returned {(int)response.StatusCode}: {body}")
                 {
                     Remedy = response.StatusCode == System.Net.HttpStatusCode.NotFound
-                        ? $"\"{model}\" modeli Ollama'da yok. Terminalde indirin: ollama pull {model}"
+                        ? CoreStrings.OllamaModelMissing.With(model)
                         : null,
                 };
             }

@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:LingoCue.App.Resources"
              xmlns:vm="using:LingoCue.App.ViewModels"
              x:Class="LingoCue.App.Views.CommandBoxView"
              x:DataType="vm:CommandBoxViewModel"
@@ -12,8 +13,8 @@
       <StackPanel>
         <DockPanel Margin="14,4,14,4">
           <PathIcon Data="{StaticResource IconSearch}" Width="16" Height="16" Foreground="{DynamicResource MutedTextBrush}" />
-          <TextBox x:Name="QueryBox" Classes="query" Text="{Binding Query}" PlaceholderText="Ara ya da komut yaz: çevir, boyut, bir altyazı satırı…"
-                   AutomationProperties.Name="Ara ya da komut yaz" />
+          <TextBox x:Name="QueryBox" Classes="query" Text="{Binding Query}" PlaceholderText="{x:Static s:Strings.CommandBoxPlaceholder}"
+                   AutomationProperties.Name="{x:Static s:Strings.SearchOrTypeACommand}" />
         </DockPanel>
         <ListBox x:Name="RowList" Classes="commands" ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" Focusable="False">
           <ListBox.ItemTemplate>
@@ -28,7 +29,7 @@
             </DataTemplate>
           </ListBox.ItemTemplate>
         </ListBox>
-        <TextBlock Text="Eşleşen bir şey yok. Daha kısa bir kelime deneyin." Classes="muted" Margin="16,10,16,14" IsVisible="{Binding HasNoResults}" />
+        <TextBlock Text="{x:Static s:Strings.NothingMatches}" Classes="muted" Margin="16,10,16,14" IsVisible="{Binding HasNoResults}" />
       </StackPanel>
     </Border>
   </Panel>

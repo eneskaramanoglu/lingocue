@@ -108,11 +108,11 @@ public static class HardwareAdvisor
         var culture = CultureInfo.GetCultureInfo("tr-TR");
         if (info.UnifiedMemory)
         {
-            return string.Create(culture, $"{info.GpuName ?? "Apple Silicon"} · {Math.Round(info.SystemMemoryBytes / Gb)} GB ortak bellek");
+            return CoreStrings.SharedMemory.With(culture, info.GpuName ?? "Apple Silicon", Math.Round(info.SystemMemoryBytes / Gb));
         }
 
         return info.GpuMemoryBytes > 0
-            ? string.Create(culture, $"{info.GpuName ?? "Ekran kartı"} · {Math.Round(info.GpuMemoryBytes / Gb, 1)} GB")
-            : "Ayrı ekran kartı bulunamadı (işlemci kullanılır)";
+            ? string.Create(culture, $"{info.GpuName ?? CoreStrings.GraphicsCard} · {Math.Round(info.GpuMemoryBytes / Gb, 1)} GB")
+            : CoreStrings.NoGraphicsCard;
     }
 }

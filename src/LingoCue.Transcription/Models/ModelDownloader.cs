@@ -88,7 +88,7 @@ public sealed partial class ModelDownloader(HttpClient http, ILogger<ModelDownlo
             File.Delete(part);
             throw new TranscriptionException($"Downloaded {model.FileName} is corrupt (SHA256 {actual}, expected {model.Sha256}).")
             {
-                Remedy = "İndirme bozuk geldi; tekrar deneyin. Sorun sürerse internet bağlantınızı veya proxy ayarlarınızı kontrol edin.",
+                Remedy = CoreStrings.DownloadDamaged,
             };
         }
 

@@ -4,6 +4,7 @@ using LingoCue.Core.Formats;
 using LingoCue.Core.Subtitles;
 using LingoCue.Core.Text;
 using LingoCue.Core.Time;
+using LingoCue.Transcription.Diarization;
 
 namespace LingoCue.App.ViewModels;
 
@@ -124,11 +125,11 @@ public sealed partial class CueViewModel(Cue cue, ReadingRules rules) : Observab
     /// <summary>One glyph for the mark column: ✕ failed, ! review, ● changed.</summary>
     public string MarkGlyph => LlmFailed ? "✕" : NeedsReview ? "!" : IsChanged ? "●" : string.Empty;
 
-    public string? MarkTip => LlmFailed ? "Yapay zekâ bu satırı işleyemedi; orijinal metin bırakıldı."
+    public string? MarkTip => LlmFailed ? Strings.LineNotProcessed
         : NeedsReview ? (cue.SourceCueId is null
-            ? "Ses tanıma bu satırdan emin değil (ya da sessizlikten uydurmuş olabilir); dinleyip kontrol edin."
-            : "Çok değişti, kontrol edin.")
-        : IsChanged ? "Yapay zekâ ya da siz değiştirdiniz."
+            ? Strings.DoubtfulLine
+            : Strings.LineChangedALot)
+        : IsChanged ? Strings.LineChanged
         : null;
 
     /// <summary>Tooltip for the text cell: problems plus the original text when it differs.</summary>
@@ -144,7 +145,7 @@ public sealed partial class CueViewModel(Cue cue, ReadingRules rules) : Observab
 
             if (IsChanged)
             {
-                parts.Add("Orijinal: " + SubtitleText.StripTags(OriginalText!).Replace("\n", " ⏎ ", StringComparison.Ordinal));
+                parts.Add(Strings.OriginalLabel + SubtitleText.StripTags(OriginalText!).Replace("\n", " ⏎ ", StringComparison.Ordinal));
             }
 
             return parts.Count == 0 ? null : string.Join("\n", parts);
@@ -198,11 +199,11 @@ public sealed partial class CueViewModel(Cue cue, ReadingRules rules) : Observab
 
     public bool HasSpeaker => cue.Speaker is not null;
 
-    /// <summary>Short speaker label for the row: "K3" for the automatic "Konuşmacı 3", else the name.</summary>
+    /// <summary>Short speaker label for the row: "K3" for the automatic "Speaker 3" ("Konuşmacı 3"), else the name.</summary>
     public string SpeakerBadge => cue.Speaker switch
     {
         null => string.Empty,
-        var s when s.StartsWith("Konuşmacı ", StringComparison.Ordinal) && int.TryParse(s.AsSpan("Konuşmacı ".Length), out var n) => $"K{n}",
+        var s when SpeakerAssignment.NumberOf(s) is { } number => Strings.SpeakerBadge.With(number),
         var s => s.Length <= 12 ? s : s[..11] + "…",
     };
 
@@ -267,36 +268,36 @@ public sealed partial class CueViewModel(Cue cue, ReadingRules rules) : Observab
             var parts = new List<string>();
             if (issues.HasFlag(CueIssues.Empty))
             {
-                parts.Add("Boş satır");
+                parts.Add(CoreStrings.EmptyLine);
             }
 
             if (issues.HasFlag(CueIssues.ReadingSpeedTooHigh))
             {
-                parts.Add($"Okuma hızı çok yüksek ({CpsText} > {_rules.MaxCps} CPS)");
+                parts.Add(Strings.CueReadingSpeedError.With(CpsText, _rules.MaxCps));
             }
             else if (issues.HasFlag(CueIssues.ReadingSpeedHigh))
             {
-                parts.Add($"Okuma hızı yüksek ({CpsText} > {_rules.TargetCps} CPS)");
+                parts.Add(Strings.CueReadingSpeedWarning.With(CpsText, _rules.TargetCps));
             }
 
             if (issues.HasFlag(CueIssues.LineTooLong))
             {
-                parts.Add($"Satır {_rules.MaxCharsPerLine} karakterden uzun");
+                parts.Add(CoreStrings.LineLongerThanCharacters.With(_rules.MaxCharsPerLine));
             }
 
             if (issues.HasFlag(CueIssues.TooManyLines))
             {
-                parts.Add($"{_rules.MaxLines} satırdan fazla");
+                parts.Add(CoreStrings.MoreThanLines.With(_rules.MaxLines));
             }
 
             if (issues.HasFlag(CueIssues.TooShort))
             {
-                parts.Add($"{_rules.MinDuration.TotalSeconds:0.0} sn'den kısa");
+                parts.Add(CoreStrings.ShorterThan.With(_rules.MinDuration.TotalSeconds));
             }
 
             if (issues.HasFlag(CueIssues.TooLong))
             {
-                parts.Add($"{_rules.MaxDuration.TotalSeconds:0} sn'den uzun");
+                parts.Add(CoreStrings.LongerThan.With(_rules.MaxDuration.TotalSeconds));
             }
 
             return string.Join(" · ", parts);

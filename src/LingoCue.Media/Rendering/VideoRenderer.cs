@@ -114,7 +114,7 @@ public sealed record HardwareEncoderStatus(VideoEncoder Encoder, bool Available,
         var driver = Regex.Match(stderr, @"minimum required Nvidia driver for nvenc is (?<v>[\d.]+)", RegexOptions.IgnoreCase);
         if (driver.Success)
         {
-            return new(encoder, false, true, $"NVIDIA sürücüsü eski: NVENC için en az {driver.Groups["v"].Value} sürümü gerekiyor. Sürücüyü güncelleyin (nvidia.com/drivers veya GeForce Experience).");
+            return new(encoder, false, true, CoreStrings.NvidiaDriverTooOld.With(driver.Groups["v"].Value));
         }
 
         // No NVIDIA GPU / no capable device: NVENC is compiled into most Windows builds anyway.
@@ -122,7 +122,7 @@ public sealed record HardwareEncoderStatus(VideoEncoder Encoder, bool Available,
                stderr.Contains("Cannot load nvcuda", StringComparison.OrdinalIgnoreCase) ||
                stderr.Contains("cuInit", StringComparison.OrdinalIgnoreCase)
             ? new(encoder, false, false, null)
-            : new(encoder, false, true, "Donanım kodlayıcı açılamadı; CPU (x264) kullanılacak.");
+            : new(encoder, false, true, CoreStrings.HardwareEncoderFailed);
     }
 }
 

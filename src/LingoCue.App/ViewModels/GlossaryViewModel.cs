@@ -97,7 +97,7 @@ public sealed partial class GlossaryViewModel : ViewModelBase
     [RelayCommand]
     private void Add()
     {
-        var row = new GlossaryRowViewModel { Term = "yeni terim", Locked = true };
+        var row = new GlossaryRowViewModel { Term = Strings.NewTerm, Locked = true };
         Rows.Add(row);
         Selected = row;
     }

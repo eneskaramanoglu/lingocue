@@ -26,11 +26,11 @@ public sealed class ColorField : TemplatedControl
     /// <summary>Name (tooltip and screen reader) and color, in the order shown.</summary>
     internal static IReadOnlyList<(string Name, Color Color)> Presets { get; } =
     [
-        ("Beyaz", Color.FromRgb(0xFF, 0xFF, 0xFF)),
-        ("Sarı", Color.FromRgb(0xFF, 0xE1, 0x4D)),
-        ("Camgöbeği", Color.FromRgb(0x7F, 0xE3, 0xFF)),
-        ("Yeşil", Color.FromRgb(0x7C, 0xE0, 0x8A)),
-        ("Siyah", Color.FromRgb(0x00, 0x00, 0x00)),
+        (Strings.White, Color.FromRgb(0xFF, 0xFF, 0xFF)),
+        (Strings.Yellow, Color.FromRgb(0xFF, 0xE1, 0x4D)),
+        (Strings.Cyan, Color.FromRgb(0x7F, 0xE3, 0xFF)),
+        (Strings.Green, Color.FromRgb(0x7C, 0xE0, 0x8A)),
+        (Strings.Black, Color.FromRgb(0x00, 0x00, 0x00)),
     ];
 
     private Panel? _swatches;

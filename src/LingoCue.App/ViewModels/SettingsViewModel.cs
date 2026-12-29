@@ -18,8 +18,8 @@ public sealed record ModelChoice(string? Id, string Label)
 /// <summary>Edits a copy of <see cref="AppSettings"/>; nothing is written until <see cref="Save"/>.</summary>
 public sealed partial class SettingsViewModel : ViewModelBase
 {
-    private const string AutoFastLabel = "Otomatik — en güncel kararlı Flash";
-    private const string AutoQualityLabel = "Otomatik — en güncel Pro (yoksa Flash)";
+    private static string AutoFastLabel => Strings.AutomaticFlash;
+    private static string AutoQualityLabel => Strings.AutomaticPro;
     private readonly ISettingsStore _store;
     private readonly ModelResolver _resolver;
 
@@ -96,9 +96,9 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     public IReadOnlyList<BeamSearchChoice> BeamSearchModes { get; } =
     [
-        new(null, "Otomatik — GPU varsa en iyi, yoksa hızlı"),
-        new(true, "En iyi (beam search, 5 aday; yaklaşık 2 kat yavaş)"),
-        new(false, "Hızlı (tek aday)"),
+        new(null, Strings.AutomaticBeamSearch),
+        new(true, Strings.BeamSearchBest),
+        new(false, Strings.BeamSearchFast),
     ];
 
     [ObservableProperty]
@@ -145,17 +145,16 @@ public sealed partial class SettingsViewModel : ViewModelBase
         BeamSearchMode = BeamSearchModes[0];
         LocalBatchSize = advice.LocalBatchSize;
         LocalParallelism = advice.LocalParallelism;
-        AdviceStatus = "Önerilen ayarlar seçildi; kaydetmek için Kaydet'e basın.";
+        AdviceStatus = Strings.RecommendedSettingsChosen;
     }
 
     internal static string DescribeAdvice(HardwareAdvice advice)
     {
         var whisper = Transcription.Whisper.WhisperModels.All.First(m => m.Id == Transcription.Whisper.WhisperModels.For(advice.Whisper));
         var local = advice.Tier == HardwareTier.Cpu
-            ? "yerel dil modeli işlemcide yavaş çalışır; Gemini önerilir"
-            : $"yerel dil modeli olarak ~{advice.LocalModelBillions}B boyutunda (4-bit, ~{advice.LocalModelDownloadGb:0.#} GB) bir Ollama modeli";
-        return $"Öneri: Whisper {whisper.DisplayName}{(advice.BeamSearch ? " + beam search" : string.Empty)}; {local}; " +
-               $"yerel modelde istek başına {advice.LocalBatchSize} satır, aynı anda {advice.LocalParallelism} istek.";
+            ? Strings.AdviceNoLocalModel
+            : Strings.AdviceLocalModel.With(advice.LocalModelBillions, advice.LocalModelDownloadGb);
+        return Strings.HardwareAdvice.With(whisper.DisplayName, advice.BeamSearch ? " + beam search" : string.Empty, local, advice.LocalBatchSize, advice.LocalParallelism);
     }
 
     public IReadOnlyList<ITranscriptionEngine> Engines { get; }
@@ -231,8 +230,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
 #pragma warning disable CA1822 // Instance member so the XAML compiled binding can reach it.
     public string PrivacyNote =>
-        "Ücretsiz katmanda Google, gönderilen içeriği ürünlerini geliştirmek için kullanabilir. " +
-        "Kişisel ya da gizli videolar için faturalandırması açık (ücretli) bir anahtar kullanın; ücretli kullanımda içerik bu amaçla kullanılmaz.";
+        Strings.GeminiPrivacyNote;
 #pragma warning restore CA1822
 
     // ---------------------------------------------------------------- local engine (Ollama)
@@ -258,7 +256,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
     [RelayCommand]
     private async Task RefreshLocalModels()
     {
-        LocalStatus = "Ollama'ya bağlanılıyor…";
+        LocalStatus = Strings.ConnectingToOllama;
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
         var url = string.IsNullOrWhiteSpace(OllamaUrl) ? OllamaProvider.DefaultUrl : OllamaUrl.Trim();
         try
@@ -273,19 +271,19 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
             LocalModel = LocalModels.FirstOrDefault(m => string.Equals(m, chosen, StringComparison.OrdinalIgnoreCase)) ?? LocalModels.FirstOrDefault();
             LocalStatus = models.Count == 0
-                ? "Ollama çalışıyor ama indirilmiş model yok. Terminalde: ollama pull gemma3:12b (Korece için qwen3:8b de iyi bir seçenek)."
-                : $"Ollama çalışıyor · {models.Count} model: {string.Join(", ", models.Select(m => m.DisplayName))}";
+                ? Strings.OllamaHasNoModel
+                : Strings.OllamaModels.With(models.Count, string.Join(", ", models.Select(m => m.DisplayName)));
         }
         catch (Exception ex) when (ex is LlmException or HttpRequestException or TaskCanceledException or UriFormatException)
         {
-            LocalStatus = ex is LlmException { Remedy: { } remedy } ? remedy : $"Ollama'ya bağlanılamadı: {ex.Message}";
+            LocalStatus = ex is LlmException { Remedy: { } remedy } ? remedy : Strings.OllamaNotReached.With(ex.Message);
         }
     }
 
     [RelayCommand]
     private async Task RefreshModels()
     {
-        ModelStatus = "Model listesi alınıyor…";
+        ModelStatus = Strings.LoadingModelList;
         try
         {
             var models = await _resolver.ModelsAsync("gemini", refresh: true);
@@ -297,11 +295,11 @@ public sealed partial class SettingsViewModel : ViewModelBase
             SelectedQuality = QualityModels.FirstOrDefault(m => m.Id == quality) ?? QualityModels[0];
             var autoFast = ModelCatalog.PickFast(models)?.Id ?? "—";
             var autoQuality = ModelCatalog.PickQuality(models)?.Id ?? "—";
-            ModelStatus = $"{models.Count} model bulundu. Otomatik seçimler: {autoFast} / kalite: {autoQuality}.";
+            ModelStatus = Strings.ModelsFound.With(models.Count, autoFast, autoQuality);
         }
         catch (Exception ex) when (ex is LlmException or HttpRequestException or InvalidOperationException)
         {
-            ModelStatus = ex is LlmException { Remedy: { } remedy } ? remedy : $"Model listesi alınamadı: {ex.Message}";
+            ModelStatus = ex is LlmException { Remedy: { } remedy } ? remedy : Strings.ModelListFailed.With(ex.Message);
         }
     }
 
@@ -365,7 +363,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         list.Add(new ModelChoice(null, autoLabel));
         foreach (var model in models)
         {
-            list.Add(new ModelChoice(model.Id, model.IsPreview ? $"{model.Id} (önizleme)" : model.Id));
+            list.Add(new ModelChoice(model.Id, model.IsPreview ? Strings.PreviewModel.With(model.Id) : model.Id));
         }
     }
 }

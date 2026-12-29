@@ -39,108 +39,108 @@ public partial class MainViewModel
               + (shortcut.Contains("Ctrl+", StringComparison.Ordinal) ? "⌘" : string.Empty)
               + (shortcut[(shortcut.LastIndexOf('+') + 1)..] is "Enter" ? "↩" : shortcut[(shortcut.LastIndexOf('+') + 1)..]);
 
-    public string CommandBoxTip => $"Komut, ayar, iz ya da satır ara ({Keys("Ctrl+K")})";
+    public string CommandBoxTip => Strings.CommandBoxTip.With(Keys("Ctrl+K"));
 
     public string CommandBoxShortcut => Keys("Ctrl+K");
 
     private IEnumerable<CommandBoxItem> CommandBoxEntries()
     {
         CommandBoxItem Do(string title, ICommand? command, string keywords, string? keys = null, object? parameter = null)
-            => new(title, "Komut", () => command?.Execute(parameter), keywords, keys is null ? null : Keys(keys), () => command?.CanExecute(parameter) == true);
+            => new(title, Strings.Command, () => command?.Execute(parameter), keywords, keys is null ? null : Keys(keys), () => command?.CanExecute(parameter) == true);
 
         // The workflow first: this is also what an empty box offers.
-        yield return Do("Transkribe et…", TranscribeCommand, "yazıya dök konuşma tanı altyazı oluştur whisper", "Ctrl+T");
-        yield return Do("Düzelt…", CorrectCommand, "yapay zeka yazım hataları ai");
-        yield return Do("Çevir…", TranslateCommand, "çeviri tercüme dil ingilizce türkçe korece translate");
-        yield return Do("Dışa aktar…", ExportCommand, "srt vtt ass mp4 video göm export kaydet", "Ctrl+E");
-        yield return Do("Video veya ses aç…", OpenVideoCommand, "dosya mp4 mov wav mp3 open", "Ctrl+O");
-        yield return Do("Proje aç…", OpenProjectCommand, "dosya lingocue open");
+        yield return Do(Strings.TranscribeEllipsis, TranscribeCommand, Strings.KeywordsTranscribe, "Ctrl+T");
+        yield return Do(Strings.CorrectEllipsis, CorrectCommand, Strings.KeywordsCorrect);
+        yield return Do(Strings.TranslateEllipsis, TranslateCommand, Strings.KeywordsTranslate);
+        yield return Do(Strings.ExportEllipsis, ExportCommand, Strings.KeywordsExport, "Ctrl+E");
+        yield return Do(Strings.OpenVideoOrAudioEllipsis, OpenVideoCommand, Strings.KeywordsOpenVideo, "Ctrl+O");
+        yield return Do(Strings.OpenProjectEllipsis, OpenProjectCommand, Strings.KeywordsOpenProject);
 
         foreach (var track in Tracks.Count > 1 ? Tracks.ToList() : [])
         {
-            yield return new CommandBoxItem(track.Name, "İz", () => SelectedTrack = track, $"iz altyazı {LanguageCodes.DisplayName(track.Language)} {track.Language}",
+            yield return new CommandBoxItem(track.Name, Strings.Track, () => SelectedTrack = track, Strings.KeywordsTrack.With(LanguageCodes.DisplayName(track.Language), track.Language),
                 CanRun: () => track != SelectedTrack);
         }
 
-        yield return Do("Kaydet", SaveProjectCommand, "proje save", "Ctrl+S");
-        yield return Do("Farklı kaydet…", SaveProjectAsCommand, "proje save as", "Ctrl+Shift+S");
-        yield return Do("Altyazı içe aktar…", ImportSubtitleCommand, "srt vtt ass import", "Ctrl+I");
-        yield return Do("Geri al", UndoCommand, "undo", "Ctrl+Z");
-        yield return Do("Yinele", RedoCommand, "ileri al redo", "Ctrl+Y");
+        yield return Do(Strings.Save, SaveProjectCommand, Strings.KeywordsSave, "Ctrl+S");
+        yield return Do(Strings.SaveAs, SaveProjectAsCommand, Strings.KeywordsSaveAs, "Ctrl+Shift+S");
+        yield return Do(Strings.ImportSubtitlesEllipsis, ImportSubtitleCommand, Strings.KeywordsImport, "Ctrl+I");
+        yield return Do(Strings.Undo, UndoCommand, "undo", "Ctrl+Z");
+        yield return Do(Strings.Redo, RedoCommand, Strings.KeywordsRedo, "Ctrl+Y");
 
         if (Editor is { } editor)
         {
             CommandBoxItem Line(string title, ICommand command, string keywords, string? keys = null)
-                => new(title, "Komut", () => { SelectedPanel = 0; command.Execute(null); }, keywords, keys is null ? null : Keys(keys), () => command.CanExecute(null));
+                => new(title, Strings.Command, () => { SelectedPanel = 0; command.Execute(null); }, keywords, keys is null ? null : Keys(keys), () => command.CanExecute(null));
 
-            yield return Line("Bul ve değiştir…", editor.OpenFindCommand, "ara metin find replace", "Ctrl+F");
-            yield return Line("Yeni satır", editor.AddCueCommand, "ekle altyazı", "Ctrl+Enter");
-            yield return Line("Satırı böl", editor.SplitCueCommand, "ayır split", "Ctrl+B");
-            yield return Line("Sonrakiyle birleştir", editor.MergeWithNextCommand, "satır merge", "Ctrl+M");
+            yield return Line(Strings.FindAndReplace, editor.OpenFindCommand, Strings.KeywordsFind, "Ctrl+F");
+            yield return Line(Strings.NewLine, editor.AddCueCommand, Strings.KeywordsNewLine, "Ctrl+Enter");
+            yield return Line(Strings.SplitLine, editor.SplitCueCommand, Strings.KeywordsSplit, "Ctrl+B");
+            yield return Line(Strings.MergeWithNext, editor.MergeWithNextCommand, Strings.KeywordsMerge, "Ctrl+M");
         }
 
         if (Quality is { } quality)
         {
-            yield return Do("Çakışmaları gider", quality.FixOverlapsCommand, "kontrol üst üste binen satırlar");
-            yield return Do("Okuma hızı için uzat", quality.ExtendForReadingSpeedCommand, "kontrol hızlı okunan satırlar süre");
+            yield return Do(Strings.FixOverlaps, quality.FixOverlapsCommand, Strings.KeywordsOverlaps);
+            yield return Do(Strings.ExtendForReadingSpeed, quality.ExtendForReadingSpeedCommand, Strings.KeywordsReadingSpeed);
         }
 
-        yield return Do("Başarısız satırları yeniden dene", RetryFailedLinesCommand, "çeviri düzeltme hata");
-        yield return Do("İzler…", ManageTracksCommand, "iz yönet sil çoğalt ad");
-        yield return Do("Sözlük ve bağlam…", EditGlossaryCommand, "terim glossary");
-        yield return new CommandBoxItem("Kontrol sekmesi", "Git", () => SelectedPanel = 2, "hata uyarı kalite okuma hızı", CanRun: () => HasProject);
+        yield return Do(Strings.RetryFailedLines, RetryFailedLinesCommand, Strings.KeywordsRetry);
+        yield return Do(Strings.TracksEllipsis, ManageTracksCommand, Strings.KeywordsTracks);
+        yield return Do(Strings.GlossaryAndContextEllipsis, EditGlossaryCommand, Strings.KeywordsGlossary);
+        yield return new CommandBoxItem(Strings.ChecksTab, Strings.Go, () => SelectedPanel = 2, Strings.KeywordsChecks, CanRun: () => HasProject);
 
         foreach (var (title, section, keywords) in s_styleSettings)
         {
-            yield return new CommandBoxItem(title, "Stil", () => RevealStyle(section, title), "stil görünüm " + keywords, CanRun: () => HasProject);
+            yield return new CommandBoxItem(title, Strings.Style, () => RevealStyle(section, title), Strings.KeywordsStyle + keywords, CanRun: () => HasProject);
         }
 
-        yield return Do("Tercihler…", PreferencesCommand, "ayarlar api anahtarı gemini ollama model settings");
-        yield return Do("Tema: Sistem", SetThemeCommand, "görünüm", parameter: AppTheme.System);
-        yield return Do("Tema: Açık", SetThemeCommand, "görünüm aydınlık light", parameter: AppTheme.Light);
-        yield return Do("Tema: Koyu", SetThemeCommand, "görünüm karanlık gece dark", parameter: AppTheme.Dark);
-        yield return Do("Kullanım kılavuzu", OpenUserGuideCommand, "yardım help");
+        yield return Do(Strings.PreferencesEllipsis, PreferencesCommand, Strings.KeywordsPreferences);
+        yield return Do(Strings.ThemeSystem, SetThemeCommand, Strings.KeywordsTheme, parameter: AppTheme.System);
+        yield return Do(Strings.ThemeLight, SetThemeCommand, Strings.KeywordsThemeLight, parameter: AppTheme.Light);
+        yield return Do(Strings.ThemeDark, SetThemeCommand, Strings.KeywordsThemeDark, parameter: AppTheme.Dark);
+        yield return Do(Strings.UserGuide, OpenUserGuideCommand, Strings.KeywordsGuide);
         if (ShowShortcuts is { } shortcuts)
         {
-            yield return new CommandBoxItem("Klavye kısayolları…", "Komut", shortcuts, "yardım tuş");
+            yield return new CommandBoxItem(Strings.KeyboardShortcutsEllipsis, Strings.Command, shortcuts, Strings.KeywordsShortcuts);
         }
 
-        yield return Do("Güncellemeleri denetle", CheckForUpdatesCommand, "sürüm yeni update");
-        yield return Do("Tanılama paketi oluştur…", CreateDiagnosticsCommand, "yardım hata log");
-        yield return Do("Log klasörünü aç", OpenLogFolderCommand, "yardım hata");
-        yield return Do("Hata bildir (GitHub)", ReportIssueCommand, "yardım sorun issue");
+        yield return Do(Strings.CheckForUpdates, CheckForUpdatesCommand, Strings.KeywordsUpdates);
+        yield return Do(Strings.CreateADiagnosticsPackageEllipsis, CreateDiagnosticsCommand, Strings.KeywordsDiagnostics);
+        yield return Do(Strings.OpenTheLogFolder, OpenLogFolderCommand, Strings.KeywordsLogs);
+        yield return Do(Strings.ReportABugGitHub, ReportIssueCommand, Strings.KeywordsBug);
         if (ShowAbout is { } about)
         {
-            yield return new CommandBoxItem("LingoCue hakkında", "Komut", about, "sürüm lisans version");
+            yield return new CommandBoxItem(Strings.AboutLingoCue, Strings.Command, about, Strings.KeywordsAbout);
         }
 
         foreach (var file in RecentFiles)
         {
-            yield return new CommandBoxItem(file.FileName, "Son dosya", () => file.Open.Execute(file.Path), "aç " + file.Kind, CanRun: () => file.Open.CanExecute(file.Path));
+            yield return new CommandBoxItem(file.FileName, Strings.RecentFile, () => file.Open.Execute(file.Path), Strings.KeywordsRecentFile + file.Kind, CanRun: () => file.Open.CanExecute(file.Path));
         }
     }
 
     // The titles are the labels in StyleEditorView: Reveal finds the row by its label.
     private static readonly (string Title, StyleSection Section, string Keywords)[] s_styleSettings =
     [
-        ("Şablonlar", StyleSection.Templates, "hazır youtube netflix shorts"),
-        ("Boyut", StyleSection.Text, "yazı büyüklüğü punto font size"),
-        ("Font", StyleSection.Text, "yazı tipi"),
-        ("Harf aralığı", StyleSection.Text, "yazı"),
-        ("Yazı rengi", StyleSection.Text, "renk color"),
-        ("Kontur kalınlığı", StyleSection.Text, "kenarlık dış çizgi outline"),
-        ("Kontur rengi", StyleSection.Text, "kenarlık renk outline"),
-        ("Gölge", StyleSection.Text, "shadow"),
-        ("Arka plan kutusu", StyleSection.Box, "zemin şerit bant background"),
-        ("Opaklık (%)", StyleSection.Box, "kutu saydamlık"),
-        ("Köşe yuvarlaklığı", StyleSection.Box, "kutu"),
-        ("Hizalama", StyleSection.Position, "konum üst alt orta sol sağ"),
-        ("Alt/üst boşluk", StyleSection.Position, "konum kenar yükseklik"),
-        ("Güvenli alan kılavuzları", StyleSection.Position, "konum"),
-        ("Belirme (ms)", StyleSection.Effects, "efekt fade solma"),
-        ("Karaoke", StyleSection.Effects, "kelime kelime vurgulama shorts"),
-        ("İki dilli mod", StyleSection.Languages, "ikinci iz çift dil"),
-        ("Dile göre altyazı", StyleSection.Languages, "plan karışık dil"),
+        (Strings.Templates, StyleSection.Templates, Strings.KeywordsTemplates),
+        (Strings.Size, StyleSection.Text, Strings.KeywordsSize),
+        (Strings.Font, StyleSection.Text, Strings.KeywordsFont),
+        (Strings.LetterSpacing, StyleSection.Text, Strings.KeywordsLetterSpacing),
+        (Strings.TextColor, StyleSection.Text, Strings.KeywordsTextColor),
+        (Strings.OutlineWidth, StyleSection.Text, Strings.KeywordsOutlineWidth),
+        (Strings.OutlineColor, StyleSection.Text, Strings.KeywordsOutlineColor),
+        (Strings.Shadow, StyleSection.Text, "shadow"),
+        (Strings.BackgroundBox, StyleSection.Box, Strings.KeywordsBox),
+        (Strings.Opacity, StyleSection.Box, Strings.KeywordsOpacity),
+        (Strings.CornerRadius, StyleSection.Box, Strings.KeywordsCornerRadius),
+        (Strings.Alignment, StyleSection.Position, Strings.KeywordsAlignment),
+        (Strings.TopBottomMargin, StyleSection.Position, Strings.KeywordsMargin),
+        (Strings.SafeAreaGuides, StyleSection.Position, Strings.KeywordsSafeArea),
+        (Strings.FadeInMs, StyleSection.Effects, Strings.KeywordsFade),
+        (Strings.Karaoke, StyleSection.Effects, Strings.KeywordsKaraoke),
+        (Strings.BilingualMode, StyleSection.Languages, Strings.KeywordsBilingual),
+        (Strings.SubtitlesByLanguage, StyleSection.Languages, Strings.KeywordsPlan),
     ];
 
     private void RevealStyle(StyleSection section, string title)
@@ -162,7 +162,7 @@ public partial class MainViewModel
             var text = SubtitleText.StripTags(row.Model.Text).ReplaceLineEndings(" ");
             if (QuickSearch.Contains(query, text))
             {
-                yield return new CommandBoxItem(text, string.Create(CultureInfo.InvariantCulture, $"Satır {i + 1} · {row.Model.Start:m\\:ss}"), () => GoToLine(row));
+                yield return new CommandBoxItem(text, Strings.LineAtTime.With(CultureInfo.InvariantCulture, i + 1, row.Model.Start), () => GoToLine(row));
             }
         }
     }

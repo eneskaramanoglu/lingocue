@@ -39,7 +39,7 @@ public partial class MainViewModel
         {
             Editor?.Refresh();
             RefreshReadiness();
-            StatusText = "Ayarlar kaydedildi.";
+            StatusText = Strings.SettingsSaved;
         }
     }
 
@@ -86,7 +86,7 @@ public partial class MainViewModel
                 Words = [.. result.Words],
             };
             project.AsrRuns.Add(run);
-            StatusText = $"Tanıma bitti: {run.Words.Count} kelime, {run.Elapsed:mm\\:ss} sürdü · {result.Device}" +
+            StatusText = Strings.RecognitionFinished.With(run.Words.Count, run.Elapsed, result.Device) +
                          (result.EstimatedCostUsd is > 0 ? $" · ~{result.EstimatedCostUsd:0.000} $" : string.Empty);
         }
 
@@ -120,19 +120,19 @@ public partial class MainViewModel
         }
         catch (OperationCanceledException)
         {
-            StatusText = "Transkripsiyon iptal edildi.";
+            StatusText = Strings.TranscriptionCanceled;
         }
         catch (TranscriptionException ex)
         {
             LogFailed(ex, media.FilePath);
-            ErrorText = ex.Remedy is null ? $"Transkripsiyon başarısız: {ex.Message}" : $"{ex.Remedy} ({ex.Message})";
-            StatusText = "Transkripsiyon başarısız";
+            ErrorText = ex.Remedy is null ? Strings.TranscriptionFailedBecause.With(ex.Message) : $"{ex.Remedy} ({ex.Message})";
+            StatusText = Strings.TranscriptionFailed;
         }
         catch (Exception ex) when (ex is HttpRequestException or IOException or Media.Audio.AudioExtractionException or MediaToolNotFoundException)
         {
             LogFailed(ex, media.FilePath);
-            ErrorText = ex is MediaToolNotFoundException ? FfmpegMissingMessage : $"Transkripsiyon başarısız: {ex.Message}";
-            StatusText = "Transkripsiyon başarısız";
+            ErrorText = ex is MediaToolNotFoundException ? FfmpegMissingMessage : Strings.TranscriptionFailedBecause.With(ex.Message);
+            StatusText = Strings.TranscriptionFailed;
         }
         finally
         {
@@ -151,19 +151,19 @@ public partial class MainViewModel
         RefreshTracks();
         MarkDirty();
         RefreshPreview(immediate: true);
-        StatusText += $" · {track.Cues.Count} satır oluşturuldu ({track.Name})" + (doubtful > 0 ? $" · {doubtful} satır kontrol için işaretlendi (!)" : string.Empty);
+        StatusText += Strings.LinesCreated.With(track.Cues.Count, track.Name) + (doubtful > 0 ? Strings.LinesMarkedForReview.With(doubtful) : string.Empty);
         SuggestAfterTranscription(track, doubtful);
     }
 
     private static string StageText(TranscriptionStage stage) => stage switch
     {
-        TranscriptionStage.Preparing => "Hazırlanıyor",
-        TranscriptionStage.DownloadingModel => "Model indiriliyor",
-        TranscriptionStage.ExtractingAudio => "Ses ayıklanıyor",
-        TranscriptionStage.Uploading => "Yükleniyor",
-        TranscriptionStage.Recognizing => "Konuşma tanınıyor",
-        TranscriptionStage.SeparatingSpeakers => "Konuşmacılar ayrılıyor",
-        _ => "Bitiriliyor",
+        TranscriptionStage.Preparing => Strings.Preparing,
+        TranscriptionStage.DownloadingModel => Strings.DownloadingTheModel,
+        TranscriptionStage.ExtractingAudio => Strings.ExtractingTheAudio,
+        TranscriptionStage.Uploading => Strings.Loading,
+        TranscriptionStage.Recognizing => Strings.RecognizingSpeech,
+        TranscriptionStage.SeparatingSpeakers => Strings.TellingSpeakersApart,
+        _ => Strings.Finishing,
     };
 
     partial void OnSelectedTrackChanged(SubtitleTrack? value)
