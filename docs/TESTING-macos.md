@@ -23,7 +23,7 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
-## Unreleased — Title bar, command box, style tabs, next step bar
+## v1.6.0 — Title bar, command box, style tabs, next step bar
 
 Title bar (written without a Mac at hand, so please check all of it):
 
