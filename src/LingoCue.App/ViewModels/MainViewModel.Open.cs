@@ -109,7 +109,7 @@ public partial class MainViewModel
             }
             else
             {
-                SetProject(new Project { VideoPath = path }, projectPath: null);
+                SetProject(new Project { VideoPath = path, SourceLanguage = NewProjectLanguage }, projectPath: null);
                 RememberRecent(path);
             }
 
@@ -177,7 +177,7 @@ public partial class MainViewModel
         var project = Project;
         if (project is null)
         {
-            project = new Project();
+            project = new Project { SourceLanguage = NewProjectLanguage };
             SetProject(project, projectPath: null);
         }
 

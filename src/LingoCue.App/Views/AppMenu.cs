@@ -84,7 +84,7 @@ public static class AppMenu
 
         MenuEntry view = mac
             ? new(Strings.MenuView, Children: () => themes)
-            : new(Strings.MenuSettings, Children: () => [new(Strings.MenuPreferences, vm.PreferencesCommand, "Ctrl+OemComma"), new("Te_ma", Children: () => themes)]);
+            : new(Strings.MenuSettings, Children: () => [new(Strings.MenuPreferences, vm.PreferencesCommand, "Ctrl+OemComma"), new(Strings.MenuTheme, Children: () => themes)]);
 
         MenuEntry help = new(Strings.MenuHelp, Children: () =>
         [

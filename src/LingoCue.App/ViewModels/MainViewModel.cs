@@ -52,6 +52,7 @@ public partial class MainViewModel : ViewModelBase
 
     /// <summary>Language selection of the last transcription in this session (may be a mixed one, e.g. tr+en+ko).</summary>
     private string? _lastLanguage;
+    private readonly IAppRestarter? _restarter;
 
     public MainViewModel(
         IThemeService themeService,
@@ -81,7 +82,8 @@ public partial class MainViewModel : ViewModelBase
         Core.Updates.IUpdateService? updates = null,
         IFileManager? fileManager = null,
         Services.DiagnosticsService? diagnostics = null,
-        ISleepBlocker? sleepBlocker = null)
+        ISleepBlocker? sleepBlocker = null,
+        IAppRestarter? restarter = null)
     {
         _themeService = themeService;
         _files = files;
@@ -144,6 +146,7 @@ public partial class MainViewModel : ViewModelBase
         _fileManager = fileManager;
         _diagnostics = diagnostics;
         _sleepBlocker = sleepBlocker;
+        _restarter = restarter;
         RefreshReadiness();
         SelectedTheme = themeService.Current;
     }
@@ -264,7 +267,7 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>"1920×1080 · 25 fps" for the chip over the video.</summary>
     public string? MediaSummary => CurrentMedia switch
     {
-        { Video: { } v } => string.Create(CultureInfo.GetCultureInfo("tr-TR"), $"{v.DisplayWidth}×{v.DisplayHeight} · {v.FrameRate:0.##} fps"),
+        { Video: { } v } => string.Create(CultureInfo.CurrentCulture, $"{v.DisplayWidth}×{v.DisplayHeight} · {v.FrameRate:0.##} fps"),
         { } => Strings.AudioOnlyTile,
         null => null,
     };
@@ -532,11 +535,11 @@ public partial class MainViewModel : ViewModelBase
         var audio = info.HasAudio ? Strings.AudioTrackCount.With(info.AudioStreams.Count) : Strings.NoAudio;
         if (info.Video is not { } video)
         {
-            return Strings.AudioFileStatus.With(CultureInfo.GetCultureInfo("tr-TR"), Path.GetFileName(info.FilePath), audio, Timecode.Format(info.Duration));
+            return Strings.AudioFileStatus.With(Path.GetFileName(info.FilePath), audio, Timecode.Format(info.Duration));
         }
 
         return string.Create(
-            CultureInfo.GetCultureInfo("tr-TR"),
+            CultureInfo.CurrentCulture,
             $"{Path.GetFileName(info.FilePath)} · {video.DisplayWidth}×{video.DisplayHeight} · {video.FrameRate:0.##} fps · {video.Codec} · {audio} · {Timecode.Format(info.Duration)}");
     }
 

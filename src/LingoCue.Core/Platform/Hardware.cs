@@ -105,14 +105,13 @@ public static class HardwareAdvisor
     public static string Describe(HardwareInfo info)
     {
         ArgumentNullException.ThrowIfNull(info);
-        var culture = CultureInfo.GetCultureInfo("tr-TR");
         if (info.UnifiedMemory)
         {
-            return CoreStrings.SharedMemory.With(culture, info.GpuName ?? "Apple Silicon", Math.Round(info.SystemMemoryBytes / Gb));
+            return CoreStrings.SharedMemory.With(info.GpuName ?? "Apple Silicon", Math.Round(info.SystemMemoryBytes / Gb));
         }
 
         return info.GpuMemoryBytes > 0
-            ? string.Create(culture, $"{info.GpuName ?? CoreStrings.GraphicsCard} · {Math.Round(info.GpuMemoryBytes / Gb, 1)} GB")
+            ? string.Create(CultureInfo.CurrentCulture, $"{info.GpuName ?? CoreStrings.GraphicsCard} · {Math.Round(info.GpuMemoryBytes / Gb, 1)} GB")
             : CoreStrings.NoGraphicsCard;
     }
 }

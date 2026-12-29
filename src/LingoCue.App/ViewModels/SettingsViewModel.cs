@@ -10,6 +10,9 @@ namespace LingoCue.App.ViewModels;
 
 public sealed record BeamSearchChoice(bool? Value, string Label);
 
+/// <param name="Value">What <see cref="AppSettings.InterfaceLanguage"/> stores.</param>
+public sealed record InterfaceLanguageChoice(string Value, string Label);
+
 public sealed record ModelChoice(string? Id, string Label)
 {
     public override string ToString() => Label;
@@ -34,6 +37,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         SelectedEngine = Engines.FirstOrDefault(e => e.Id == s.Transcription.DefaultEngine) ?? (Engines.Count > 0 ? Engines[0] : null);
         WhisperModel = s.Transcription.WhisperModel;
         Language = s.Transcription.Language ?? "auto";
+        SelectedInterfaceLanguage = InterfaceLanguages.FirstOrDefault(l => l.Value == s.InterfaceLanguage) ?? InterfaceLanguages[0];
         BeamSearchMode = BeamSearchModes.First(m => m.Value == s.Transcription.BeamSearch);
         UseGlossaryHints = s.Transcription.UseGlossaryHints;
         UseNeuralEngine = s.Transcription.UseNeuralEngine;
@@ -103,6 +107,17 @@ public sealed partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial BeamSearchChoice? BeamSearchMode { get; set; }
+
+    /// <summary>The languages are named in themselves, so people find theirs in an app they cannot read.</summary>
+    public IReadOnlyList<InterfaceLanguageChoice> InterfaceLanguages { get; } =
+    [
+        new(InterfaceLanguage.System, Strings.System),
+        new(InterfaceLanguage.Turkish, Core.Text.LanguageCodes.DisplayName(InterfaceLanguage.Turkish)),
+        new(InterfaceLanguage.English, Core.Text.LanguageCodes.DisplayName(InterfaceLanguage.English)),
+    ];
+
+    [ObservableProperty]
+    public partial InterfaceLanguageChoice SelectedInterfaceLanguage { get; set; }
 
     [ObservableProperty]
     public partial bool UseGlossaryHints { get; set; }
@@ -308,6 +323,7 @@ public sealed partial class SettingsViewModel : ViewModelBase
         var current = _store.Current;
         _store.Save(current with
         {
+            InterfaceLanguage = SelectedInterfaceLanguage.Value,
             Transcription = current.Transcription with
             {
                 DefaultEngine = SelectedEngine?.Id ?? current.Transcription.DefaultEngine,

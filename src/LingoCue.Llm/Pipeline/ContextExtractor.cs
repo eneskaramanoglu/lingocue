@@ -1,6 +1,8 @@
+using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using LingoCue.Core.Projects;
+using LingoCue.Core.Settings;
 using Microsoft.Extensions.AI;
 
 namespace LingoCue.Llm.Pipeline;
@@ -54,9 +56,11 @@ public sealed class ContextExtractor(IChatClient client)
         ArgumentNullException.ThrowIfNull(lines);
         var transcript = Sample(lines);
         var known = existingGlossary.Count == 0 ? "(none)" : string.Join(", ", existingGlossary.Select(g => g.Effective));
+        // People read and edit these two in the glossary window, so they are written in the language of the app.
+        var reader = InterfaceLanguage.IsTurkish(CultureInfo.CurrentUICulture) ? "Turkish" : "English";
         var system = $"""
             You analyse a video transcript produced by speech recognition (language: {sourceLanguage}) to help
-            proofread and translate its subtitles. Write summary and tone in Turkish, 1–3 sentences each.
+            proofread and translate its subtitles. Write summary and tone in {reader}, 1–3 sentences each.
             "address" is how the speaker addresses the audience in Turkish terms: sen, siz, karışık or bilinmiyor.
             "speakers": names or roles if they can be inferred, otherwise the speaker labels.
             "terms": proper nouns (people, places, brands, products, channels) and domain terms that recognition

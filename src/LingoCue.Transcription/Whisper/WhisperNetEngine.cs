@@ -160,7 +160,7 @@ public sealed partial class WhisperNetEngine : ITranscriptionEngine, IDisposable
                 {
                     if (!Volatile.Read(ref decoding))
                     {
-                        progress?.Report(new(TranscriptionStage.SeparatingSpeakers, 0.98, $"%{f * 100:0}"));
+                        progress?.Report(new(TranscriptionStage.SeparatingSpeakers, 0.98, CoreStrings.Percent.With(f * 100)));
                     }
                 });
                 diarizing = SpeakerDiarizer.RunAsync(segmentation, embedding, samples, speakers, separation, diarizeCts.Token);

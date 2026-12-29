@@ -18,7 +18,6 @@ public static class QualityCheck
     /// <summary>Gaps below this read as one flickering subtitle (Netflix asks for at least 2 frames).</summary>
     public static readonly TimeSpan MinNoticeableGap = CueEditing.MinGap;
 
-    private static readonly System.Globalization.CultureInfo s_tr = Text.TurkishText.Culture;
 
     public static IReadOnlyList<QaIssue> Check(SubtitleTrack track, ReadingRules rules)
     {
@@ -40,11 +39,11 @@ public static class QualityCheck
 
             if (flags.HasFlag(CueIssues.ReadingSpeedTooHigh))
             {
-                Add(QaSeverity.Error, nameof(CueIssues.ReadingSpeedTooHigh), CoreStrings.ReadingSpeedError.With(s_tr, rules.Cps(cue), rules.MaxCps));
+                Add(QaSeverity.Error, nameof(CueIssues.ReadingSpeedTooHigh), CoreStrings.ReadingSpeedError.With(rules.Cps(cue), rules.MaxCps));
             }
             else if (flags.HasFlag(CueIssues.ReadingSpeedHigh))
             {
-                Add(QaSeverity.Warning, nameof(CueIssues.ReadingSpeedHigh), CoreStrings.ReadingSpeedWarning.With(s_tr, rules.Cps(cue), rules.TargetCps));
+                Add(QaSeverity.Warning, nameof(CueIssues.ReadingSpeedHigh), CoreStrings.ReadingSpeedWarning.With(rules.Cps(cue), rules.TargetCps));
             }
 
             if (flags.HasFlag(CueIssues.TooManyLines))
@@ -59,12 +58,12 @@ public static class QualityCheck
 
             if (flags.HasFlag(CueIssues.TooShort))
             {
-                Add(QaSeverity.Warning, nameof(CueIssues.TooShort), CoreStrings.ShorterThan.With(s_tr, rules.MinDuration.TotalSeconds));
+                Add(QaSeverity.Warning, nameof(CueIssues.TooShort), CoreStrings.ShorterThan.With(rules.MinDuration.TotalSeconds));
             }
 
             if (flags.HasFlag(CueIssues.TooLong))
             {
-                Add(QaSeverity.Warning, nameof(CueIssues.TooLong), CoreStrings.LongerThan.With(s_tr, rules.MaxDuration.TotalSeconds));
+                Add(QaSeverity.Warning, nameof(CueIssues.TooLong), CoreStrings.LongerThan.With(rules.MaxDuration.TotalSeconds));
             }
 
             if (i + 1 < cues.Count)
@@ -72,11 +71,11 @@ public static class QualityCheck
                 var gap = cues[i + 1].Start - cue.End;
                 if (gap < TimeSpan.Zero)
                 {
-                    Add(QaSeverity.Error, "Overlap", CoreStrings.OverlapsNextLine.With(s_tr, -gap.TotalMilliseconds));
+                    Add(QaSeverity.Error, "Overlap", CoreStrings.OverlapsNextLine.With(-gap.TotalMilliseconds));
                 }
                 else if (gap > TimeSpan.Zero && gap < MinNoticeableGap)
                 {
-                    Add(QaSeverity.Warning, "SmallGap", CoreStrings.GapTooShort.With(s_tr, gap.TotalMilliseconds));
+                    Add(QaSeverity.Warning, "SmallGap", CoreStrings.GapTooShort.With(gap.TotalMilliseconds));
                 }
             }
         }

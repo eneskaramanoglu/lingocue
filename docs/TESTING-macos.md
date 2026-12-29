@@ -27,6 +27,16 @@ Logs are written to `~/Library/Logs/LingoCue/`.
 
 - [ ] Apple menu → About This Mac shows 15.0 or newer; the app opens as before.
 
+## Unreleased — English interface
+
+- [ ] On a Mac set to Turkish the app starts in Turkish; with English (or German) as the first language in System Settings →
+      General → Language & Region it starts in English. If a Turkish Mac shows English, `CFBundleLocalizations` is not read.
+- [ ] Tercihler → Genel → "Uygulamanın dili (Language)" → English → Kaydet → **Yeniden başlat**: unsaved work is asked about,
+      the app closes, opens again in English in front of other windows, with the same project.
+- [ ] The system menu bar is English: LingoCue, File, Edit, Subtitle, View, Help; ⌘, opens Preferences.
+- [ ] The file window of macOS ("Open") is in the language of the Mac.
+- [ ] Preferences → General → App language → System brings Turkish back after a restart.
+
 ## v1.7.0 — FFmpeg comes with the app
 
 Best on a Mac (or a user account) without Homebrew. With Homebrew installed, the log tells which FFmpeg is used.

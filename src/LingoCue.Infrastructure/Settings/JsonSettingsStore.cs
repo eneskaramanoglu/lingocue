@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using LingoCue.Core.Formats;
 using LingoCue.Core.Platform;
@@ -55,17 +56,17 @@ public sealed class JsonSettingsStore : ISettingsStore
     {
         if (!File.Exists(path))
         {
-            return new AppSettings();
+            return AppSettings.ForNewUser(CultureInfo.CurrentUICulture);
         }
 
         try
         {
-            return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(path), s_options) ?? new AppSettings();
+            return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(path), s_options) ?? AppSettings.ForNewUser(CultureInfo.CurrentUICulture);
         }
         catch (JsonException)
         {
             File.Copy(path, path + ".bad", overwrite: true);
-            return new AppSettings();
+            return AppSettings.ForNewUser(CultureInfo.CurrentUICulture);
         }
     }
 }

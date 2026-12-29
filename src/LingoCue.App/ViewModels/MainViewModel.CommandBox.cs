@@ -21,6 +21,9 @@ public partial class MainViewModel
 
     public Action? ShowAbout { get; set; }
 
+    /// <summary>Closes the window without asking again; set by the window.</summary>
+    public Action? CloseWindow { get; set; }
+
     [RelayCommand]
     private void OpenShortcuts() => ShowShortcuts?.Invoke();
 

@@ -1,9 +1,11 @@
 ﻿using System.Runtime.InteropServices;
 using Avalonia;
 using HanumanInstitute.LibMpv.Core;
+using LingoCue.App.Services;
 using LingoCue.Core;
 using LingoCue.Core.Platform;
 using LingoCue.Infrastructure.Platform;
+using LingoCue.Infrastructure.Settings;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 using Velopack;
@@ -38,6 +40,7 @@ internal static class Program
         {
             Log.Information("{App} {Version} starting on {Rid}", AppInfo.Name, AppInfo.Version, platform.RuntimeIdentifier);
 
+            InterfaceCulture.Apply(new JsonSettingsStore(platform).Current.InterfaceLanguage);
             using var host = CreateHost(args, platform);
             return BuildAvaloniaApp(host.Services, platform).StartWithClassicDesktopLifetime(args);
         }

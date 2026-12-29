@@ -13,7 +13,6 @@ public sealed record CorrectOptions(string ModelId, bool Reflect, bool RefreshCo
 /// <summary>Shows what a correction run will do and cost before anything is sent.</summary>
 public sealed partial class CorrectDialogViewModel : ViewModelBase
 {
-    private static readonly CultureInfo s_tr = CultureInfo.GetCultureInfo("tr-TR");
     private readonly ModelResolver _resolver;
     private readonly LlmSettings _settings;
     private readonly Project _project;
@@ -123,6 +122,6 @@ public sealed partial class CorrectDialogViewModel : ViewModelBase
         var estimate = CostEstimator.Estimate(_lines, options, GlossaryCount, RefreshContext || !HasContext, _resolver.ProviderFor(Engine.Id).PriceFor(ModelId));
         var money = estimate.Usd is { } usd ? Strings.PriceWithPaidKey.With(usd.ToString("0.000", CultureInfo.InvariantCulture)) : Strings.PriceUnknown;
         var free = estimate.FreeTierAvailable ? Strings.FreeTierPrice : Strings.NoFreeTier;
-        EstimateText = Strings.CorrectionEstimate.With(s_tr, ModelId, estimate.InputTokens, estimate.OutputTokens, money, free);
+        EstimateText = Strings.CorrectionEstimate.With(ModelId, estimate.InputTokens, estimate.OutputTokens, money, free);
     }
 }

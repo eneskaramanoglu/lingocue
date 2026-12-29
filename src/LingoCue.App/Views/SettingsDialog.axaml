@@ -19,7 +19,20 @@
       <!-- General -->
       <TabItem Header="{x:Static s:Strings.General}">
         <ScrollViewer>
-          <StackPanel Spacing="12" Margin="0,12">
+          <StackPanel Spacing="12" Margin="0,12,14,12">
+          <!-- First, because it is what somebody who cannot read the rest looks for. -->
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" RowDefinitions="Auto,Auto" RowSpacing="4">
+            <TextBlock Text="{x:Static s:Strings.InterfaceLanguage}" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding InterfaceLanguages}" SelectedItem="{Binding SelectedInterfaceLanguage}"
+                      AutomationProperties.Name="{x:Static s:Strings.InterfaceLanguage}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:InterfaceLanguageChoice">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Grid.Row="1" Grid.Column="1" Classes="muted small" TextWrapping="Wrap" Text="{x:Static s:Strings.InterfaceLanguageTip}" />
+          </Grid>
           <!-- Hardware: what this machine can run, with a one-click suggestion. -->
           <Border Classes="well" IsVisible="{Binding HasAdvice}">
             <StackPanel Spacing="6">
@@ -45,7 +58,13 @@
             <TextBlock Grid.Row="1" Text="{x:Static s:Strings.WhisperModel}" VerticalAlignment="Center" />
             <ComboBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding WhisperModels}" SelectedItem="{Binding WhisperModel}" />
             <TextBlock Grid.Row="2" Text="{x:Static s:Strings.SpokenLanguage}" VerticalAlignment="Center" />
-            <ComboBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding LanguageCodes}" SelectedItem="{Binding Language}" />
+            <ComboBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding LanguageCodes}" SelectedItem="{Binding Language}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding Converter={x:Static vm:LanguageNames.Converter}}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
             <TextBlock Grid.Row="3" Text="{x:Static s:Strings.WhisperAccuracy}" VerticalAlignment="Center" />
             <ComboBox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" ItemsSource="{Binding BeamSearchModes}" SelectedItem="{Binding BeamSearchMode}">
               <ComboBox.ItemTemplate>
@@ -82,7 +101,7 @@
       <!-- LLM -->
       <TabItem Header="{x:Static s:Strings.LanguageModel}">
         <ScrollViewer>
-          <StackPanel Spacing="10" Margin="0,12">
+          <StackPanel Spacing="10" Margin="0,12,14,12">
             <!-- Default engine; Düzelt and Çevir can switch per run. -->
             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
               <TextBlock Text="{x:Static s:Strings.DefaultEngine}" VerticalAlignment="Center" />
@@ -182,8 +201,8 @@
         <StackPanel DataContext="{Binding ApiKeys}" x:DataType="vm:ApiKeysViewModel" Spacing="12" Margin="0,12">
           <TextBlock TextWrapping="Wrap" Classes="muted">
             <Run Text="{x:Static s:Strings.KeysKeptIn}" />
-            <Run Text="{Binding StoreName, Mode=OneWay}" FontWeight="SemiBold" />
-            <Run Text="{x:Static s:Strings.KeysNeverWritten}" />
+            <!-- On one line: a line break between runs becomes a space before the full stop. -->
+            <Run Text="{Binding StoreName, Mode=OneWay}" FontWeight="SemiBold" /><Run Text="{x:Static s:Strings.KeysNeverWritten}" />
           </TextBlock>
           <TextBlock Text="Google Gemini" FontWeight="SemiBold" />
           <TextBlock Text="{Binding GeminiStatus}" Classes="muted" />

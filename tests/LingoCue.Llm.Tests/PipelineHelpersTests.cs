@@ -52,6 +52,7 @@ public class PipelineHelpersTests
         result.Suggestions[0].Kind.ShouldBe(GlossaryKind.ProperNoun);
         result.Suggestions[1].Preferred.ShouldBeNull();
         client.Calls[0].Messages[0].Text.ShouldContain("İstanbul"); // existing glossary is excluded
+        client.Calls[0].Messages[0].Text.ShouldContain("Write summary and tone in Turkish"); // the language of the app
         client.Calls[0].Messages[1].Text.ShouldContain("[spk_1] Merhaba");
     }
 

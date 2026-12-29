@@ -40,10 +40,10 @@ public sealed class DiagnosticsService(
 
         await using var stream = File.Create(path);
         using var zip = new ZipArchive(stream, ZipArchiveMode.Create);
-        await AddTextAsync(zip, "ozet.txt", summary, cancellationToken);
+        await AddTextAsync(zip, Strings.DiagnosticsSummaryFile, summary, cancellationToken);
         if (!string.IsNullOrWhiteSpace(error))
         {
-            await AddTextAsync(zip, "hata.txt", DiagnosticsReport.Redact(error, home), cancellationToken);
+            await AddTextAsync(zip, Strings.DiagnosticsErrorFile, DiagnosticsReport.Redact(error, home), cancellationToken);
         }
 
         var settingsFile = Path.Combine(platform.AppDataDirectory, "settings.json");
@@ -75,7 +75,7 @@ public sealed class DiagnosticsService(
             new(Strings.Installation, updates.CanInstallInPlace ? Strings.InstalledWithSetup : Strings.InstalledOtherwise),
             new(Strings.OperatingSystem, RuntimeInformation.OSDescription),
             new(Strings.Runtime, $"{RuntimeInformation.FrameworkDescription} · {platform.RuntimeIdentifier} · {RuntimeInformation.ProcessArchitecture}"),
-            new(Strings.LanguageAndRegion, CultureInfo.CurrentCulture.Name),
+            new(Strings.LanguageAndRegion, $"{InterfaceCulture.System.Name} · {CultureInfo.CurrentUICulture.Name}"),
             new(Strings.Hardware, HardwareAdvisor.Describe(info)),
             new(Strings.SystemMemory, string.Create(CultureInfo.InvariantCulture, $"{info.SystemMemoryBytes / (1024d * 1024 * 1024):0.#} GB")),
             new(Strings.WhisperModel, s.Transcription.WhisperModel),

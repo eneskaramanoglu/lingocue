@@ -69,6 +69,8 @@ dotnet publish src/LingoCue.App -c Release -r win-x64 --self-contained -o publis
 - **Texts:** everything people read goes into `App/Resources/Strings.resx` (libraries: `Core/Resources/CoreStrings.resx`), never into
   XAML or code: `{x:Static s:Strings.Save}`, `Strings.SavedAs.With(path)`. Whole sentences, not pieces joined in code.
   `{0} {0|line|lines}` chooses a word by number (not in a `StringFormat`). `LanguageFileTests` enforces it (ADR 0007).
+  Every text needs its English in `*.en.resx`. Tests run in Turkish (`tests/TurkishInterface.cs`). Numbers and dates for people:
+  current culture, never `tr-TR`; `LanguageNames.Of` names a language in the app's language.
 - **Turkish text:** casing via `TurkishText` / `CultureInfo("tr-TR")`, never invariant casing.
   Files are UTF-8 (SRT has an optional BOM).
 - **Async:** long work never blocks the UI thread; take a `CancellationToken` and report `IProgress<T>`.

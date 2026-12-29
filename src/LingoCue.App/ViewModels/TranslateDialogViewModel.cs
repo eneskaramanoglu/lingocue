@@ -34,7 +34,6 @@ public sealed partial class TargetLanguageItem(LanguageChoice choice) : Observab
 /// </summary>
 public sealed partial class TranslateDialogViewModel : ViewModelBase
 {
-    private static readonly CultureInfo s_tr = CultureInfo.GetCultureInfo("tr-TR");
     private readonly ModelResolver _resolver;
     private readonly LlmSettings _settings;
     private readonly Project _project;
@@ -117,7 +116,7 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
 
     public string SourceInfo => Source is null
         ? string.Empty
-        : Strings.TranslateSourceInfo.With(s_tr, Source.Cues.Count, LanguageCodes.DisplayName(Source.Language), GlossaryCount) +
+        : Strings.TranslateSourceInfo.With(Source.Cues.Count, LanguageNames.Of(Source.Language), GlossaryCount) +
           (HasReference ? Strings.OriginalAsReference : string.Empty);
 
     /// <summary>No target language is selected (the source's own language cannot be picked).</summary>
@@ -209,7 +208,7 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
         var output = estimate.OutputTokens * runs;
         var money = estimate.Usd is { } usd ? Strings.PriceWithPaidKey.With((usd * runs).ToString("0.000", CultureInfo.InvariantCulture)) : Strings.PriceUnknown;
         var free = estimate.FreeTierAvailable ? Strings.FreeTierPrice : Strings.NoFreeTier;
-        var languages = runs > 1 ? Strings.LanguagesPart.With(s_tr, runs) : string.Empty;
-        EstimateText = Strings.TranslationEstimate.With(s_tr, ModelId, languages, input, output, money, free);
+        var languages = runs > 1 ? Strings.LanguagesPart.With(runs) : string.Empty;
+        EstimateText = Strings.TranslationEstimate.With(ModelId, languages, input, output, money, free);
     }
 }

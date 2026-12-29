@@ -46,6 +46,24 @@ public static class LanguageCodes
         }
     }
 
+    /// <summary>Culture for upper and lower case in subtitles of a language; Turkish rules for <c>tr</c> (i → İ) and when none is given.</summary>
+    public static CultureInfo CultureFor(string? language)
+    {
+        if (string.IsNullOrWhiteSpace(language) || language.StartsWith("tr", StringComparison.OrdinalIgnoreCase))
+        {
+            return TurkishText.Culture;
+        }
+
+        try
+        {
+            return CultureInfo.GetCultureInfo(language);
+        }
+        catch (CultureNotFoundException)
+        {
+            return TurkishText.Culture;
+        }
+    }
+
     /// <summary>Human name for a track title in the viewer's player (Turkish UI names for common languages).</summary>
     public static string DisplayName(string? language) => language?.Split('-', '_')[0].ToLowerInvariant() switch
     {

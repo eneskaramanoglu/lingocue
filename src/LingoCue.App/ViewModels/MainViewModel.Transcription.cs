@@ -34,14 +34,53 @@ public partial class MainViewModel
     [RelayCommand]
     private async Task Preferences()
     {
+        var language = _settings?.Current.InterfaceLanguage;
         if (_dialogs is not null && _settings is not null && _resolver is not null && _keys is not null && _secretStore is not null && _platform is not null &&
             await _dialogs.ShowSettingsAsync(new SettingsViewModel(_settings, _resolver, _engines, new ApiKeysViewModel(_keys, _secretStore, _platform), _hardware)))
         {
             Editor?.Refresh();
             RefreshReadiness();
             StatusText = Strings.SettingsSaved;
+            if (_settings.Current.InterfaceLanguage != language && Services.InterfaceCulture.NeedsRestart(_settings.Current.InterfaceLanguage))
+            {
+                await OfferRestartAsync();
+            }
         }
     }
+
+    /// <summary>The language is read at start-up. Asks what closing asks (exports, unsaved work), then opens the same file again.</summary>
+    private async Task OfferRestartAsync()
+    {
+        if (_restarter is null || _dialogs is null || !await _dialogs.ConfirmAsync(Strings.RestartForLanguage, Strings.RestartForLanguageText, Strings.RestartNow, Strings.Later))
+        {
+            StatusText = Strings.LanguageAfterRestart;
+            return;
+        }
+
+        if (!await ConfirmCloseAsync())
+        {
+            StatusText = Strings.LanguageAfterRestart;
+            return;
+        }
+
+        if (_restarter.StartAgain(ProjectPath ?? CurrentMedia?.FilePath))
+        {
+            CloseWindow?.Invoke();
+        }
+        else
+        {
+            StatusText = Strings.LanguageAfterRestart;
+        }
+    }
+
+    /// <summary>The spoken language chosen in the preferences; "auto" lets the engine find out.</summary>
+    private string? PreferredSpeech => _settings is null ? null : _settings.Current.Transcription.Language ?? TranscribeDialogViewModel.AutoCode;
+
+    /// <summary>
+    /// What a new project takes its subtitles to be in until something says otherwise: the preferred speech, or
+    /// with automatic detection the language of the app.
+    /// </summary>
+    private string NewProjectLanguage => _settings?.Current.Transcription.Language ?? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 
     [RelayCommand(CanExecute = nameof(CanTranscribe))]
     private async Task Transcribe()
@@ -51,14 +90,14 @@ public partial class MainViewModel
             return;
         }
 
-        var options = await _dialogs.AskTranscribeOptionsAsync(new TranscribeDialogViewModel(_engines, project, media.Duration, _lastEngineId ?? _settings?.Current.Transcription.DefaultEngine, _lastLanguage));
+        var options = await _dialogs.AskTranscribeOptionsAsync(new TranscribeDialogViewModel(_engines, project, media.Duration, _lastEngineId ?? _settings?.Current.Transcription.DefaultEngine, _lastLanguage ?? PreferredSpeech));
         if (options is null)
         {
             return;
         }
 
         _lastEngineId = options.Engine.Id;
-        _lastLanguage = options.Language;
+        _lastLanguage = options.Language ?? TranscribeDialogViewModel.AutoCode;
         AsrRun run;
         if (options.CachedRun is { } cached)
         {
@@ -87,7 +126,7 @@ public partial class MainViewModel
             };
             project.AsrRuns.Add(run);
             StatusText = Strings.RecognitionFinished.With(run.Words.Count, run.Elapsed, result.Device) +
-                         (result.EstimatedCostUsd is > 0 ? $" · ~{result.EstimatedCostUsd:0.000} $" : string.Empty);
+                         (result.EstimatedCostUsd is > 0 ? Strings.RunCost.With(CultureInfo.InvariantCulture, result.EstimatedCostUsd) : string.Empty);
         }
 
         AddTrackFromAsr(project, run, options.Engine.DisplayName);
@@ -104,7 +143,7 @@ public partial class MainViewModel
         var progress = new Progress<TranscriptionProgress>(p =>
         {
             Progress = p.Fraction;
-            StatusText = $"{StageText(p.Stage)} %{p.Fraction * 100:0}{(p.Detail is null ? string.Empty : " · " + p.Detail)}";
+            StatusText = $"{StageText(p.Stage)} {CoreStrings.Percent.With(p.Fraction * 100)}{(p.Detail is null ? string.Empty : " · " + p.Detail)}";
         });
 
         try

@@ -11,7 +11,6 @@ namespace LingoCue.App.ViewModels;
 /// <summary>Row/editor view of one <see cref="Cue"/>. Writes go straight to the model and raise <see cref="Changed"/>.</summary>
 public sealed partial class CueViewModel(Cue cue, ReadingRules rules) : ObservableObject
 {
-    private static readonly CultureInfo s_tr = CultureInfo.GetCultureInfo("tr-TR");
 
     public event EventHandler? Changed;
 
@@ -40,7 +39,7 @@ public sealed partial class CueViewModel(Cue cue, ReadingRules rules) : Observab
 
     public string EndText => Timecode.Format(cue.End);
 
-    public string DurationText => cue.Duration.TotalSeconds.ToString("0.00", s_tr);
+    public string DurationText => cue.Duration.TotalSeconds.ToString("0.00", CultureInfo.CurrentCulture);
 
     /// <summary>Editable start time (<c>hh:mm:ss.fff</c>). Invalid input or a start after the end is rejected.</summary>
     public string StartInput
@@ -244,7 +243,7 @@ public sealed partial class CueViewModel(Cue cue, ReadingRules rules) : Observab
         OnReadingChanged();
     }
 
-    public string CpsText => _rules.Cps(cue).ToString("0.0", s_tr);
+    public string CpsText => _rules.Cps(cue).ToString("0.0", CultureInfo.CurrentCulture);
 
     public CueIssues Issues => _rules.Evaluate(cue);
 

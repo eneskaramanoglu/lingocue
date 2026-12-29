@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="EmptyLine" xml:space="preserve">
+    <value>Empty line</value>
+  </data>
+  <data name="LineLongerThanCharacters" xml:space="preserve">
+    <value>Line longer than {0} characters</value>
+  </data>
+  <data name="MoreThanLines" xml:space="preserve">
+    <value>More than {0} lines</value>
+  </data>
+  <data name="ShorterThan" xml:space="preserve">
+    <value>Shorter than {0:0.0} s</value>
+  </data>
+  <data name="LongerThan" xml:space="preserve">
+    <value>Longer than {0:0} s</value>
+  </data>
+  <data name="LocalOllama" xml:space="preserve">
+    <value>Local (Ollama)</value>
+  </data>
+  <data name="Correction" xml:space="preserve">
+    <value>Correction</value>
+  </data>
+  <data name="Translation" xml:space="preserve">
+    <value>Translation</value>
+  </data>
+  <data name="TranslationTrackName" xml:space="preserve">
+    <value>Translation · {0}</value>
+  </data>
+  <data name="Corrected" xml:space="preserve">
+    <value>Corrected</value>
+  </data>
+  <data name="Subtitles" xml:space="preserve">
+    <value>Subtitles</value>
+  </data>
+  <data name="SharedMemory" xml:space="preserve">
+    <value>{0} · {1} GB shared memory</value>
+  </data>
+  <data name="GraphicsCard" xml:space="preserve">
+    <value>Graphics card</value>
+  </data>
+  <data name="NoGraphicsCard" xml:space="preserve">
+    <value>No separate graphics card (the processor is used)</value>
+  </data>
+  <data name="TemplateYouTube" xml:space="preserve">
+    <value>YouTube classic</value>
+  </data>
+  <data name="NetflixStyle" xml:space="preserve">
+    <value>Netflix style</value>
+  </data>
+  <data name="TemplateShorts" xml:space="preserve">
+    <value>Shorts / Reels (9:16)</value>
+  </data>
+  <data name="TemplateDocumentary" xml:space="preserve">
+    <value>Documentary</value>
+  </data>
+  <data name="NewsBand" xml:space="preserve">
+    <value>News band</value>
+  </data>
+  <data name="CopySuffix" xml:space="preserve">
+    <value> (copy)</value>
+  </data>
+  <data name="SourceTrackName" xml:space="preserve">
+    <value>Source · {0} {1}</value>
+  </data>
+  <data name="ReadingSpeedError" xml:space="preserve">
+    <value>Reading speed much too high ({0:0.0} CPS &gt; {1})</value>
+  </data>
+  <data name="ReadingSpeedWarning" xml:space="preserve">
+    <value>Reading speed high ({0:0.0} CPS &gt; {1})</value>
+  </data>
+  <data name="OverlapsNextLine" xml:space="preserve">
+    <value>Overlaps the next line by {0:0} ms</value>
+  </data>
+  <data name="GapTooShort" xml:space="preserve">
+    <value>Very short gap before the next line ({0:0} ms)</value>
+  </data>
+  <data name="JobBurnIn" xml:space="preserve">
+    <value>Burned-in video · {0}</value>
+  </data>
+  <data name="JobOverlay" xml:space="preserve">
+    <value>Subtitle overlay · {0}</value>
+  </data>
+  <data name="JobSoftSubtitles" xml:space="preserve">
+    <value>Video with subtitles · {0}</value>
+  </data>
+  <data name="HdrWarning" xml:space="preserve">
+    <value>The source video is HDR/10-bit. The output is 8-bit SDR H.264, so colors may look slightly pale.</value>
+  </data>
+  <data name="NvidiaDriverTooOld" xml:space="preserve">
+    <value>The NVIDIA driver is too old: NVENC needs at least version {0}. Update the driver (nvidia.com/drivers or GeForce Experience).</value>
+  </data>
+  <data name="HardwareEncoderFailed" xml:space="preserve">
+    <value>The hardware encoder could not start; the CPU (x264) is used.</value>
+  </data>
+  <data name="SpeakerNumber" xml:space="preserve">
+    <value>Speaker {0}</value>
+  </data>
+  <data name="GeminiKeyInvalid" xml:space="preserve">
+    <value>The Gemini API key is not valid. Enter the right key in Preferences.</value>
+  </data>
+  <data name="GeminiKeyRefused" xml:space="preserve">
+    <value>The Gemini API key is not valid or may not use this model. Check the key in Preferences.</value>
+  </data>
+  <data name="GeminiQuota" xml:space="preserve">
+    <value>The Gemini quota is used up. Wait a while and try again, or check your quota in Google AI Studio.</value>
+  </data>
+  <data name="GeminiUnavailable" xml:space="preserve">
+    <value>The Gemini service has a temporary problem. Try again shortly.</value>
+  </data>
+  <data name="GeminiEngineName" xml:space="preserve">
+    <value>Gemini 3.5 Transcribe (cloud)</value>
+  </data>
+  <data name="GeminiEngineInfo" xml:space="preserve">
+    <value>Cloud; word timings and speakers. ~$0.005/min.</value>
+  </data>
+  <data name="NoGeminiKeyEntered" xml:space="preserve">
+    <value>No Gemini API key entered.</value>
+  </data>
+  <data name="EnterGeminiKeyWithSource" xml:space="preserve">
+    <value>Enter your Gemini key under Preferences → API keys (you get one from Google AI Studio).</value>
+  </data>
+  <data name="EnterGeminiKey" xml:space="preserve">
+    <value>Enter your Gemini key under Preferences → API keys.</value>
+  </data>
+  <data name="AudioPart" xml:space="preserve">
+    <value>Part {0}/{1}</value>
+  </data>
+  <data name="DownloadDamaged" xml:space="preserve">
+    <value>The download arrived damaged; try again. If it keeps happening, check your internet connection or proxy settings.</value>
+  </data>
+  <data name="WhisperLargeInfo" xml:space="preserve">
+    <value>Recommended for Turkish; very close to the full model. ~1.1 GB, fits a 4 GB GPU.</value>
+  </data>
+  <data name="WhisperLargeFullName" xml:space="preserve">
+    <value>large-v3 (full)</value>
+  </data>
+  <data name="WhisperLargeFullInfo" xml:space="preserve">
+    <value>The uncompressed model; the most accurate. ~3.1 GB, needs a GPU with 6 GB or more.</value>
+  </data>
+  <data name="WhisperTurboInfo" xml:space="preserve">
+    <value>About 3-4 times faster, slightly less accurate in Turkish. ~0.6 GB; for computers without a GPU.</value>
+  </data>
+  <data name="WhisperEngineName" xml:space="preserve">
+    <value>Whisper (local)</value>
+  </data>
+  <data name="NeuralEngineEncoder" xml:space="preserve">
+    <value>Neural Engine encoder (~1.2 GB, once)</value>
+  </data>
+  <data name="PreparingNeuralEngine" xml:space="preserve">
+    <value>Preparing the Neural Engine (can take a few minutes the first time)</value>
+  </data>
+  <data name="WhisperModelNotLoaded" xml:space="preserve">
+    <value>The model could not be loaded. The GPU may not have enough memory: try the smaller 'large-v3-turbo' model. If it keeps happening, update your graphics driver.</value>
+  </data>
+  <data name="DetectingLanguage" xml:space="preserve">
+    <value>Detecting the language ({0}/{1})</value>
+  </data>
+  <data name="CudaHint" xml:space="preserve">
+    <value> — for NVIDIA CUDA, CUDA Toolkit 13 can be installed (faster)</value>
+  </data>
+  <data name="LineSkipped" xml:space="preserve">
+    <value>Skipped because the model did not answer; try again later.</value>
+  </data>
+  <data name="LineTimedOut" xml:space="preserve">
+    <value>The model did not answer in time; try again later.</value>
+  </data>
+  <data name="ReviewPassSuffix" xml:space="preserve">
+    <value> (review)</value>
+  </data>
+  <data name="ShortenedForSpeed" xml:space="preserve">
+    <value>Shortened for the reading speed</value>
+  </data>
+  <data name="Shortening" xml:space="preserve">
+    <value>Shortening</value>
+  </data>
+  <data name="NotProcessed" xml:space="preserve">
+    <value>Could not be processed</value>
+  </data>
+  <data name="NoValidAnswer" xml:space="preserve">
+    <value>The model gave no valid answer; the original text was kept.</value>
+  </data>
+  <data name="LargeChange" xml:space="preserve">
+    <value>Large change; please review.</value>
+  </data>
+  <data name="ModelTimedOut" xml:space="preserve">
+    <value>The language model did not answer in time; Google may be busy right now. Try again in a few minutes or choose another model in Preferences.</value>
+  </data>
+  <data name="ChooseModel" xml:space="preserve">
+    <value>Choose a model under Preferences → Language model.</value>
+  </data>
+  <data name="LocalModelMissing" xml:space="preserve">
+    <value>"{0}" is not in Ollama. Download it in a terminal: ollama pull {0}, or choose another local model in Preferences.</value>
+  </data>
+  <data name="NoLocalModel" xml:space="preserve">
+    <value>Ollama has no model. Download one in a terminal (e.g. ollama pull gemma3:12b) and choose it in Preferences.</value>
+  </data>
+  <data name="ChooseLocalModel" xml:space="preserve">
+    <value>Choose the local model to use under Preferences → Language model.</value>
+  </data>
+  <data name="OllamaNotRunning" xml:space="preserve">
+    <value>Ollama, needed for the local model, is not running. Install it (Windows: winget install Ollama.Ollama, macOS: brew install ollama), start it and download a model (e.g. ollama pull gemma3:12b). The address must match the one in Preferences.</value>
+  </data>
+  <data name="OllamaModelMissing" xml:space="preserve">
+    <value>The model "{0}" is not in Ollama. Download it in a terminal: ollama pull {0}</value>
+  </data>
+  <data name="WorkingOutContext" xml:space="preserve">
+    <value>Working out the context</value>
+  </data>
+  <data name="Percent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+</root>

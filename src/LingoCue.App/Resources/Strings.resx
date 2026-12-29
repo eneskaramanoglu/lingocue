@@ -425,7 +425,7 @@ Altyazı (SRT, VTT, ASS) ve .lingocue projeleri de sürüklenebilir.</value>
     <value>Yalnızca bu dildeki satırları göster</value>
   </data>
   <data name="FindPlaceholder" xml:space="preserve">
-    <value>Bul (Türkçe büyük/küçük harf kurallarıyla)</value>
+    <value>Bul</value>
   </data>
   <data name="PreviousMatchTip" xml:space="preserve">
     <value>Önceki (Shift+Enter)</value>
@@ -1932,7 +1932,7 @@ ikinci satır</value>
     <value> · ayarlar bu donanıma uygun</value>
   </data>
   <data name="RecommendedWhisperModel" xml:space="preserve">
-    <value> · önerilen Whisper modeli: {0} (Ayarlar → Genel → Önerilen ayarları uygula)</value>
+    <value> · önerilen Whisper modeli: {0} (Tercihler → Genel → Önerilen ayarları uygula)</value>
   </data>
   <data name="OllamaRunning" xml:space="preserve">
     <value>çalışıyor · {0} model</value>
@@ -1947,13 +1947,13 @@ ikinci satır</value>
     <value>Yerel model (Ollama)</value>
   </data>
   <data name="TranscriptionDone" xml:space="preserve">
-    <value>Yazıya dökme bitti: {0} satır.</value>
+    <value>Yazıya dökme bitti: {0:N0} satır.</value>
   </data>
   <data name="LinesWithDoubtfulWords" xml:space="preserve">
-    <value> {0} satırda emin olunmayan kelime var.</value>
+    <value> {0:N0} satırda emin olunmayan kelime var.</value>
   </data>
   <data name="LinesWithWarnings" xml:space="preserve">
-    <value> {0} satırda hız ya da uzunluk uyarısı var.</value>
+    <value> {0:N0} satırda hız ya da uzunluk uyarısı var.</value>
   </data>
   <data name="ShowWarnings" xml:space="preserve">
     <value>Uyarıları göster</value>
@@ -1962,7 +1962,7 @@ ikinci satır</value>
     <value>Şimdi düzelt…</value>
   </data>
   <data name="CorrectionDone" xml:space="preserve">
-    <value>Düzeltme bitti: {0} satır değişti</value>
+    <value>Düzeltme bitti: {0:N0} satır değişti</value>
   </data>
   <data name="CorrectionChangedNothing" xml:space="preserve">
     <value>Düzeltme bitti: değişen satır yok</value>
@@ -1971,7 +1971,7 @@ ikinci satır</value>
     <value>Değişenleri göster</value>
   </data>
   <data name="TranslationDone" xml:space="preserve">
-    <value>Çeviri bitti ({0}): {1} satır</value>
+    <value>Çeviri bitti ({0}): {1:N0} satır</value>
   </data>
   <data name="ShowLinesToReview" xml:space="preserve">
     <value>Bekleyenleri göster</value>
@@ -1983,13 +1983,13 @@ ikinci satır</value>
     <value>Klasörde göster</value>
   </data>
   <data name="AndLinesToReview" xml:space="preserve">
-    <value>, {0} satır kontrolünü bekliyor</value>
+    <value>, {0:N0} satır kontrolünü bekliyor</value>
   </data>
   <data name="AndLinesUnanswered" xml:space="preserve">
-    <value>, {0} satır yanıt alamadı</value>
+    <value>, {0:N0} satır yanıt alamadı</value>
   </data>
   <data name="RetryLines" xml:space="preserve">
-    <value>{0} satırı yeniden dene</value>
+    <value>{0:N0} satırı yeniden dene</value>
   </data>
   <data name="NoTrack" xml:space="preserve">
     <value>Altyazı yok</value>
@@ -2533,5 +2533,53 @@ ikinci satır</value>
   </data>
   <data name="PreparingTheWaveform" xml:space="preserve">
     <value>Ses dalgası hazırlanıyor…</value>
+  </data>
+  <data name="RunCost" xml:space="preserve">
+    <value> · ~{0:0.000} $</value>
+  </data>
+  <data name="InterfaceLanguage" xml:space="preserve">
+    <value>Uygulamanın dili (Language)</value>
+  </data>
+  <data name="InterfaceLanguageTip" xml:space="preserve">
+    <value>Menülerin ve pencerelerin dili. Altyazıların dilini değiştirmez.</value>
+  </data>
+  <data name="RestartForLanguage" xml:space="preserve">
+    <value>Dil değişikliği</value>
+  </data>
+  <data name="RestartForLanguageText" xml:space="preserve">
+    <value>Yeni dil, LingoCue yeniden başlayınca kullanılır. Şimdi yeniden başlatılsın mı? Açık dosya yeniden açılır.</value>
+  </data>
+  <data name="RestartNow" xml:space="preserve">
+    <value>Yeniden başlat</value>
+  </data>
+  <data name="LanguageAfterRestart" xml:space="preserve">
+    <value>Ayarlar kaydedildi. Yeni dil, uygulamanın bir sonraki açılışında kullanılır.</value>
+  </data>
+  <data name="AddressInformal" xml:space="preserve">
+    <value>sen</value>
+  </data>
+  <data name="AddressFormal" xml:space="preserve">
+    <value>siz</value>
+  </data>
+  <data name="AddressMixed" xml:space="preserve">
+    <value>karışık</value>
+  </data>
+  <data name="KindProperNoun" xml:space="preserve">
+    <value>Özel ad</value>
+  </data>
+  <data name="KindTerm" xml:space="preserve">
+    <value>Terim</value>
+  </data>
+  <data name="KindOther" xml:space="preserve">
+    <value>Diğer</value>
+  </data>
+  <data name="DiagnosticsSummaryFile" xml:space="preserve">
+    <value>ozet.txt</value>
+  </data>
+  <data name="DiagnosticsErrorFile" xml:space="preserve">
+    <value>hata.txt</value>
+  </data>
+  <data name="MenuTheme" xml:space="preserve">
+    <value>Te_ma</value>
   </data>
 </root>

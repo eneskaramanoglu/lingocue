@@ -12,13 +12,11 @@ public sealed record NextStepAction(string Label, ICommand Go, bool IsPrimary = 
 /// </summary>
 public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions)
 {
-    private static string Count(int n) => n.ToString("N0", TurkishText.Culture);
-
     public static NextStep AfterTranscription(int lines, int doubtful, int withProblems, ICommand check, ICommand correct, ICommand translate)
     {
-        var text = Strings.TranscriptionDone.With(Count(lines))
-                   + (doubtful > 0 ? Strings.LinesWithDoubtfulWords.With(Count(doubtful)) : string.Empty)
-                   + (withProblems > 0 ? Strings.LinesWithWarnings.With(Count(withProblems)) : string.Empty);
+        var text = Strings.TranscriptionDone.With(lines)
+                   + (doubtful > 0 ? Strings.LinesWithDoubtfulWords.With(doubtful) : string.Empty)
+                   + (withProblems > 0 ? Strings.LinesWithWarnings.With(withProblems) : string.Empty);
         List<NextStepAction> actions = [];
         if (withProblems > 0)
         {
@@ -32,7 +30,7 @@ public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions
 
     public static NextStep AfterCorrection(int changed, int review, int failed, ICommand showChanged, ICommand retry, ICommand translate)
     {
-        var text = (changed > 0 ? Strings.CorrectionDone.With(Count(changed)) : Strings.CorrectionChangedNothing) + Rest(review, failed);
+        var text = (changed > 0 ? Strings.CorrectionDone.With(changed) : Strings.CorrectionChangedNothing) + Rest(review, failed);
         List<NextStepAction> actions = [];
         if (changed + review > 0)
         {
@@ -45,7 +43,7 @@ public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions
 
     public static NextStep AfterTranslation(string track, int translated, int review, int failed, ICommand showReview, ICommand retry, ICommand export)
     {
-        var text = Strings.TranslationDone.With(track, Count(translated)) + Rest(review, failed);
+        var text = Strings.TranslationDone.With(track, translated) + Rest(review, failed);
         List<NextStepAction> actions = [];
         if (review > 0)
         {
@@ -60,8 +58,8 @@ public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions
         => new(Strings.ExportFinished.With(fileName), [new(Strings.ShowInFolder, reveal, IsPrimary: true)]);
 
     private static string Rest(int review, int failed)
-        => (review > 0 ? Strings.AndLinesToReview.With(Count(review)) : string.Empty)
-           + (failed > 0 ? Strings.AndLinesUnanswered.With(Count(failed)) : string.Empty) + ".";
+        => (review > 0 ? Strings.AndLinesToReview.With(review) : string.Empty)
+           + (failed > 0 ? Strings.AndLinesUnanswered.With(failed) : string.Empty) + ".";
 
     /// <summary>With failed lines, finishing them comes before going on.</summary>
     private static void AddLast(List<NextStepAction> actions, int failed, ICommand retry, NextStepAction next)
@@ -69,7 +67,7 @@ public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions
         if (failed > 0)
         {
             actions.Add(next with { IsPrimary = false });
-            actions.Add(new(Strings.RetryLines.With(Count(failed)), retry, IsPrimary: true));
+            actions.Add(new(Strings.RetryLines.With(failed), retry, IsPrimary: true));
         }
         else
         {

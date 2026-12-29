@@ -27,7 +27,7 @@
   </Border>
   <StackPanel Margin="20,12,20,18" Spacing="12">
 
-    <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+    <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
       <TextBlock Grid.Row="0" Text="{x:Static s:Strings.Engine}" VerticalAlignment="Center" />
       <ComboBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch"
                 ItemsSource="{Binding Engines}" SelectedItem="{Binding SelectedEngine}">
