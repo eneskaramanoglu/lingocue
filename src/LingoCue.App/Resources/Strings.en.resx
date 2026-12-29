@@ -1531,6 +1531,10 @@ You can also drag subtitles (SRT, VTT, ASS) and .lingocue projects.</value>
   <data name="UserGuide" xml:space="preserve">
     <value>User guide</value>
   </data>
+  <data name="UserGuideFile" xml:space="preserve">
+    <value>USER-GUIDE.md</value>
+    <comment>The guide in this language, a file in the repository's docs folder.</comment>
+  </data>
   <data name="KeywordsGuide" xml:space="preserve">
     <value>help</value>
   </data>

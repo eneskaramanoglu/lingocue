@@ -49,7 +49,7 @@ require_minimum_macos() {
     newest="$(printf '%s\n%s\n' "$newest" "$built" | sort -V | tail -1)"
   done < <(find "$app/Contents" \( -name '*.dylib' -o -name ffmpeg -o -name ffprobe -o -name LingoCue \) -type f -print0)
   if [ "${newest%%.*}" -gt "${stated%%.*}" ]; then
-    echo "The app needs macOS $newest but Info.plist says $stated: raise it there, in README, KULLANIM and the website" >&2
+    echo "The app needs macOS $newest but Info.plist says $stated: raise it there, in README, both guides (docs/KULLANIM.md, docs/USER-GUIDE.md) and the website" >&2
     return 1
   fi
   echo "Minimum macOS $stated is right (newest file: $newest)"
