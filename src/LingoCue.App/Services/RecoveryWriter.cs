@@ -64,13 +64,13 @@ public sealed partial class RecoveryWriter(RecoveryStore store, ILogger<Recovery
         {
             _generation++;
             _next = null;
-            if (_copy is not { } old)
-            {
-                return _clearing;
-            }
-
+            var (old, earlier) = (_copy, _clearing);
             _copy = null;
-            return _clearing = Task.Run(() => RemoveAsync(old));
+            return _clearing = Task.Run(async () =>
+            {
+                await earlier.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+                await RemoveAsync(old).ConfigureAwait(false);
+            });
         }
     }
 
@@ -223,11 +223,17 @@ public sealed partial class RecoveryWriter(RecoveryStore store, ILogger<Recovery
         return null;
     }
 
-    private async Task RemoveAsync(RecoveryCopy copy)
+    /// <param name="copy">Null only waits for a write that is under way: it removes a copy it was still making.</param>
+    private async Task RemoveAsync(RecoveryCopy? copy)
     {
         await _io.WaitAsync().ConfigureAwait(false);
         try
         {
+            if (copy is null)
+            {
+                return;
+            }
+
             for (var attempt = 1; ; attempt++)
             {
                 try
