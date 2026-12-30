@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-30
+
 ### Added
 - **Unsaved work survives a crash.** While there are unsaved changes, LingoCue keeps a copy of the project next to its
   settings: every few seconds, and at once after a transcription, correction or translation. If the app or the computer
