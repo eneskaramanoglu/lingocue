@@ -6,7 +6,19 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-## [1.8.0] - 2026-12-29
+### Added
+- **Unsaved work survives a crash.** While there are unsaved changes, LingoCue keeps a copy of the project next to its
+  settings: every few seconds, and at once after a transcription, correction or translation. If the app or the computer
+  goes down, the next start offers the work: Kurtar, Sonra or Sil. Your own file changes only when you save.
+
+### Fixed
+- Closing the window during a transcription, correction or translation of a saved project ended it without asking.
+- Undoing the track of a new transcription marked the project as saved; closing it then lost the recognition result
+  without asking, although it may have cost money.
+- Something typed at the very moment a project was being saved counted as saved.
+- Files are written through to the disk before they replace the old one, so a power cut cannot leave an empty project.
+
+## [1.8.0] - 2026-12-30
 
 ### Added
 - **English interface.** Tercihler → Genel → "Uygulamanın dili (Language)": Sistem, Türkçe or English. "Sistem" is Turkish

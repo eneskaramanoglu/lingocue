@@ -23,6 +23,17 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
+## v1.9.0 — Unsaved work after a crash
+
+- [ ] Open a project, change a line, wait 10 s, then end LingoCue with Activity Monitor → Force Quit. Open it again:
+      "Kaydedilmemiş çalışma bulundu" names the project; **Kurtar** brings the change back, the title shows the dot of
+      unsaved work, and after ⌘S the next start asks nothing.
+- [ ] Same again with **Sonra**: the next start asks again. With **Sil…**: it does not.
+- [ ] Change a line, press ⌘Q, choose **Kaydetme**: the next start asks nothing.
+- [ ] Two windows (`open -n -a LingoCue`): the second does not offer the work of the first.
+- [ ] Press ⌘Q during a transcription: "İşlem sürüyor" asks before the app closes.
+- [ ] `~/Library/Application Support/LingoCue/recovery` is empty after saving.
+
 ## v1.8.0 — macOS 15 is the minimum
 
 - [ ] Apple menu → About This Mac shows 15.0 or newer; the app opens as before.

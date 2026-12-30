@@ -34,7 +34,8 @@ The downloads are on the [releases page](https://github.com/eneskaramanoglu/ling
    (this version does not update itself; it tells you about new versions).
 
 To uninstall: Windows **Settings → Apps → LingoCue → Uninstall**. Your preferences and the models you downloaded
-(`%AppData%\LingoCue`) are kept.
+(`%AppData%\LingoCue`) are kept. The `recovery` folder in it holds copies of work you have not saved, if there is any; they
+never leave your computer and are not part of the diagnostics package.
 
 ### macOS 15 or newer (Apple Silicon: M1, M2, M3, M4)
 
@@ -115,6 +116,9 @@ Tips:
   not pay again for the finished ones.
 - **Save** (Ctrl+S) keeps the project as a `.lingocue` file. The video is not copied into the project; if you move it,
   LingoCue asks for it when you open the project.
+- **If it closes before you save:** after a power cut or a crash, LingoCue asks about your unsaved work the next time it
+  starts. **Recover** opens the work, **Later** keeps it for the next start, **Delete…** deletes the copy. Your own file does
+  not change until you save, so remember to save after recovering.
 
 ## Editing subtitles
 
@@ -293,6 +297,7 @@ Exports run in the background; follow them under **Jobs** at the bottom right.
 | Problem | What to do |
 | --- | --- |
 | "FFmpeg was not found" | One of the app's files is missing (sometimes an antivirus program deletes it). Reinstall LingoCue; your settings and projects are not deleted. |
+| "The recovery copy could not be written" | The disk may be full. Save your project and free some space; LingoCue tries again by itself. |
 | Transcription is very slow | The status bar shows the device in use. If it says "CPU", choose the *large-v3-turbo* model. With NVIDIA cards, installing CUDA Toolkit 13 makes it faster. |
 | "The model could not be loaded" | The graphics card may not have enough memory: choose a smaller model and update the driver. |
 | Made-up text in silent parts | Such lines are marked with **!**; delete or correct them. |

@@ -161,7 +161,7 @@ track cues ──► LineItem(id, text, duration, speaker, locked)
 
 ## Gallery, rounded box, doubtful words, Neural Engine, cache (v1.1.0)
 
-- **MainViewModel** is split by area into partial files: Open, Export, Transcription, Passes, Welcome, History, Updates and Help. Logic without UI lives in libraries with tests:
+- **MainViewModel** is split by area into partial files: Open, Export, Transcription, Passes, Welcome, History, Recovery, Updates and Help. Logic without UI lives in libraries with tests:
   - `PassPlanning.Options` and `AddTrack` (Llm),
   - `AsrTracks.Add` and `SubtitleExportNames` (Core).
 - **Rounded block box.** libass cannot round its BorderStyle 4 box, so `AssScriptBuilder` draws a `\p1` rounded rectangle one layer below the text when it is given an `ITextMeasurer`.
@@ -338,6 +338,9 @@ track cues ──► LineItem(id, text, duration, speaker, locked)
   - typing uses `"edit"`, so quick keystrokes merge into one step;
   - nudging the same line repeatedly shares one key;
   - drags, replace-all and quick fixes get a unique key or `null`, so each is its own step.
+- **Recovery after a crash** (ADR 0008): `MainViewModel.Recovery` hands the snapshot undo has just taken to `RecoveryWriter`,
+  which writes it in the background through `RecoveryStore` (Core). Saving, giving the work up or undoing everything
+  removes the copy; `App` offers what crashed windows left before it opens the file it was started with.
 - **Editing operations** are pure Core functions over a `SubtitleTrack`, tested without UI:
   - `CueEditing.Split`, `MergeWithNext`, `Nudge` and `ClampDrag`, with a 40 ms minimum gap and a
     200 ms minimum length;
