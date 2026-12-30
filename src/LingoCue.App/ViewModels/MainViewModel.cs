@@ -83,7 +83,8 @@ public partial class MainViewModel : ViewModelBase
         IFileManager? fileManager = null,
         Services.DiagnosticsService? diagnostics = null,
         ISleepBlocker? sleepBlocker = null,
-        IAppRestarter? restarter = null)
+        IAppRestarter? restarter = null,
+        RecoveryWriter? recovery = null)
     {
         _themeService = themeService;
         _files = files;
@@ -147,6 +148,12 @@ public partial class MainViewModel : ViewModelBase
         _diagnostics = diagnostics;
         _sleepBlocker = sleepBlocker;
         _restarter = restarter;
+        _recovery = recovery;
+        if (_recovery is not null)
+        {
+            _recovery.Failed += OnRecoveryFailed;
+        }
+
         RefreshReadiness();
         SelectedTheme = themeService.Current;
     }
@@ -393,15 +400,22 @@ public partial class MainViewModel : ViewModelBase
 
     private void UpdateFontsDirectory() => _player?.SetFontsDirectory(FontCatalog.ProjectFontDirectory(ProjectPath));
 
-    private void SetProject(Project project, string? projectPath)
+    /// <param name="recovered">Work from a recovery copy: it stays unsaved, and its copy stays, until it is saved.</param>
+    private void SetProject(Project project, string? projectPath, bool recovered = false)
     {
         Project = project;
         ProjectPath = projectPath;
         NextStep = null;
         UpdateFontsDirectory();
-        IsDirty = false;
+        _projectFileTime = FileTime(projectPath);
+        IsDirty = recovered;
         _historyPending = false;
-        _history.Reset(project);
+        _history.Reset(project, saved: !recovered);
+        if (!recovered)
+        {
+            KeepRecoveryCopy(); // nothing is unsaved: the previous project's copy goes
+        }
+
         UndoCommand.NotifyCanExecuteChanged();
         RedoCommand.NotifyCanExecuteChanged();
         if (project.VideoPath is null)

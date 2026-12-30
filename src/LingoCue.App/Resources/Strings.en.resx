@@ -2586,4 +2586,43 @@ You should save your work. You can create a diagnostics package and attach it to
   <data name="MenuTheme" xml:space="preserve">
     <value>_Theme</value>
   </data>
+  <data name="JobRunningTitle" xml:space="preserve">
+    <value>Still working</value>
+  </data>
+  <data name="JobRunning" xml:space="preserve">
+    <value>A transcription, correction or translation has not finished. Closing the app stops it, and its result is lost.</value>
+  </data>
+  <data name="RecoveryTitle" xml:space="preserve">
+    <value>Unsaved work found</value>
+  </data>
+  <data name="RecoveryText" xml:space="preserve">
+    <value>LingoCue closed unexpectedly while there was unsaved work. Recovered work opens in the editor; your own file does not change until you save.</value>
+  </data>
+  <data name="RecoveryDetails" xml:space="preserve">
+    <value>{0} · {1} {1|line|lines}</value>
+  </data>
+  <data name="Recover" xml:space="preserve">
+    <value>Recover</value>
+  </data>
+  <data name="Recovered" xml:space="preserve">
+    <value>{0} was recovered. Save it to keep it.</value>
+  </data>
+  <data name="RecoveredFileChangedTitle" xml:space="preserve">
+    <value>The file has changed since</value>
+  </data>
+  <data name="RecoveredFileChanged" xml:space="preserve">
+    <value>"{0}" was changed after the recovered work. So that it is not overwritten, saving asks for a new name.</value>
+  </data>
+  <data name="DeleteRecoveryTitle" xml:space="preserve">
+    <value>Delete unsaved work</value>
+  </data>
+  <data name="DeleteRecoveryText" xml:space="preserve">
+    <value>The unsaved work kept for "{0}" will be deleted. This cannot be undone.</value>
+  </data>
+  <data name="RecoveryNotWritten" xml:space="preserve">
+    <value>The recovery copy could not be written, save your work: {0}</value>
+  </data>
+  <data name="RecoveryNotOpened" xml:space="preserve">
+    <value>The unsaved work could not be opened; its copy is kept: {0}</value>
+  </data>
 </root>

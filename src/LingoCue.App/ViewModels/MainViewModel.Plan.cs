@@ -72,6 +72,7 @@ public partial class MainViewModel
         project.ActiveTrackId = shown.Id;
         RefreshTracks();
         MarkDirty();
+        KeepResult();
         RefreshPreview(immediate: true);
         StyleEditor?.UpdatePlanMissing();
         StatusText = failed == 0

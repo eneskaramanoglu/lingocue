@@ -230,7 +230,7 @@ public partial class MainWindow : Window
     protected override async void OnClosing(WindowClosingEventArgs e)
     {
         base.OnClosing(e);
-        if (_closeConfirmed || ViewModel is not { } vm || (!vm.IsDirty && vm.RenderQueue is not { IsBusy: true }))
+        if (_closeConfirmed || ViewModel is not { } vm || (!vm.IsDirty && !vm.CanCancel && vm.RenderQueue is not { IsBusy: true }))
         {
             return;
         }

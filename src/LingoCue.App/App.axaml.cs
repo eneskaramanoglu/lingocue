@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using LingoCue.App.Services;
 using LingoCue.App.ViewModels;
 using LingoCue.App.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -41,11 +42,6 @@ public partial class App : Application
             {
                 var window = _services.GetRequiredService<MainWindow>();
                 var startup = StartupArguments.Parse(desktop.Args);
-                if (startup.FilePath is not null && window.DataContext is MainViewModel vm)
-                {
-                    window.Opened += async (_, _) => await vm.OpenFileAsync(startup.FilePath);
-                }
-
                 if (window.DataContext is MainViewModel main)
                 {
                     // Errors no handler caught: logged, shown with a diagnostics offer; the app keeps
@@ -70,6 +66,15 @@ public partial class App : Application
                         }
                     };
 
+                    // Work a crash left behind comes first: the file the app was started with would take its place.
+                    window.Opened += async (_, _) =>
+                    {
+                        if (!await main.OfferRecoveryAsync() && startup.FilePath is { } file)
+                        {
+                            await main.OpenFileAsync(file);
+                        }
+                    };
+
                     // A few seconds after start-up, so the check never slows the first window down.
                     window.Opened += async (_, _) =>
                     {
@@ -80,8 +85,16 @@ public partial class App : Application
 
                 desktop.MainWindow = window;
 
+                // An error that ends the process: what was edited in the last seconds is written first.
+                var recovery = _services.GetRequiredService<RecoveryWriter>();
+                AppDomain.CurrentDomain.UnhandledException += (_, _) => recovery.WriteNow();
+
                 // Raised before macOS terminates the process (see Program.LogStopped).
-                desktop.Exit += (_, _) => Program.LogStopped();
+                desktop.Exit += (_, _) =>
+                {
+                    recovery.Dispose();
+                    Program.LogStopped();
+                };
             }
         }
 

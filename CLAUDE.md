@@ -96,6 +96,8 @@ dotnet publish src/LingoCue.App -c Release -r win-x64 --self-contained -o publis
   text (`XamlRulesTests` enforces it for `Run`).
 - **Numbers in the Stil panel** use `NumberSlider`, not `NumericUpDown`. Dragging anything there goes through
   `StyleEditorViewModel.BeginGesture/EndGesture`, so it stays one undo step.
+- **Unsaved work:** every change goes through `MarkDirty` (undo and the recovery copy both hang on it); after the result of a
+  long or paid run also call `KeepResult()`. Closing questions belong in `ConfirmCloseAsync` (ADR 0008).
 - **Title bar and menu:** menu entries go into `AppMenu.Entries`, not into XAML (it also feeds the macOS menu bar). A
   control in the title bar needs `WindowDecorationProperties.ElementRole="User"`, or a click on it drags the window.
 - **UI tests** (`tests/LingoCue.App.Tests`) run headless: wrap the body in `Headless.Run(...)`.

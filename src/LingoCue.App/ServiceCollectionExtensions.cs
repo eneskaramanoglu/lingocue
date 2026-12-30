@@ -40,6 +40,7 @@ internal static class ServiceCollectionExtensions
         services.AddSingleton<IThemeService, ThemeService>();
         services.AddSingleton<IFilePickerService, FilePickerService>();
         services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton(sp => new RecoveryWriter(new RecoveryStore(Path.Combine(platform.AppDataDirectory, "recovery")), sp.GetRequiredService<ILogger<RecoveryWriter>>()));
 
         // Media
         var mediaOptions = new MediaToolOptions();

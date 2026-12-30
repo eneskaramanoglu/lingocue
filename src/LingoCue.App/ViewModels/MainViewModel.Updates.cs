@@ -135,7 +135,15 @@ public partial class MainViewModel
             return;
         }
 
-        _updates.RestartToApply(update);
+        try
+        {
+            _updates.RestartToApply(update);
+        }
+        catch
+        {
+            Stay();
+            throw;
+        }
     }
 
     [RelayCommand]

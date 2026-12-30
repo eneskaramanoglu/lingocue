@@ -32,7 +32,8 @@ altyazıyı istediğiniz görünümle videoya gömer ya da ayrı dosya olarak ve
    (bu sürüm kendini güncellemez, yeni sürümü haber verir).
 
 Kaldırmak için: **Ayarlar → Uygulamalar → LingoCue → Kaldır**. Ayarlarınız ve indirdiğiniz modeller
-(`%AppData%\LingoCue`) silinmez.
+(`%AppData%\LingoCue`) silinmez. Aynı klasördeki `recovery`, varsa kaydedilmemiş çalışmalarınızın kopyasını tutar; kopyalar
+bilgisayarınızdan çıkmaz ve tanılama paketine girmez.
 
 ### macOS 15 ve üstü (Apple Silicon: M1, M2, M3, M4)
 
@@ -112,6 +113,9 @@ macOS Anahtar Zinciri'nde saklanır; proje dosyalarına yazılmaz.
   bitmeyen satırları gönderir; bitmiş satırlar için tekrar ödeme yapmazsınız.
 - Projeyi **Kaydet** (Ctrl+S) ile `.lingocue` dosyası olarak saklayın. Video dosyası projeye kopyalanmaz;
   yerini değiştirirseniz proje açılırken sorar.
+- **Kaydetmeden kapanırsa:** elektrik kesilir ya da uygulama çökerse, bir sonraki açılışta LingoCue kaydedilmemiş
+  çalışmanızı sorar. **Kurtar** çalışmayı açar, **Sonra** bir dahaki açılışa bırakır, **Sil…** kopyayı siler. Kendi dosyanız
+  siz kaydedene kadar değişmez; kurtardıktan sonra kaydetmeyi unutmayın.
 
 ## Altyazıyı düzenlemek
 
@@ -287,6 +291,7 @@ Dışa aktarma işleri arka planda sürer; ilerlemeyi sağ alttaki **İşler**'d
 | Belirti | Çözüm |
 | --- | --- |
 | "FFmpeg bulunamadı" | Uygulamanın bir dosyası eksik (bazen bir virüs programı siler). LingoCue'yu yeniden kurun; ayarlarınız ve projeleriniz silinmez. |
+| "Kurtarma kopyası yazılamadı" | Disk dolu olabilir. Projenizi kaydedin ve yer açın; LingoCue kopyayı kendiliğinden yeniden dener. |
 | Transkripsiyon çok yavaş | Durum çubuğu kullanılan cihazı gösterir. "CPU" yazıyorsa *large-v3-turbo* modelini seçin. NVIDIA kartlarda CUDA Toolkit 13 kurmak hızlandırır. |
 | "Model yüklenemedi" | Ekran kartı belleği yetmiyor olabilir: daha küçük modeli seçin, sürücüyü güncelleyin. |
 | Sessiz bölümlerde uydurma yazı | Bu satırlar **!** ile işaretlenir; silin ya da düzeltin. |

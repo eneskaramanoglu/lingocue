@@ -115,6 +115,7 @@ public partial class MainViewModel
                 var (fixedCount, stillFailed) = TrackPassRunner.MergeInto(target, result.Pipeline);
                 Editor?.Rebuild(Editor.SelectedCue?.Model.Id);
                 MarkDirty();
+                KeepResult();
                 RefreshPreview(immediate: true);
                 StatusText = stillFailed == 0
                     ? Strings.LinesCompleted.With(fixedCount)
@@ -222,6 +223,7 @@ public partial class MainViewModel
         var (total, changed, review, failed) = PassPlanning.AddTrack(project, result, kind, _fontCatalog, FontCatalog.ProjectFontDirectory(ProjectPath));
         RefreshTracks();
         MarkDirty();
+        KeepResult();
         RefreshPreview(immediate: true);
 
         var usage = result.TotalUsage;
