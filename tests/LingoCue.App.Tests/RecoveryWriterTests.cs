@@ -34,9 +34,18 @@ public sealed class RecoveryWriterTests : IDisposable
     }
 
     private string? Written()
-        => Directory.Exists(_root) && Directory.EnumerateFiles(_root, "info.json", SearchOption.AllDirectories).FirstOrDefault() is { } file
-            ? File.ReadAllText(file)
-            : null;
+    {
+        try
+        {
+            return Directory.Exists(_root) && Directory.EnumerateFiles(_root, "info.json", SearchOption.AllDirectories).FirstOrDefault() is { } file
+                ? File.ReadAllText(file)
+                : null;
+        }
+        catch (IOException)
+        {
+            return null; // being put in place at this moment
+        }
+    }
 
     private static async Task Until(Func<bool> condition)
     {
@@ -65,8 +74,9 @@ public sealed class RecoveryWriterTests : IDisposable
     {
         using (var writer = Writer(s_never))
         {
-            writer.Update(State("bir"), urgent: true);
-            await Until(() => Written() is not null);
+            writer.Update(State("bir"));
+            writer.WriteNow();
+            Written().ShouldNotBeNull();
             writer.Update(State("iki"));
             await writer.ClearAsync();
             Directory.EnumerateFileSystemEntries(_root).ShouldBeEmpty();
@@ -91,12 +101,30 @@ public sealed class RecoveryWriterTests : IDisposable
         var copy = writer.TakeAbandoned().ShouldHaveSingleItem();
         copy.Load();
         writer.Adopt(copy);
-        writer.Update(State("iki"), urgent: true);
-        await Until(() => Written()?.Contains("iki", StringComparison.Ordinal) == true);
+        writer.Update(State("iki"));
+        writer.WriteNow();
+        Written().ShouldNotBeNull().ShouldContain("iki");
         Directory.EnumerateDirectories(_root).Count().ShouldBe(1);
 
         await writer.ClearAsync();
         Directory.EnumerateDirectories(_root).ShouldBeEmpty();
+    }
+
+    [Fact]
+    public async Task Saved_work_is_removed_also_when_a_scanner_holds_its_file_for_a_moment()
+    {
+        using var writer = Writer(s_never);
+        writer.Update(State("bir"));
+        writer.WriteNow();
+        Task clearing;
+        await using (new FileStream(Directory.EnumerateFiles(_root, "project.json", SearchOption.AllDirectories).Single(), FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            clearing = writer.ClearAsync();
+            await Task.Delay(300, TestContext.Current.CancellationToken);
+        }
+
+        await clearing;
+        Directory.EnumerateFileSystemEntries(_root).ShouldBeEmpty();
     }
 
     [Fact]

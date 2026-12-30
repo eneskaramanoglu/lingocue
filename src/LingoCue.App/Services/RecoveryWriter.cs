@@ -9,6 +9,8 @@ namespace LingoCue.App.Services;
 /// </summary>
 public sealed partial class RecoveryWriter(RecoveryStore store, ILogger<RecoveryWriter> logger, TimeSpan? interval = null) : IDisposable
 {
+    private const int RemoveAttempts = 8;
+    private static readonly TimeSpan s_removePause = TimeSpan.FromMilliseconds(200);
     private static readonly TimeSpan s_exitPatience = TimeSpan.FromSeconds(3);
 
     private readonly TimeSpan _interval = interval ?? TimeSpan.FromSeconds(5);
@@ -20,10 +22,13 @@ public sealed partial class RecoveryWriter(RecoveryStore store, ILogger<Recovery
     private Task _clearing = Task.CompletedTask;
     private int _generation;
     private bool _running;
-    private bool _failing;
+    private int _failures;
     private bool _disposed;
 
-    /// <summary>The copy could not be written (e.g. the disk is full). Raised once until a write works again; on a worker thread.</summary>
+    /// <summary>
+    /// The copy could not be written (e.g. the disk is full). Raised once until a write works again; on a worker thread.
+    /// One failure alone is not reported: a virus scanner can hold a file for a moment, and the next try succeeds.
+    /// </summary>
     public event EventHandler<Exception>? Failed;
 
     /// <summary>Work left behind by windows that ended without saving; see <see cref="RecoveryStore.TakeAbandoned"/>.</summary>
@@ -169,16 +174,15 @@ public sealed partial class RecoveryWriter(RecoveryStore store, ILogger<Recovery
             }
 
             await copy.WriteAsync(state).ConfigureAwait(false);
-            _failing = false;
+            _failures = 0;
             return true;
         }
 #pragma warning disable CA1031 // Whatever went wrong with one copy must not stop the later ones; the first failure is reported.
         catch (Exception ex)
 #pragma warning restore CA1031
         {
-            if (!_failing)
+            if (++_failures == 2)
             {
-                _failing = true;
                 LogFailed(ex);
                 Failed?.Invoke(this, ex);
             }
@@ -224,12 +228,26 @@ public sealed partial class RecoveryWriter(RecoveryStore store, ILogger<Recovery
         await _io.WaitAsync().ConfigureAwait(false);
         try
         {
-            copy.Delete();
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            LogNotRemoved(ex);
-            copy.Dispose();
+            for (var attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    copy.Delete();
+                    return;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    if (attempt == RemoveAttempts)
+                    {
+                        LogNotRemoved(ex);
+                        copy.Dispose();
+                        return;
+                    }
+                }
+
+                // Left behind, saved work would be offered at the next start as if it had been lost.
+                await Task.Delay(s_removePause).ConfigureAwait(false);
+            }
         }
         finally
         {
