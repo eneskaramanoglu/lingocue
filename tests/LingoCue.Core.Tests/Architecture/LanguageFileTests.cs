@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
@@ -32,6 +33,12 @@ public partial class LanguageFileTests
 
     /// <summary>English texts that name something Turkish.</summary>
     private static readonly HashSet<string> s_turkishInEnglish = new(StringComparer.Ordinal) { "UppercaseTip", "FontLacksTurkish" };
+
+    /// <summary>Places in Windows, which the guides also point to.</summary>
+    private static readonly HashSet<string> s_windowsPlaces = new(StringComparer.Ordinal)
+    {
+        "Ek bilgi → Yine de çalıştır", "Ayarlar → Uygulamalar → LingoCue → Kaldır", "More info → Run anyway", "Settings → Apps → LingoCue → Uninstall",
+    };
 
     [Fact]
     public void Views_take_their_texts_from_the_language_file()
@@ -108,13 +115,31 @@ public partial class LanguageFileTests
             .Select(t => $"{t.Key}: {t.Value}")
             .ShouldBeEmpty();
 
+    /// <summary>"**Preferences → General**" in a guide has to be what the app shows in that language.</summary>
+    [Theory]
+    [InlineData("Strings.resx", "tr-TR")]
+    [InlineData("Strings.en.resx", "en-US")]
+    public void The_guide_names_the_places_the_app_shows(string languageFile, string culture)
+    {
+        var texts = Texts(LanguageFiles().Single(f => Path.GetFileName(f) == languageFile));
+        var shown = texts.Values.Select(Plain).ToHashSet(StringComparer.Create(CultureInfo.GetCultureInfo(culture), ignoreCase: true));
+        var guide = File.ReadAllText(Path.Combine(Root(), "docs", texts["UserGuideFile"]));
+
+        var paths = PlacePath().Matches(guide).Select(m => Plain(m.Groups["path"].Value)).Where(p => !s_windowsPlaces.Contains(p)).ToList();
+        paths.ShouldNotBeEmpty();
+        paths.SelectMany(p => p.Split('→')).Select(Plain).Where(place => !shown.Contains(place)).ShouldBeEmpty();
+    }
+
+    /// <summary>A text without the menu's access key, line breaks and what follows the name: "_Report a bug (GitHub)", "Tracks…".</summary>
+    private static string Plain(string text)
+        => Extra().Replace(WhiteSpace().Replace(text.Replace("_", string.Empty, StringComparison.Ordinal), " ").Trim(), string.Empty);
+
     private static Dictionary<string, string> Texts(string languageFile)
         => XDocument.Load(languageFile).Root!.Elements("data").ToDictionary(d => d.Attribute("name")!.Value, d => d.Element("value")!.Value);
 
     private static HashSet<string> Values(string text) => [.. Placeholder().Matches(text).Select(m => m.Groups[1].Value)];
 
-    private static IEnumerable<string> Keys(
-string languageFile)
+    private static IEnumerable<string> Keys(string languageFile)
         => XDocument.Load(languageFile).Root!.Elements("data").Select(d => d.Attribute("name")!.Value);
 
     private static List<string> LanguageFiles()
@@ -125,6 +150,10 @@ string languageFile)
     }
 
     private static IEnumerable<string> Files(string pattern)
+        => Directory.EnumerateFiles(Path.Combine(Root(), "src"), pattern, SearchOption.AllDirectories)
+            .Where(f => !f.Split(Path.DirectorySeparatorChar).Any(part => part is "obj" or "bin"));
+
+    private static string Root()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "LingoCue.slnx")))
@@ -132,9 +161,7 @@ string languageFile)
             dir = dir.Parent;
         }
 
-        var src = Path.Combine(dir?.FullName ?? throw new InvalidOperationException("Repository root (LingoCue.slnx) not found."), "src");
-        return Directory.EnumerateFiles(src, pattern, SearchOption.AllDirectories)
-            .Where(f => !f.Split(Path.DirectorySeparatorChar).Any(part => part is "obj" or "bin"));
+        return dir?.FullName ?? throw new InvalidOperationException("Repository root (LingoCue.slnx) not found.");
     }
 
     [GeneratedRegex("""(?<![\w:])(?:Text|Content|Header|PlaceholderText|OnContent|OffContent|Title|ToolTip\.Tip|AutomationProperties\.Name)="(?!\{[^}])(?<text>[^"]*)"|StringFormat='(?<text>[^']*)'""")]
@@ -162,6 +189,16 @@ string languageFile)
 
     [GeneratedRegex("[çğışÇĞİŞ]")]
     private static partial Regex TurkishLetter();
+
+    /// <summary>"**A → B**", also when a line break falls inside.</summary>
+    [GeneratedRegex(@"\*\*(?<path>\w[^*]*→[^*]*)\*\*")]
+    private static partial Regex PlacePath();
+
+    [GeneratedRegex(@"(?: \([^)]*\))?[…:]?$")]
+    private static partial Regex Extra();
+
+    [GeneratedRegex(@"\s+")]
+    private static partial Regex WhiteSpace();
 
     [GeneratedRegex(@"\b(?:Core)?Strings\.\w+")]
     private static partial Regex Use();

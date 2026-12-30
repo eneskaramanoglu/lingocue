@@ -1,7 +1,7 @@
 #:package SkiaSharp@3.119.4
 #:property PublishAot=false
 #:property ManagePackageVersionsCentrally=false
-// Builds the website's icons and social preview images from the app icon and a rendered frame.
+// Builds the website's icons and social preview images from the app icon and a frame of make-screenshots.cs.
 // Usage (repository root): dotnet run --file website/tools/make-images.cs
 using SkiaSharp;
 
@@ -39,22 +39,22 @@ using (var data = image.Encode(SKEncodedImageFormat.Png, 100))
     File.WriteAllBytes(Path.Combine(assets, "icon-180.png"), data.ToArray());
 }
 
-void SocialImage(string file, string tagline, string sub)
+void SocialImage(string language, string tagline, string sub)
 {
     const int W = 1200, H = 630;
     using var surface = SKSurface.Create(new SKImageInfo(W, H));
     var c = surface.Canvas;
-    using (var frame = SKBitmap.Decode(Path.Combine(assets, "img", "style-block.webp")))
+    using (var frame = SKBitmap.Decode(Path.Combine(assets, "img", language, "style-block.webp")))
     {
         // The frame at 90 %, shifted right so its subtitle sits beside the text.
         c.Clear(new SKColor(10, 12, 24));
-        c.DrawBitmap(frame, new SKRect(284, 0, 284 + (frame.Width * 0.9f), frame.Height * 0.9f));
+        c.DrawBitmap(frame, new SKRect(302, 0, 302 + (frame.Width * 0.9f), frame.Height * 0.9f));
     }
 
     using (var shade = new SKPaint
     {
         Shader = SKShader.CreateLinearGradient(new SKPoint(0, 0), new SKPoint(W, 0),
-            [new SKColor(10, 12, 24, 255), new SKColor(10, 12, 24, 240), new SKColor(10, 12, 24, 0)], [0f, 0.42f, 0.5f], SKShaderTileMode.Clamp),
+            [new SKColor(10, 12, 24, 255), new SKColor(10, 12, 24, 240), new SKColor(10, 12, 24, 0)], [0f, 0.39f, 0.47f], SKShaderTileMode.Clamp),
     })
     {
         c.DrawRect(0, 0, W, H, shade);
@@ -82,9 +82,9 @@ void SocialImage(string file, string tagline, string sub)
 
     using var image = surface.Snapshot();
     using var data = image.Encode(SKEncodedImageFormat.Png, 100);
-    File.WriteAllBytes(Path.Combine(assets, file), data.ToArray());
+    File.WriteAllBytes(Path.Combine(assets, $"og-{language}.png"), data.ToArray());
 }
 
-SocialImage("og-tr.png", "Yapay zekâ destekli\naltyazı editörü", "Windows ve Mac · Ücretsiz ve açık kaynak");
-SocialImage("og-en.png", "AI-assisted\nsubtitle editor", "Windows and Mac · Free and open source");
+SocialImage("tr", "Yapay zekâ destekli\naltyazı editörü", "Windows ve Mac · Ücretsiz ve açık kaynak");
+SocialImage("en", "AI-assisted\nsubtitle editor", "Windows and Mac · Free and open source");
 Console.WriteLine("icons and social images written");

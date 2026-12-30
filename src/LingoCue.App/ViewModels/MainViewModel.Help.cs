@@ -12,7 +12,8 @@ public partial class MainViewModel
 
     public static Uri NewIssuePage { get; } = new(ReleaseVersions.RepositoryUrl + "/issues/new");
 
-    public static Uri UserGuidePage { get; } = new(ReleaseVersions.RepositoryUrl + "/blob/main/docs/KULLANIM.md");
+    /// <summary>The guide in the app's language.</summary>
+    public static Uri UserGuidePage => new(ReleaseVersions.RepositoryUrl + "/blob/main/docs/" + Strings.UserGuideFile);
 
     [RelayCommand]
     private Task CreateDiagnostics() => CreateDiagnosticsAsync(error: null);

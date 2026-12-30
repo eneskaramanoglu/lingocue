@@ -1,5 +1,7 @@
 # LingoCue kullanım kılavuzu
 
+*[English guide](USER-GUIDE.md)*
+
 LingoCue bir videonun konuşmasını yazıya döker, yazıyı düzeltir, başka dillere çevirir ve
 altyazıyı istediğiniz görünümle videoya gömer ya da ayrı dosya olarak verir.
 
@@ -48,6 +50,12 @@ Kaldırmak için: **Ayarlar → Uygulamalar → LingoCue → Kaldır**. Ayarlar�
 
 Ses ve video işleyen FFmpeg uygulamayla birlikte gelir. Bilgisayarınızda kurulu bir FFmpeg varsa ona dokunulmaz ve
 kullanılmaz; böylece sonuç her bilgisayarda aynıdır. (1.6 ve önceki sürümlerde FFmpeg'i ayrıca kurmak gerekiyordu.)
+
+### Uygulamanın dili
+
+Uygulama Türkçe bir bilgisayarda Türkçe, diğerlerinde İngilizce açılır. Bunu **Ayarlar → Tercihler → Genel →
+Uygulamanın dili (Language)** altından değiştirebilirsiniz. Uygulama yeniden başlatmayı önerir; önce kaydedilmemiş işinizi
+sorar, sonra aynı dosyayla açılır. Bu ayar altyazılarınızın dilini değiştirmez.
 
 ## İlk açılış
 
@@ -254,7 +262,7 @@ Dışa aktarma işleri arka planda sürer; ilerlemeyi sağ alttaki **İşler**'d
 
 **Tercihler** (dişli simgesi):
 
-- **Genel:** transkripsiyon motoru, Whisper modeli, konuşma dili, **Whisper doğruluğu**
+- **Genel:** uygulamanın dili, transkripsiyon motoru, Whisper modeli, konuşma dili, **Whisper doğruluğu**
   (Otomatik / En iyi / Hızlı), sözlük ipuçları, güncelleme denetimi.
   - *En iyi* (beam search) daha isabetlidir ama yaklaşık iki kat yavaştır; *Otomatik* ekran kartı varsa açar.
   - *large-v3 (tam)* modeli 6 GB ve üstü ekran kartları içindir (3,1 GB indirme).

@@ -1538,6 +1538,10 @@ Altyazı (SRT, VTT, ASS) ve .lingocue projeleri de sürüklenebilir.</value>
   <data name="UserGuide" xml:space="preserve">
     <value>Kullanım kılavuzu</value>
   </data>
+  <data name="UserGuideFile" xml:space="preserve">
+    <value>KULLANIM.md</value>
+    <comment>The guide in this language, a file in the repository's docs folder.</comment>
+  </data>
   <data name="KeywordsGuide" xml:space="preserve">
     <value>yardım help</value>
   </data>

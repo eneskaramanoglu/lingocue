@@ -2,16 +2,18 @@
 
 [![CI](https://github.com/eneskaramanoglu/lingocue/actions/workflows/ci.yml/badge.svg)](https://github.com/eneskaramanoglu/lingocue/actions/workflows/ci.yml)
 
-AI-assisted subtitle editor for Windows and macOS (Apple Silicon). The app speaks Turkish.
+AI-assisted subtitle editor for Windows and macOS (Apple Silicon), in English and Turkish.
 
-Drop in a video and get:
+![The LingoCue editor: the video with its subtitles and a timeline on the left, the subtitle lines on the right](website/assets/img/en/editor.webp)
+
+Drop in a video or an audio file and get:
 - word-timed speech recognition (local Whisper or Gemini Transcribe),
 - readable subtitle lines and an AI correction pass (Gemini or a local model through Ollama),
-- translation into several languages at once (English, Korean and more),
+- translation into several languages at once (English, Spanish, Korean, Turkish and more),
 - a live styled preview with background boxes, karaoke and bilingual layout,
 - export to SRT / VTT / ASS, or a burned-in or soft-subbed video.
 
-**User guide (Turkish):** [docs/KULLANIM.md](docs/KULLANIM.md)
+**User guide:** [English](docs/USER-GUIDE.md) · [Türkçe](docs/KULLANIM.md) · **Website:** [lingocue.vercel.app](https://lingocue.vercel.app/en)
 
 ## Download
 
@@ -41,12 +43,12 @@ yourself is not touched and not used.
 ## Updates and privacy
 
 - **Update check.** At start-up, at most once a day, the app asks GitHub for the latest version number.
-  You can turn this off in Tercihler → Genel.
+  You can turn this off in Preferences → General.
 - **Videos.** They stay on your computer with local Whisper and Ollama.
 - **Cloud engines.** Gemini receives the audio (Gemini Transcribe) or the subtitle text (correction and
   translation).
 - **API keys.** They are stored in Windows Credential Manager or the macOS Keychain, never in files.
-- **Bug reports.** Yardım → Tanılama paketi oluştur saves a zip that you can attach to a bug report;
+- **Bug reports.** Help → Create a diagnostics package saves a zip that you can attach to a bug report;
   nothing is sent automatically.
 
 ## Build from source
@@ -77,8 +79,9 @@ Velopack (`build/windows/pack.ps1`); macOS uses `build/macos/make-app.sh` and `b
 
 ## Documentation
 
-- [Website](website/) (static, deployed with Vercel; `website/tools/make-images.cs` rebuilds its icons and preview images)
-- [User guide](docs/KULLANIM.md) (Turkish)
+- [Website](website/) (static, deployed with Vercel; `website/tools/make-screenshots.cs` takes its
+  pictures of the app, `make-images.cs` rebuilds its icons and social images from them)
+- User guide: [English](docs/USER-GUIDE.md), [Turkish](docs/KULLANIM.md)
 - [Plan and roadmap](docs/PLAN.md) (Turkish)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Research notes](docs/RESEARCH.md) (Turkish)
@@ -91,7 +94,7 @@ LingoCue is [MIT](LICENSE) licensed. The packages also contain two programs unde
 which keep their own license:
 
 - **FFmpeg** (GPL v3), run as a separate program. Its license and the exact source versions are next to it, in
-  `ffmpeg\\README.txt` on Windows and `LingoCue.app/Contents/Resources/ffmpeg/README.txt` on a Mac.
+  `ffmpeg\README.txt` on Windows and `LingoCue.app/Contents/Resources/ffmpeg/README.txt` on a Mac.
 - **libmpv** (GPL-2.0-or-later); its source is at [mpv.io](https://mpv.io).
 
-Yardım → LingoCue hakkında lists every component and its license.
+Help → About LingoCue lists every component and its license.

@@ -6,10 +6,14 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-29
+
 ### Added
 - **English interface.** Tercihler → Genel → "Uygulamanın dili (Language)": Sistem, Türkçe or English. "Sistem" is Turkish
   on a Turkish computer and English on any other. Changing it restarts the app, which asks about unsaved work first and
   opens the same file again. Numbers and dates follow the language; the subtitles, their rules and old projects do not change.
+- **English user guide:** [docs/USER-GUIDE.md](https://github.com/eneskaramanoglu/lingocue/blob/main/docs/USER-GUIDE.md). Yardım → Kullanım kılavuzu opens the guide in the app's language.
+- The website shows the app as it looks now, in the language of the page.
 
 ### Fixed
 - The spoken language chosen in the preferences was ignored: the Transkribe window always started with Turkish. It now
