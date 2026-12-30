@@ -62,4 +62,21 @@ public class NextStepTests
         ran.ShouldBe(1);
         vm.NextStep.ShouldBeNull();
     }
+
+    [Fact]
+    public void A_stopped_run_offers_the_rest_or_what_comes_next()
+    {
+        var next = new NextStepAction("Çevir…", s_c);
+
+        var halfway = NextStep.AfterStoppedPass("Düzeltme", 1200, 34, s_a, s_b, next);
+        halfway.Text.ShouldBe("Düzeltme yarıda kaldı: 1.200 satır hazır, 34 satır kaldı.");
+        Labels(halfway).ShouldBe("Geri al | [Kalan 34 satırı tamamla]");
+        halfway.Actions[^1].Go.ShouldBe(s_b);
+
+        var atTheEnd = NextStep.AfterStoppedPass("Düzeltme", 1234, 0, s_a, s_b, next);
+        atTheEnd.Text.ShouldBe("Düzeltme durduruldu: bütün satırlar hazır, ama son gözden geçirme tamamlanmadı.");
+        Labels(atTheEnd).ShouldBe("Geri al | [Çevir…]");
+        (halfway.IsDone, atTheEnd.IsDone).ShouldBe((false, false));
+        NextStep.AfterExport("film.mp4", s_a).IsDone.ShouldBeTrue();
+    }
 }

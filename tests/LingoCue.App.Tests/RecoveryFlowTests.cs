@@ -1,17 +1,7 @@
-using System.ComponentModel;
-using LingoCue.App.Playback;
 using LingoCue.App.Services;
-using LingoCue.App.ViewModels;
 using LingoCue.Core.Formats;
-using LingoCue.Core.Platform;
 using LingoCue.Core.Projects;
-using LingoCue.Core.Security;
 using LingoCue.Core.Subtitles;
-using LingoCue.Media.Audio;
-using LingoCue.Media.Probing;
-using LingoCue.Transcription;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace LingoCue.App.Tests;
 
@@ -96,7 +86,7 @@ public sealed class RecoveryFlowTests : IDisposable
             app.Main.Editor!.Cues[0].Text = "istenmeyen";
             app.Dialogs.Unsaved = UnsavedChangesChoice.Cancel;
             (await app.Main.ConfirmCloseAsync()).ShouldBeFalse();
-            await Until(() => Copies == 1); // the question may never be answered: the computer is shutting down
+            await RunningApp.Until(() => Copies == 1); // the question may never be answered: the computer is shutting down
 
             app.Dialogs.Unsaved = UnsavedChangesChoice.Discard;
             (await app.Main.ConfirmCloseAsync()).ShouldBeTrue();
@@ -145,7 +135,7 @@ public sealed class RecoveryFlowTests : IDisposable
             app.Engine.Finish();
             await app.Main.TranscribeCommand.ExecuteAsync(null);
             app.Main.Editor!.Cues.ShouldNotBeEmpty();
-            await Until(() => Copies == 1); // well before the pause between two copies
+            await RunningApp.Until(() => Copies == 1); // well before the pause between two copies
 
             app.Main.UndoCommand.Execute(null);
             app.Main.Editor.Cues.ShouldBeEmpty();
@@ -154,7 +144,7 @@ public sealed class RecoveryFlowTests : IDisposable
 
         using var next = new RunningApp(_folder);
         (await next.Main.OfferRecoveryAsync()).ShouldBeTrue();
-        next.Main.Project!.AsrRuns.ShouldHaveSingleItem().CostUsd.ShouldBe(0.35m);
+        next.Main.Project!.AsrRuns.ShouldHaveSingleItem().CostUsd.ShouldBe(0.3m);
         next.Main.Project.VideoPath.ShouldBe(Path.Combine(_folder, "çekim.mp4"));
     });
 
@@ -178,233 +168,4 @@ public sealed class RecoveryFlowTests : IDisposable
         app.Main.Project!.AsrRuns.ShouldBeEmpty();
     });
 
-    private static async Task Until(Func<bool> condition)
-    {
-        for (var i = 0; i < 200 && !condition(); i++)
-        {
-            await Task.Delay(10);
-        }
-
-        condition().ShouldBeTrue();
-    }
-
-    /// <summary>One run of the app on its own data folder. Disposing it is the end of the process, however it came.</summary>
-    private sealed class RunningApp : IDisposable
-    {
-        private readonly ServiceProvider _services;
-
-        public RunningApp(string data)
-        {
-            var services = new ServiceCollection();
-            services.AddLogging();
-            services.AddLingoCue(new TestPlatform(data), new ConfigurationBuilder().Build());
-            services.AddSingleton<IDialogService>(Dialogs);
-            services.AddSingleton<IVideoPlayer>(new StillPlayer());
-            services.AddSingleton<ISecretStore>(new NoSecrets());
-            services.AddSingleton<IMediaProbe>(new OneMinuteProbe());
-            services.AddSingleton<IWaveformService>(new NoWaveform());
-            services.AddSingleton<ITranscriptionEngine>(Engine);
-            _services = services.BuildServiceProvider();
-            Recovery = _services.GetRequiredService<RecoveryWriter>();
-            Main = _services.GetRequiredService<MainViewModel>();
-            Dialogs.Engine = Engine;
-        }
-
-        public MainViewModel Main { get; }
-
-        public RecoveryWriter Recovery { get; }
-
-        public Answers Dialogs { get; } = new();
-
-        public PaidEngine Engine { get; } = new();
-
-        public void Dispose() => _services.Dispose();
-    }
-
-    private sealed class Answers : IDialogService
-    {
-        public List<string> Offered { get; } = [];
-
-        public List<string> Messages { get; } = [];
-
-        public List<string> Confirmations { get; } = [];
-
-        public bool Recover { get; set; } = true;
-
-        public bool Confirm { get; set; } = true;
-
-        public UnsavedChangesChoice Unsaved { get; set; } = UnsavedChangesChoice.Cancel;
-
-        public PaidEngine? Engine { get; set; }
-
-        public Task<RecoveryCopy?> AskRecoveryAsync(RecoveryViewModel viewModel)
-        {
-            Offered.AddRange(viewModel.Rows.Select(r => r.Name));
-            return Task.FromResult(Recover ? viewModel.Selected?.Copy : null);
-        }
-
-        public Task<UnsavedChangesChoice> AskUnsavedChangesAsync(string documentName) => Task.FromResult(Unsaved);
-
-        public Task<bool> ConfirmAsync(string title, string message, string confirmText, string? cancelText = null)
-        {
-            Confirmations.Add(title);
-            return Task.FromResult(Confirm);
-        }
-
-        public Task<TranscribeOptions?> AskTranscribeOptionsAsync(TranscribeDialogViewModel viewModel)
-            => Task.FromResult<TranscribeOptions?>(new TranscribeOptions(Engine!, Engine!.DefaultModelId, "tr", Diarize: false, CachedRun: null));
-
-        public Task ShowMessageAsync(string title, string message)
-        {
-            Messages.Add(message);
-            return Task.CompletedTask;
-        }
-
-        public Task<ImportMode> AskImportModeAsync(string fileName, string trackName, int existingLines) => throw new NotSupportedException();
-
-        public Task ShowTracksAsync(TracksViewModel viewModel) => throw new NotSupportedException();
-
-        public Task<bool> ShowSettingsAsync(SettingsViewModel viewModel) => throw new NotSupportedException();
-
-        public Task<bool> EditGlossaryAsync(GlossaryViewModel viewModel) => throw new NotSupportedException();
-
-        public Task<CorrectOptions?> AskCorrectOptionsAsync(CorrectDialogViewModel viewModel) => throw new NotSupportedException();
-
-        public Task<TranslateOptions?> AskTranslateOptionsAsync(TranslateDialogViewModel viewModel) => throw new NotSupportedException();
-
-        public Task<ExportChoice?> AskExportAsync(ExportDialogViewModel viewModel) => throw new NotSupportedException();
-
-        public Task<string?> AskTextAsync(string title, string message, string initial, string confirmText) => throw new NotSupportedException();
-    }
-
-    /// <summary>Runs until it is told to finish or is cancelled.</summary>
-    private sealed class PaidEngine : ITranscriptionEngine
-    {
-        private readonly TaskCompletionSource _finish = new(TaskCreationOptions.RunContinuationsAsynchronously);
-
-        public string Id => "paid";
-
-        public string DisplayName => "Paid engine";
-
-        public bool IsCloud => true;
-
-        public bool SupportsDiarization => false;
-
-        public IReadOnlyList<TranscriptionModel> Models { get; } = [new("m", "M", "test")];
-
-        public string DefaultModelId => "m";
-
-        public void Finish() => _finish.TrySetResult();
-
-        public Task<EngineAvailability> CheckAvailabilityAsync(CancellationToken cancellationToken = default) => Task.FromResult(EngineAvailability.Ready);
-
-        public async Task<TranscriptionResult> TranscribeAsync(TranscriptionRequest request, IProgress<TranscriptionProgress>? progress = null, CancellationToken cancellationToken = default)
-        {
-            await _finish.Task.WaitAsync(cancellationToken);
-            return new TranscriptionResult([new Word("Merhaba.", TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2))], Id, "m", "tr", TimeSpan.FromSeconds(3), EstimatedCostUsd: 0.35m);
-        }
-    }
-
-    private sealed class OneMinuteProbe : IMediaProbe
-    {
-        public Task<MediaInfo> ProbeAsync(string filePath, CancellationToken cancellationToken = default)
-            => Task.FromResult(new MediaInfo(filePath, "mp4", TimeSpan.FromMinutes(1), 1, new VideoStreamInfo(0, "h264", 1920, 1080, 25, 0), [new AudioStreamInfo(1, "aac", 2, 48000, null)]));
-    }
-
-    private sealed class NoWaveform : IWaveformService
-    {
-        public Task<Waveform?> GetAsync(string mediaPath, IProgress<double>? progress = null, CancellationToken cancellationToken = default) => Task.FromResult<Waveform?>(null);
-    }
-
-    private sealed class NoSecrets : ISecretStore
-    {
-        public bool IsSupported => true;
-
-        public string? Read(string name) => null;
-
-        public void Write(string name, string secret)
-        {
-        }
-
-        public void Delete(string name)
-        {
-        }
-    }
-
-    private sealed class StillPlayer : IVideoPlayer
-    {
-        public event PropertyChangedEventHandler? PropertyChanged;
-
-        public bool IsReady => true;
-
-        public bool IsLoaded { get; private set; }
-
-        public bool IsPlaying => false;
-
-        public TimeSpan Position => TimeSpan.Zero;
-
-        public TimeSpan Duration => TimeSpan.FromMinutes(1);
-
-        public Task OpenAsync(string filePath, bool audioOnly = false)
-        {
-            IsLoaded = true;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsLoaded)));
-            return Task.CompletedTask;
-        }
-
-        public void Play()
-        {
-        }
-
-        public void Pause()
-        {
-        }
-
-        public void TogglePlayPause()
-        {
-        }
-
-        public void Seek(TimeSpan position, bool exact = true)
-        {
-        }
-
-        public void SeekRelative(TimeSpan offset)
-        {
-        }
-
-        public void StepFrame(bool forward)
-        {
-        }
-
-        public void LoadSubtitle(string path)
-        {
-        }
-
-        public void SetFontsDirectory(string? directory)
-        {
-        }
-
-        public void Close()
-        {
-        }
-    }
-
-    private sealed class TestPlatform(string data) : IPlatformInfo
-    {
-        public OsPlatform Platform => OsPlatform.Windows;
-
-        public string RuntimeIdentifier => "test";
-
-        public string AppDataDirectory => data;
-
-        public string LogDirectory => Path.Combine(data, "logs");
-
-        public IReadOnlyList<string> ToolSearchDirectories => [];
-
-        public string NativeLibraryDirectory => data;
-
-        public IReadOnlyList<string> FontDirectories => [];
-
-        public string GetExecutableFileName(string name) => name;
-    }
 }

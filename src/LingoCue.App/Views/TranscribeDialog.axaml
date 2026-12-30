@@ -95,6 +95,12 @@
       <TextBlock Text="{Binding CachedRunText}" TextWrapping="Wrap" Classes="muted" />
     </StackPanel>
 
+    <!-- A run that stopped halfway: finished parts are in the project and are not sent (or paid for) again. -->
+    <StackPanel IsVisible="{Binding HasUnfinishedRun}" Spacing="4">
+      <CheckBox Content="{x:Static s:Strings.GoOnWhereItStopped}" IsChecked="{Binding GoOn}" />
+      <TextBlock Text="{Binding UnfinishedRunText}" TextWrapping="Wrap" Classes="muted" />
+    </StackPanel>
+
   </StackPanel>
   </DockPanel>
 </Window>

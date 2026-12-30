@@ -45,7 +45,6 @@ public partial class MainViewModel : ViewModelBase
     private readonly ModelResolver? _resolver;
     private readonly ILoggerFactory? _loggers;
     private readonly ILogger<MainViewModel> _logger;
-    private CancellationTokenSource? _jobCts;
     private readonly IMediaToolLocator? _toolLocator;
     private readonly IHardwareInfoProvider? _hardware;
     private string? _lastEngineId;

@@ -29,13 +29,15 @@ public sealed partial class MixedLanguageChoice(string code, string name) : Obse
 }
 
 /// <param name="SpeakerCount">How many people speak, when a local engine separates speakers.</param>
-public sealed record TranscribeOptions(ITranscriptionEngine Engine, string ModelId, string? Language, bool Diarize, AsrRun? CachedRun, int? SpeakerCount = null);
+/// <param name="Unfinished">An earlier run that stopped: only the rest is sent.</param>
+public sealed record TranscribeOptions(ITranscriptionEngine Engine, string ModelId, string? Language, bool Diarize, AsrRun? CachedRun, int? SpeakerCount = null, UnfinishedRun? Unfinished = null);
 
 /// <summary>Choices for a transcription run: engine, model, language, speakers, cache reuse.</summary>
 public sealed partial class TranscribeDialogViewModel : ViewModelBase
 {
     private readonly Project _project;
     private readonly TimeSpan _duration;
+    private readonly long? _mediaBytes;
 
     /// <summary>Code of the "several languages" entry; the real selection is built from <see cref="MixedChoices"/>.</summary>
     public const string MixedCode = "mixed";
@@ -44,11 +46,24 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
     public const string AutoCode = "auto";
 
     /// <param name="lastLanguage">The previous run's language in this session (may be mixed), or the preferred one; <see cref="AutoCode"/> for detection.</param>
-    public TranscribeDialogViewModel(IEnumerable<ITranscriptionEngine> engines, Project project, TimeSpan duration, string? lastEngineId = null, string? lastLanguage = null)
+    /// <param name="mediaBytes">With the duration: which recording this is, so an unfinished run of another one is not continued.</param>
+    public TranscribeDialogViewModel(IEnumerable<ITranscriptionEngine> engines, Project project, TimeSpan duration, string? lastEngineId = null, string? lastLanguage = null,
+        long? mediaBytes = null)
     {
         _project = project;
         _duration = duration;
+        _mediaBytes = mediaBytes;
         Engines = [.. engines];
+
+        // A paid run that stopped is what the window opens with, unless the speech was recognized in another way since.
+        var stopped = project.UnfinishedRuns.LastOrDefault(r => r.IsOf(duration, mediaBytes) && Engines.Any(e => e.Id == r.Engine) &&
+                                                                 project.AsrRuns.All(done => done.CreatedAt < r.UpdatedAt));
+        if (stopped is not null)
+        {
+            lastEngineId = stopped.Engine;
+            lastLanguage = stopped.Language ?? AutoCode;
+        }
+
         Languages =
         [
             new("tr", Strings.Turkish),
@@ -91,6 +106,11 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
         }
         _fallBackWhenUnavailable = lastEngineId is null;
         SelectedEngine = Engines.FirstOrDefault(e => e.Id == (lastEngineId ?? DefaultEngineId)) ?? (Engines.Count > 0 ? Engines[0] : null);
+        if (stopped is not null)
+        {
+            SelectedModel = Models.FirstOrDefault(m => m.Id == stopped.Model) ?? SelectedModel;
+            Diarize = stopped.Diarized;
+        }
     }
 
     /// <summary>
@@ -178,6 +198,21 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
         ? Strings.CachedResultInfo.With(run.CreatedAt.ToLocalTime().ToString("g", CultureInfo.CurrentCulture), run.Words.Count)
         : string.Empty;
 
+    /// <summary>Go on where the earlier run stopped, instead of sending the whole recording again.</summary>
+    [ObservableProperty]
+    public partial bool GoOn { get; set; } = true;
+
+    /// <summary>A complete result comes first: with it nothing has to be sent.</summary>
+    public UnfinishedRun? UnfinishedRun => SelectedEngine is null || SelectedModel is null || (UseCache && HasCachedRun)
+        ? null
+        : _project.FindUnfinishedRun(SelectedEngine.Id, SelectedModel.Id, EffectiveLanguage, Diarize && CanDiarize, _duration, _mediaBytes);
+
+    public bool HasUnfinishedRun => UnfinishedRun is not null;
+
+    public string UnfinishedRunText => UnfinishedRun is { } run
+        ? Strings.UnfinishedRunInfo.With(run.UpdatedAt.ToLocalTime().ToString("g", CultureInfo.CurrentCulture), run.FinishedUntil, run.Remaining)
+        : string.Empty;
+
     public string ModelInfo
     {
         get
@@ -197,7 +232,9 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
 
             if (SelectedEngine is GeminiTranscribeEngine)
             {
-                info += Strings.TranscriptionCost.With(GeminiTranscribeEngine.EstimateCost(_duration).ToString("0.000", CultureInfo.InvariantCulture));
+                info += GoOn && UnfinishedRun is { } run
+                    ? Strings.TranscriptionRestCost.With(GeminiTranscribeEngine.EstimateCost(run.Remaining).ToString("0.000", CultureInfo.CurrentCulture))
+                    : Strings.TranscriptionCost.With(GeminiTranscribeEngine.EstimateCost(_duration).ToString("0.000", CultureInfo.CurrentCulture));
             }
 
             return info;
@@ -209,7 +246,8 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
 
     public TranscribeOptions? BuildResult()
         => CanStart
-            ? new TranscribeOptions(SelectedEngine!, SelectedModel!.Id, EffectiveLanguage, Diarize && CanDiarize, UseCache ? CachedRun : null, EffectiveSpeakerCount)
+            ? new TranscribeOptions(SelectedEngine!, SelectedModel!.Id, EffectiveLanguage, Diarize && CanDiarize, UseCache ? CachedRun : null, EffectiveSpeakerCount,
+                GoOn ? UnfinishedRun : null)
             : null;
 
     partial void OnSelectedEngineChanged(ITranscriptionEngine? value)
@@ -244,6 +282,8 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
     }
 
     partial void OnUseCacheChanged(bool value) => Refresh();
+
+    partial void OnGoOnChanged(bool value) => Refresh();
 
     private async Task RefreshAvailabilityAsync(ITranscriptionEngine? engine)
     {
@@ -298,6 +338,9 @@ public sealed partial class TranscribeDialogViewModel : ViewModelBase
         OnPropertyChanged(nameof(CachedRun));
         OnPropertyChanged(nameof(HasCachedRun));
         OnPropertyChanged(nameof(CachedRunText));
+        OnPropertyChanged(nameof(UnfinishedRun));
+        OnPropertyChanged(nameof(HasUnfinishedRun));
+        OnPropertyChanged(nameof(UnfinishedRunText));
         OnPropertyChanged(nameof(CanStart));
     }
 }

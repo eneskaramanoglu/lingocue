@@ -240,7 +240,10 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <PathIcon Data="{StaticResource IconCheck}" Width="15" Height="15" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+        <Panel VerticalAlignment="Center">
+          <PathIcon Data="{StaticResource IconCheck}" Width="15" Height="15" Foreground="{DynamicResource AccentBrush}" IsVisible="{Binding NextStep.IsDone, FallbackValue=False}" />
+          <PathIcon Data="{StaticResource IconInfo}" Width="15" Height="15" Foreground="{DynamicResource AccentBrush}" IsVisible="{Binding !NextStep.IsDone, FallbackValue=False}" />
+        </Panel>
         <TextBlock Text="{Binding NextStep.Text, FallbackValue=''}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="10,0" />
       </DockPanel>
     </Border>

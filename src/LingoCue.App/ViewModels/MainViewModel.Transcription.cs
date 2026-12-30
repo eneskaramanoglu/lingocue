@@ -91,7 +91,7 @@ public partial class MainViewModel
             return;
         }
 
-        var options = await _dialogs.AskTranscribeOptionsAsync(new TranscribeDialogViewModel(_engines, project, media.Duration, _lastEngineId ?? _settings?.Current.Transcription.DefaultEngine, _lastLanguage ?? PreferredSpeech));
+        var options = await _dialogs.AskTranscribeOptionsAsync(new TranscribeDialogViewModel(_engines, project, media.Duration, _lastEngineId ?? _settings?.Current.Transcription.DefaultEngine, _lastLanguage ?? PreferredSpeech, media.SizeBytes));
         if (options is null)
         {
             return;
@@ -106,11 +106,14 @@ public partial class MainViewModel
         }
         else
         {
-            var result = await RunTranscriptionAsync(options, media);
+            var result = await RunTranscriptionAsync(project, options, media);
             if (result is null)
             {
+                SuggestFinishing(project, options, media);
                 return;
             }
+
+            var beginning = options.Unfinished;
 
             run = new AsrRun
             {
@@ -121,39 +124,40 @@ public partial class MainViewModel
                 Diarized = options.Diarize,
                 SpeakerCount = options.SpeakerCount,
                 Overlaps = [.. result.Overlaps ?? []],
-                Elapsed = result.Elapsed,
-                CostUsd = result.EstimatedCostUsd,
+                Elapsed = result.Elapsed + (beginning?.Elapsed ?? TimeSpan.Zero),
+                CostUsd = result.EstimatedCostUsd + (beginning?.CostUsd ?? 0),
                 Words = [.. result.Words],
             };
             project.AsrRuns.Add(run);
+            RemoveUnfinished(project, options, media);
             StatusText = Strings.RecognitionFinished.With(run.Words.Count, run.Elapsed, result.Device) +
-                         (result.EstimatedCostUsd is > 0 ? Strings.RunCost.With(CultureInfo.InvariantCulture, result.EstimatedCostUsd) : string.Empty);
+                         (result.EstimatedCostUsd is > 0 ? Strings.RunCost.With(result.EstimatedCostUsd) : string.Empty);
         }
 
         AddTrackFromAsr(project, run, options.Engine.DisplayName);
     }
 
-    private async Task<TranscriptionResult?> RunTranscriptionAsync(TranscribeOptions options, MediaInfo media)
+    private async Task<TranscriptionResult?> RunTranscriptionAsync(Project project, TranscribeOptions options, MediaInfo media)
     {
         using var cts = new CancellationTokenSource();
-        _jobCts = cts;
-        IsBusy = true;
-        CanCancel = true;
-        Progress = 0;
-        ErrorText = null;
+        BeginJob(cts);
         var progress = new Progress<TranscriptionProgress>(p =>
         {
             Progress = p.Fraction;
             StatusText = $"{StageText(p.Stage)} {CoreStrings.Percent.With(p.Fraction * 100)}{(p.Detail is null ? string.Empty : " · " + p.Detail)}";
         });
 
+        // Both report to this thread in order, so every part is in the project before the run ends here.
+        var parts = new Progress<RecognizedPart>(part => KeepPart(project, options, media, part));
+        var beginning = options.Unfinished is { } u ? new RecognizedPart(u.FinishedUntil, u.FinishedParts, u.Words, u.Elapsed, u.CostUsd) : null;
+
         try
         {
             var settings = _settings?.Current.Transcription;
             var beam = settings?.BeamSearch ?? (_hardware is not null && HardwareAdvisor.Advise(_hardware.Read()).BeamSearch);
-            var hints = settings?.UseGlossaryHints != false && Project is { } project ? AsrReview.SpellingHints(project.Glossary) : null;
+            var hints = settings?.UseGlossaryHints != false ? AsrReview.SpellingHints(project.Glossary) : null;
             var request = new TranscriptionRequest(media.FilePath, media.Duration, options.Language, options.ModelId, options.Diarize, beam, hints,
-                UseNeuralEngine: settings?.UseNeuralEngine == true, SpeakerCount: options.SpeakerCount);
+                UseNeuralEngine: settings?.UseNeuralEngine == true, SpeakerCount: options.SpeakerCount, Beginning: beginning, OnPart: parts);
 
             // Native inference is CPU/GPU heavy; keep it off the UI thread.
             return await Task.Run(() => options.Engine.TranscribeAsync(request, progress, cts.Token), cts.Token);
@@ -176,13 +180,52 @@ public partial class MainViewModel
         }
         finally
         {
-            _jobCts = null;
-            CanCancel = false;
-            IsBusy = false;
-            Progress = 0;
+            EndJob();
         }
 
         return null;
+    }
+
+    /// <summary>A finished part goes into the project, and its recovery copy, while the next one is still running.</summary>
+    private void KeepPart(Project project, TranscribeOptions options, MediaInfo media, RecognizedPart part)
+    {
+        RemoveUnfinished(project, options, media);
+        project.UnfinishedRuns.Add(new UnfinishedRun
+        {
+            Engine = options.Engine.Id,
+            Model = options.ModelId,
+            Language = options.Language,
+            Diarized = options.Diarize,
+            MediaDuration = media.Duration,
+            MediaBytes = media.SizeBytes,
+            FinishedUntil = part.Until,
+            FinishedParts = part.Parts,
+            Elapsed = part.Elapsed,
+            CostUsd = part.CostUsd,
+            Words = [.. part.Words],
+        });
+        MarkDirty();
+        KeepResult();
+    }
+
+    private static UnfinishedRun? UnfinishedOf(Project project, TranscribeOptions options, MediaInfo media)
+        => project.FindUnfinishedRun(options.Engine.Id, options.ModelId, options.Language, options.Diarize, media.Duration, media.SizeBytes);
+
+    private static void RemoveUnfinished(Project project, TranscribeOptions options, MediaInfo media)
+    {
+        while (UnfinishedOf(project, options, media) is { } old)
+        {
+            project.UnfinishedRuns.Remove(old);
+        }
+    }
+
+    /// <summary>The run stopped: with finished parts, the Transkribe window goes on from them.</summary>
+    private void SuggestFinishing(Project project, TranscribeOptions options, MediaInfo media)
+    {
+        if (UnfinishedOf(project, options, media) is { } left)
+        {
+            NextStep = NextStep.AfterStoppedTranscription(left.FinishedUntil, left.Remaining, TranscribeCommand);
+        }
     }
 
     private void AddTrackFromAsr(Project project, AsrRun run, string engineName)

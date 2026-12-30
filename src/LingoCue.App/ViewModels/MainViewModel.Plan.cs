@@ -62,6 +62,7 @@ public partial class MainViewModel
                     var (w, f) = TrackPassRunner.MergeOrAdd(track, shown, result.Pipeline);
                     written += w;
                     failed += f;
+                    MarkDirty();
                 });
             if (!ok)
             {

@@ -2590,7 +2590,7 @@ You should save your work. You can create a diagnostics package and attach it to
     <value>Still working</value>
   </data>
   <data name="JobRunning" xml:space="preserve">
-    <value>A transcription, correction or translation has not finished. Closing the app stops it, and its result is lost.</value>
+    <value>A transcription, correction or translation has not finished. Closing the app stops it; if parts of it are finished, you are asked whether to save them.</value>
   </data>
   <data name="RecoveryTitle" xml:space="preserve">
     <value>Unsaved work found</value>
@@ -2624,5 +2624,32 @@ You should save your work. You can create a diagnostics package and attach it to
   </data>
   <data name="RecoveryNotOpened" xml:space="preserve">
     <value>The unsaved work could not be opened; its copy is kept: {0}</value>
+  </data>
+  <data name="TranscriptionStopped" xml:space="preserve">
+    <value>The transcription stopped halfway. The first {0:h\:mm\:ss} is done and in the project; if you go on, only the remaining {1:h\:mm\:ss} is sent.</value>
+  </data>
+  <data name="FinishTheRestEllipsis" xml:space="preserve">
+    <value>Finish the rest…</value>
+  </data>
+  <data name="GoOnWhereItStopped" xml:space="preserve">
+    <value>Go on where it stopped</value>
+  </data>
+  <data name="UnfinishedRunInfo" xml:space="preserve">
+    <value>A recognition with these settings stopped halfway on {0}. The first {1:h\:mm\:ss} is saved in the project; only the remaining {2:h\:mm\:ss} is sent.</value>
+  </data>
+  <data name="TranscriptionRestCost" xml:space="preserve">
+    <value> · Estimated cost for the rest: ~${0}.</value>
+  </data>
+  <data name="PassStopped" xml:space="preserve">
+    <value>{0} stopped halfway: {1:N0} {1|line|lines} done, {2:N0} left.</value>
+  </data>
+  <data name="PassStoppedAtTheEnd" xml:space="preserve">
+    <value>{0} stopped: all lines are done, but the final review was not completed.</value>
+  </data>
+  <data name="FinishLines" xml:space="preserve">
+    <value>Finish the remaining {0:N0} {0|line|lines}</value>
+  </data>
+  <data name="LinesCompletedOthersLeft" xml:space="preserve">
+    <value>{0} {0|line|lines} completed, {1} left.</value>
   </data>
 </root>

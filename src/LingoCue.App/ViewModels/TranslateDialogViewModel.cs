@@ -206,7 +206,7 @@ public sealed partial class TranslateDialogViewModel : ViewModelBase
         var runs = Math.Max(1, SelectedTargets.Count);
         var input = estimate.InputTokens * runs;
         var output = estimate.OutputTokens * runs;
-        var money = estimate.Usd is { } usd ? Strings.PriceWithPaidKey.With((usd * runs).ToString("0.000", CultureInfo.InvariantCulture)) : Strings.PriceUnknown;
+        var money = estimate.Usd is { } usd ? Strings.PriceWithPaidKey.With((usd * runs).ToString("0.000", CultureInfo.CurrentCulture)) : Strings.PriceUnknown;
         var free = estimate.FreeTierAvailable ? Strings.FreeTierPrice : Strings.NoFreeTier;
         var languages = runs > 1 ? Strings.LanguagesPart.With(runs) : string.Empty;
         EstimateText = Strings.TranslationEstimate.With(ModelId, languages, input, output, money, free);
