@@ -113,6 +113,11 @@ media ──ffmpeg──► 16 kHz mono WAV ──► Whisper.net (CUDA → Vulk
                                    Segmenter (Core) ──► cues of a new Source track
 ```
 
+**A recording in parts** (ADR 0009): the Gemini engine reports each finished part (`TranscriptionRequest.OnPart`), and the app
+puts it into `Project.UnfinishedRuns` and the recovery copy at once. If the run stops, the next one gets it back as
+`TranscriptionRequest.Beginning` and sends only the rest. An `UnfinishedRun` belongs to an engine, model, language, speaker
+choice and media file; it is removed when a run with the same settings gets to the end.
+
 - `ITranscriptionEngine` (Transcription) is the only contract the UI uses; engines report
   `TranscriptionProgress` stages and honor cancellation. `TranscriptionException.Remedy` carries
   a Turkish, user-facing fix.
@@ -254,12 +259,16 @@ track cues ──► LineItem(id, text, duration, speaker, locked)
   - A batch with no answer is split in half and retried; a single line that still fails is marked
     failed, and the run goes on.
   - After `MaxConsecutiveFailures` the remaining lines are marked without calling the model.
-  - Other errors, such as a bad key, still stop the run.
+  - Other errors, such as a bad key, and a cancel stop the run. With at least one finished line it still returns:
+    `PipelineResult.StoppedBy` holds the reason, and the lines without an answer are marked failed. With none it throws.
   - `ResilientChat` waits as long as a rate limit asks (`RetryHint`, capped by `MaxRetryWait`).
   - In free-tier mode a shared `RequestPacer` spaces the requests.
 - **Retrying failed lines.** `TrackPassRequest.OnlySourceCueIds` runs a pass on some source lines
   only. `TrackPassRunner.MergeInto` writes the results into the existing derived track by
-  `SourceCueId`.
+  `SourceCueId`. The app remembers which engine, model and review made a track in this session, so finishing the rest uses
+  the same ones, unless the preferences were changed since.
+- **Jobs.** Transcription, correction and translation run between `BeginJob` and `EndJob` (`MainViewModel.Jobs`). Closing the
+  app cancels the job and waits a few seconds for `EndJob`, so the question about unsaved work includes what was finished.
 - **Hangul fonts.** `FontFileReader` checks a few common syllables in the `cmap` table
   (`FontFace.HasHangul`). `FontCatalog.SuggestHangulFamily` prefers Noto Sans KR, then the
   operating system's Korean fonts. The bilingual second style has its own font name.

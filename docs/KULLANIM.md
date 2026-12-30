@@ -109,8 +109,14 @@ macOS Anahtar Zinciri'nde saklanır; proje dosyalarına yazılmaz.
 
 - **Sözlük:** Özel isimleri (kişi, yer, marka) projenin sözlüğüne ekleyin. Hem Whisper hem düzeltme
   bunları sözlükteki gibi yazar. Kilitli terimler hiç değiştirilmez.
-- Bir düzeltme ya da çeviri yarıda kalırsa **Altyazı → Başarısız satırları yeniden dene** yalnızca
-  bitmeyen satırları gönderir; bitmiş satırlar için tekrar ödeme yapmazsınız.
+- **Yarıda kalan iş:** iptal ederseniz, internet kesilirse ya da kota dolarsa biten bölüm kaybolmaz; aynı iş için iki kez
+  ödeme yapmazsınız.
+  - *Düzeltme ve çeviri:* biten satırlar yeni izde durur. Üstteki **Kalan … satırı tamamla** düğmesi ya da **Altyazı →
+    Başarısız satırları yeniden dene** yalnızca kalanları gönderir. İzi hiç istemiyorsanız **Geri al**.
+  - *Gemini ile transkripsiyon:* uzun kayıtlar en çok 25 dakikalık parçalar hâlinde gönderilir ve biten her parça projede
+    saklanır. **Kalanını tamamla…** Transkribe penceresini açar; **Kaldığı yerden devam et** işaretliyken yalnızca kalan ses
+    gönderilir. Aynı motoru, modeli ve dili seçin; başka bir ayar baştan başlar. Whisper bilgisayarınızda ve ücretsiz
+    çalıştığı için her seferinde baştan başlar.
 - Projeyi **Kaydet** (Ctrl+S) ile `.lingocue` dosyası olarak saklayın. Video dosyası projeye kopyalanmaz;
   yerini değiştirirseniz proje açılırken sorar.
 - **Kaydetmeden kapanırsa:** elektrik kesilir ya da uygulama çökerse, bir sonraki açılışta LingoCue kaydedilmemiş
@@ -156,7 +162,7 @@ büyütebilirsiniz. Pencere daralınca menü soldaki **☰** düğmesinin altın
 Türkçe harf ve büyük/küçük harf fark etmez ("cevir" de olur). Soluk görünen komutlar o anda kullanılamaz.
 
 Bir iş bitince üstte bir çubuk çıkar: ne olduğunu söyler ve sıradaki adımı düğme olarak sunar. Düğmeler yalnızca ilgili
-pencereyi ya da sekmeyi açar; **yeniden dene** düğmesi ise başarısız satırları yapay zekâya hemen tekrar gönderir.
+pencereyi ya da sekmeyi açar; **yeniden dene** ve **Kalan … satırı tamamla** düğmeleri ise o satırları yapay zekâya hemen gönderir.
 
 ## Stil ve arka plan kutusu
 
@@ -295,7 +301,7 @@ Dışa aktarma işleri arka planda sürer; ilerlemeyi sağ alttaki **İşler**'d
 | Transkripsiyon çok yavaş | Durum çubuğu kullanılan cihazı gösterir. "CPU" yazıyorsa *large-v3-turbo* modelini seçin. NVIDIA kartlarda CUDA Toolkit 13 kurmak hızlandırır. |
 | "Model yüklenemedi" | Ekran kartı belleği yetmiyor olabilir: daha küçük modeli seçin, sürücüyü güncelleyin. |
 | Sessiz bölümlerde uydurma yazı | Bu satırlar **!** ile işaretlenir; silin ya da düzeltin. |
-| Gemini "429" ya da zaman aşımı | **Ücretsiz katman** ayarını açın; yarıda kalan satırlar için **Başarısız satırları yeniden dene**. |
+| Gemini "429" ya da zaman aşımı | **Ücretsiz katman** ayarını açın; yarıda kalan satırlar için **Başarısız satırları yeniden dene**, yarıda kalan transkripsiyon için **Kaldığı yerden devam et**. |
 | Ollama'ya bağlanılamıyor | Ollama'nın çalıştığından emin olun (`ollama serve`) ve **Tercihler → Dil modeli → Bağlan ve listele**. |
 | Korece harfler kutu (□) görünüyor | Stil sekmesindeki uyarıdaki Korece fontu seçin ya da Noto Sans KR'yi projeye ekleyin. |
 | macOS "uygulama hasarlı" diyor | Kurulumdaki `xattr` komutunu çalıştırın. |

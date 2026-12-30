@@ -112,8 +112,14 @@ Tips:
 
 - **Glossary:** add proper names (people, places, brands) to the project's glossary under **Subtitle → Glossary and
   context**. Both Whisper and the correction then write them as they are in the glossary. Locked terms are never changed.
-- If a correction or translation stops halfway, **Subtitle → Retry failed lines** sends only the unfinished lines; you do
-  not pay again for the finished ones.
+- **Work that stops halfway:** if you cancel, the connection breaks or a quota runs out, the finished part is not lost, and
+  you do not pay for it twice.
+  - *Correction and translation:* the finished lines are in the new track. **Finish the remaining … lines** in the bar at the
+    top, or **Subtitle → Retry failed lines**, sends only the rest. If you do not want the track at all, choose **Undo**.
+  - *Transcription with Gemini:* long recordings are sent in parts of at most 25 minutes, and every finished part is kept in
+    the project. **Finish the rest…** opens the Transcribe window; with **Go on where it stopped** checked, only the
+    remaining audio is sent. Choose the same engine, model and language; other settings start from the beginning. Whisper
+    runs on your computer for free and always starts from the beginning.
 - **Save** (Ctrl+S) keeps the project as a `.lingocue` file. The video is not copied into the project; if you move it,
   LingoCue asks for it when you open the project.
 - **If it closes before you save:** after a power cut or a crash, LingoCue asks about your unsaved work the next time it
@@ -159,7 +165,7 @@ the system menu bar at the top of the screen; Preferences and the update check a
 Accents and upper or lower case do not matter. Dimmed commands cannot be used at that moment.
 
 When a job ends, a bar at the top says what came out of it and offers the next step as a button. The buttons only open the
-right window or tab, except **Retry**, which sends the failed lines to the AI again right away.
+right window or tab, except **Retry** and **Finish the remaining … lines**, which send those lines to the AI right away.
 
 ## Style and background box
 
@@ -301,7 +307,7 @@ Exports run in the background; follow them under **Jobs** at the bottom right.
 | Transcription is very slow | The status bar shows the device in use. If it says "CPU", choose the *large-v3-turbo* model. With NVIDIA cards, installing CUDA Toolkit 13 makes it faster. |
 | "The model could not be loaded" | The graphics card may not have enough memory: choose a smaller model and update the driver. |
 | Made-up text in silent parts | Such lines are marked with **!**; delete or correct them. |
-| Gemini "429" or timeouts | Turn on **Free tier**; for the lines that were left out, use **Retry failed lines**. |
+| Gemini "429" or timeouts | Turn on **Free tier**; for the lines that were left out, use **Retry failed lines**; for a transcription that stopped, **Go on where it stopped**. |
 | Cannot connect to Ollama | Make sure Ollama is running (`ollama serve`), then **Preferences → Language model → Connect and list**. |
 | Korean letters show as boxes (□) | Choose the Korean font named in the warning in the Style tab, or add Noto Sans KR to the project. |
 | macOS says the app is "damaged" | Run the `xattr` command from [Installation](#installation). |
