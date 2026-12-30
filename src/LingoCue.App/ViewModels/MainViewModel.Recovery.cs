@@ -39,7 +39,7 @@ public partial class MainViewModel
             ProjectFileTimeUtc = _projectFileTime,
             SavedAt = DateTimeOffset.Now,
             LineCount = project.Tracks.Select(t => t.Cues.Count).DefaultIfEmpty().Max(),
-        }), urgent);
+        }, [.. project.UnfinishedRuns]), urgent);
     }
 
     /// <summary>After a long or paid run: its result is written at once instead of with the next edits.</summary>

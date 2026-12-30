@@ -30,7 +30,7 @@ public sealed class RecoveryWriterTests : IDisposable
     {
         var project = new Project();
         project.EnsureActiveTrack().AddCue(TimeSpan.Zero, TimeSpan.FromSeconds(1), text);
-        return new RecoveryState(ProjectSerializer.Serialize(project), [], new RecoveryInfo { DocumentName = text, SavedAt = DateTimeOffset.Now });
+        return new RecoveryState(ProjectSerializer.Serialize(project), [], new RecoveryInfo { DocumentName = text, SavedAt = DateTimeOffset.Now }, []);
     }
 
     private string? Written()

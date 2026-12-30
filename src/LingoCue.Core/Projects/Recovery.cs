@@ -22,7 +22,8 @@ public sealed record RecoveryInfo
 
 /// <param name="ProjectJson">The project without its recognition runs, as <see cref="ProjectHistory.Current"/> has it.</param>
 /// <param name="Runs">The recognition runs: the largest part, written only when one was added.</param>
-public sealed record RecoveryState(string ProjectJson, IReadOnlyList<AsrRun> Runs, RecoveryInfo Info);
+/// <param name="Unfinished">Finished parts of runs that are still going or were stopped.</param>
+public sealed record RecoveryState(string ProjectJson, IReadOnlyList<AsrRun> Runs, RecoveryInfo Info, IReadOnlyList<UnfinishedRun> Unfinished);
 
 /// <summary>
 /// Copies of unsaved work, one folder for each open window. A folder is locked while its window lives, so
@@ -83,6 +84,7 @@ public sealed class RecoveryCopy : IDisposable
     private readonly string _folder;
     private readonly FileStream _lock;
     private int _runsWritten;
+    private IReadOnlyList<UnfinishedRun> _unfinishedWritten = [];
 
     private RecoveryCopy(string folder, FileStream heldLock)
     {
@@ -98,6 +100,8 @@ public sealed class RecoveryCopy : IDisposable
     private string ProjectFile => Path.Combine(_folder, "project.json");
 
     private string RunsFile => Path.Combine(_folder, "runs.json");
+
+    private string UnfinishedFile => Path.Combine(_folder, "unfinished.json");
 
     private string InfoFile => Path.Combine(_folder, "info.json");
 
@@ -129,6 +133,12 @@ public sealed class RecoveryCopy : IDisposable
             _runsWritten = state.Runs.Count;
         }
 
+        if (!state.Unfinished.SequenceEqual(_unfinishedWritten, ReferenceEqualityComparer.Instance))
+        {
+            await AtomicFile.WriteAllTextAsync(UnfinishedFile, JsonSerializer.Serialize(state.Unfinished, ProjectSerializer.Options), cancellationToken).ConfigureAwait(false);
+            _unfinishedWritten = state.Unfinished;
+        }
+
         await AtomicFile.WriteAllTextAsync(ProjectFile, state.ProjectJson, cancellationToken).ConfigureAwait(false);
         await AtomicFile.WriteAllTextAsync(InfoFile, JsonSerializer.Serialize(state.Info, ProjectSerializer.Options), cancellationToken).ConfigureAwait(false);
         Info = state.Info;
@@ -138,27 +148,31 @@ public sealed class RecoveryCopy : IDisposable
     public Project Load()
     {
         var project = ProjectSerializer.Deserialize(File.ReadAllText(ProjectFile));
+        project.AsrRuns.AddRange(ReadList<AsrRun>(RunsFile));
+        project.UnfinishedRuns.AddRange(ReadList<UnfinishedRun>(UnfinishedFile));
+        _runsWritten = project.AsrRuns.Count;
+        _unfinishedWritten = [.. project.UnfinishedRuns];
+        return project;
+    }
+
+    /// <summary>Empty when the file is damaged: the lines matter more than the recognition cache behind them.</summary>
+    private static List<T> ReadList<T>(string path)
+    {
         try
         {
-            if (File.Exists(RunsFile))
-            {
-                project.AsrRuns.AddRange(JsonSerializer.Deserialize<List<AsrRun>>(File.ReadAllText(RunsFile), ProjectSerializer.Options) ?? []);
-            }
+            return File.Exists(path) ? JsonSerializer.Deserialize<List<T>>(File.ReadAllText(path), ProjectSerializer.Options) ?? [] : [];
         }
         catch (JsonException)
         {
-            // The lines matter more than the recognition cache behind them.
+            return [];
         }
-
-        _runsWritten = project.AsrRuns.Count;
-        return project;
     }
 
     /// <summary>Removes the work for good.</summary>
     public void Delete()
     {
         // While the folder is still locked, so another window never sees half of it.
-        foreach (var file in (string[])[ProjectFile, RunsFile, InfoFile])
+        foreach (var file in (string[])[ProjectFile, RunsFile, UnfinishedFile, InfoFile])
         {
             File.Delete(file);
         }

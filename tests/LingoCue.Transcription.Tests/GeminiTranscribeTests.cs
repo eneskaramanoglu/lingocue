@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using System.Text.Json;
+using LingoCue.Media.Audio;
 using LingoCue.Transcription.Gemini;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -166,6 +167,11 @@ public sealed class GeminiTranscribeTests : IDisposable
             }
 
             AllRequestsHadKey &= request.Headers.TryGetValues("x-goog-api-key", out var key) && key.Single() == "KEY";
+            if (request.Method == HttpMethod.Delete)
+            {
+                return new HttpResponseMessage(HttpStatusCode.OK); // the uploaded audio
+            }
+
             InteractionCalls++;
             LastInteractionPath = path;
             if (request.Method == HttpMethod.Post)
@@ -175,5 +181,78 @@ public sealed class GeminiTranscribeTests : IDisposable
 
             return interactionResponses[Math.Min(_next++, interactionResponses.Length - 1)];
         }
+    }
+
+    private static string WordAt(string text) => $$"""
+        { "status": "completed", "outputs": [ { "type": "text", "text": "{{text}}",
+          "annotations": [ { "type": "word_info", "text": "{{text}}", "startOffset": "1.5s", "endOffset": "2s" } ] } ] }
+        """;
+
+    private static GeminiTranscribeEngine Engine(GeminiTranscribeClient client, SilentAudio audio)
+        => new(audio, client, () => "KEY", NullLogger<GeminiTranscribeEngine>.Instance);
+
+    [Fact]
+    public async Task A_long_recording_that_fails_goes_on_with_the_missing_parts_only()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var audio = new SilentAudio();
+        var parts = new Parts();
+        var request = new TranscriptionRequest("film.mp4", TimeSpan.FromMinutes(70), "tr", GeminiTranscribeEngine.ModelId, OnPart: parts);
+        var (client, server) = Create(Json(WordAt("bir")), Json(WordAt("iki")), Json("""{ "error": { "message": "API key not valid" } }""", HttpStatusCode.Forbidden));
+
+        await Should.ThrowAsync<TranscriptionException>(() => Engine(client, audio).TranscribeAsync(request, cancellationToken: ct));
+
+        parts.Select(p => (p.Parts, p.Until, p.Words.Count, p.CostUsd)).ShouldBe(
+            [(1, TimeSpan.FromMinutes(24), 1, 0.12m), (2, TimeSpan.FromMinutes(49), 2, 0.245m)]);
+
+        var progress = new List<TranscriptionProgress>();
+        audio.Extracted.Clear();
+        parts.Clear();
+        (client, server) = Create(Json(WordAt("üç")));
+        var result = await Engine(client, audio).TranscribeAsync(request with { Beginning = Beginning() }, new Collect(progress), ct);
+
+        audio.Extracted.ShouldBe([(TimeSpan.FromMinutes(49), TimeSpan.FromMinutes(21))]);
+        server.InteractionCalls.ShouldBe(1);
+        parts.ShouldBeEmpty(); // the last part is the result
+        result.Words.Select(w => (w.Text, w.Start)).ShouldBe([
+            ("bir", TimeSpan.FromSeconds(1.5)),
+            ("iki", TimeSpan.FromMinutes(24) + TimeSpan.FromSeconds(1.5)),
+            ("üç", TimeSpan.FromMinutes(49) + TimeSpan.FromSeconds(1.5)),
+        ]);
+        result.EstimatedCostUsd.ShouldBe(0.105m);
+        progress.Where(p => p.Detail is not null).ShouldAllBe(p => p.Detail == "Parça 3/3" && p.Fraction > 0.66);
+
+        RecognizedPart Beginning() => new(TimeSpan.FromMinutes(49), 2,
+        [
+            new("bir", TimeSpan.FromSeconds(1.5), TimeSpan.FromSeconds(2)),
+            new("iki", TimeSpan.FromMinutes(24) + TimeSpan.FromSeconds(1.5), TimeSpan.FromMinutes(24) + TimeSpan.FromSeconds(2)),
+        ], TimeSpan.FromMinutes(3), 0.245m);
+    }
+
+    /// <summary>Reports at once, on the thread of the engine.</summary>
+    private sealed class Parts : List<RecognizedPart>, IProgress<RecognizedPart>
+    {
+        public void Report(RecognizedPart value) => Add(value);
+    }
+
+    private sealed class Collect(List<TranscriptionProgress> into) : IProgress<TranscriptionProgress>
+    {
+        public void Report(TranscriptionProgress value) => into.Add(value);
+    }
+
+    /// <summary>Audio with one pause, at minute 24, and files with nothing in them.</summary>
+    private sealed class SilentAudio : IAudioExtractor
+    {
+        public List<(TimeSpan Start, TimeSpan Duration)> Extracted { get; } = [];
+
+        public Task ExtractAsync(string inputPath, string outputPath, AudioOutputFormat format, TimeSpan? start = null, TimeSpan? duration = null,
+            TimeSpan? totalForProgress = null, IProgress<double>? progress = null, CancellationToken cancellationToken = default)
+        {
+            Extracted.Add((start!.Value, duration!.Value));
+            return File.WriteAllBytesAsync(outputPath, [1, 2, 3], cancellationToken);
+        }
+
+        public Task<IReadOnlyList<SilenceInterval>> DetectSilenceAsync(string inputPath, TimeSpan total, double noiseDb = -35, TimeSpan? minSilence = null, CancellationToken cancellationToken = default)
+            => Task.FromResult<IReadOnlyList<SilenceInterval>>([new(TimeSpan.FromMinutes(23.9), TimeSpan.FromMinutes(24.1))]);
     }
 }

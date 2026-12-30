@@ -3,8 +3,8 @@ namespace LingoCue.Core.Projects;
 /// <summary>
 /// Undo/redo by snapshots: after every edit the whole project is captured as JSON (it is small, and
 /// one mechanism then covers cue edits, timing, tracks, style and LLM passes alike). The speech
-/// recognition cache (<see cref="Project.AsrRuns"/>) is left out — it is the largest part, only ever
-/// grows and is kept as it is when a snapshot is restored.
+/// recognition cache (<see cref="Project.AsrRuns"/> and <see cref="Project.UnfinishedRuns"/>) is left out — it is the
+/// largest part, was paid for and is kept as it is when a snapshot is restored.
 /// </summary>
 public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = null)
 {
@@ -16,8 +16,8 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
     private readonly List<string> _redo = [];
     private string? _current;
     private string? _saved;
-    private int _runs;
-    private int _savedRuns;
+    private object[] _runs = [];
+    private object[] _savedRuns = [];
     private string? _lastKey;
     private DateTime _lastTime;
 
@@ -28,10 +28,10 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
     public int UndoCount => _undo.Count;
 
     /// <summary>
-    /// True when the project equals the last saved (or opened) state. A recognition run added since counts as a
-    /// change also after its track was undone: the run stays in the project, and it may have cost money.
+    /// True when the project equals the last saved (or opened) state. A recognition run (or a part of one) added since
+    /// counts as a change also after its track was undone: it stays in the project, and it may have cost money.
     /// </summary>
-    public bool IsAtSavedState => _current == _saved && _runs == _savedRuns;
+    public bool IsAtSavedState => _current == _saved && _runs.SequenceEqual(_savedRuns, ReferenceEqualityComparer.Instance);
 
     /// <summary>The project as last recorded, without its recognition runs.</summary>
     public string? Current => _current;
@@ -45,7 +45,7 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
         _redo.Clear();
         _current = Snapshot(project);
         _saved = saved ? _current : null;
-        _runs = _savedRuns = project.AsrRuns.Count;
+        _runs = _savedRuns = RunsOf(project);
         _lastKey = null;
     }
 
@@ -54,7 +54,7 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
         ArgumentNullException.ThrowIfNull(project);
         _current = Snapshot(project);
         _saved = _current;
-        _runs = _savedRuns = project.AsrRuns.Count;
+        _runs = _savedRuns = RunsOf(project);
         _lastKey = null; // the next edit starts a new step
     }
 
@@ -65,7 +65,7 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
     public bool Record(Project project, string? coalesceKey = null)
     {
         var snapshot = Snapshot(project);
-        _runs = project.AsrRuns.Count;
+        _runs = RunsOf(project);
         if (snapshot == _current)
         {
             return false;
@@ -109,14 +109,20 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
 
         var restored = ProjectSerializer.Deserialize(_current);
         restored.AsrRuns.AddRange(current.AsrRuns);
+        restored.UnfinishedRuns.AddRange(current.UnfinishedRuns);
         return restored;
     }
+
+    /// <summary>Runs are replaced, never changed, so comparing the objects is enough.</summary>
+    private static object[] RunsOf(Project project) => [.. project.AsrRuns, .. project.UnfinishedRuns];
 
     private static string Snapshot(Project project)
     {
         ArgumentNullException.ThrowIfNull(project);
         var runs = project.AsrRuns.ToList();
+        var unfinished = project.UnfinishedRuns.ToList();
         project.AsrRuns.Clear();
+        project.UnfinishedRuns.Clear();
         try
         {
             return ProjectSerializer.Serialize(project);
@@ -124,6 +130,7 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
         finally
         {
             project.AsrRuns.AddRange(runs);
+            project.UnfinishedRuns.AddRange(unfinished);
         }
     }
 }

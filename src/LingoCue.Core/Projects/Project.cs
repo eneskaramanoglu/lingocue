@@ -37,8 +37,14 @@ public sealed class Project
     /// <summary>Speech-recognition results kept with the project (newest last).</summary>
     public List<AsrRun> AsrRuns { get; init; } = [];
 
+    /// <summary>Paid recognitions that did not get to the end; see <see cref="UnfinishedRun"/>.</summary>
+    public List<UnfinishedRun> UnfinishedRuns { get; init; } = [];
+
     public AsrRun? FindAsrRun(string engine, string model, string? language, bool diarized, int? speakerCount = null)
         => AsrRuns.LastOrDefault(r => r.Matches(engine, model, language, diarized, speakerCount));
+
+    public UnfinishedRun? FindUnfinishedRun(string engine, string model, string? language, bool diarized, TimeSpan mediaDuration, long? mediaBytes)
+        => UnfinishedRuns.LastOrDefault(r => r.IsOf(mediaDuration, mediaBytes) && r.Matches(engine, model, language, diarized));
 
     public SubtitleTrack? ActiveTrack
         => Tracks.FirstOrDefault(t => t.Id == ActiveTrackId) ?? Tracks.FirstOrDefault();
