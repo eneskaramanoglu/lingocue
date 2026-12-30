@@ -51,6 +51,8 @@ public partial class MainViewModel
 
     private async Task<bool> SaveToAsync(string path)
     {
+        FlushHistory();
+        var written = _history.Current;
         try
         {
             await ProjectSerializer.SaveAsync(Project!, path);
@@ -65,9 +67,14 @@ public partial class MainViewModel
         ProjectPath = path;
         UpdateFontsDirectory();
         StyleEditor?.Load(Project, Project?.ActiveTrack, path);
-        FlushHistory();
-        _history.MarkSaved(Project!);
-        IsDirty = false;
+        _projectFileTime = FileTime(path);
+        if (!_historyPending && _history.Current == written)
+        {
+            _history.MarkSaved(Project!);
+            IsDirty = false;
+        } // else something was edited while the file was being written: that is not in it
+
+        KeepRecoveryCopy();
         OnPropertyChanged(nameof(DocumentName));
         StatusText = Strings.SavedAs.With(path);
         RememberRecent(path);
@@ -188,6 +195,18 @@ public partial class MainViewModel
     /// <summary>Before the window closes: running exports and unsaved changes. False keeps the window open.</summary>
     public async Task<bool> ConfirmCloseAsync()
     {
+        // The computer may be shutting down and not wait for the answers.
+        KeepResult();
+        if (CanCancel && _dialogs is not null)
+        {
+            if (!await _dialogs.ConfirmAsync(Strings.JobRunningTitle, Strings.JobRunning, Strings.CancelAndClose))
+            {
+                return false;
+            }
+
+            _jobCts?.Cancel();
+        }
+
         if (RenderQueue is { IsBusy: true } queue && _dialogs is not null)
         {
             if (!await _dialogs.ConfirmAsync(Strings.ExportRunningTitle, Strings.ExportsRunning.With(queue.ActiveCount), Strings.CancelAndClose))
@@ -198,7 +217,13 @@ public partial class MainViewModel
             queue.CancelAll();
         }
 
-        return await ConfirmDiscardChangesAsync();
+        if (!await ConfirmDiscardChangesAsync())
+        {
+            return false;
+        }
+
+        await LeaveAsync();
+        return true;
     }
 
     /// <summary>Asks to save unsaved changes. Returns false when the user cancels.</summary>

@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:LingoCue.App.Resources"
+        xmlns:vm="using:LingoCue.App.ViewModels"
+        x:Class="LingoCue.App.Views.RecoveryDialog"
+        x:DataType="vm:RecoveryViewModel"
+        Title="{x:Static s:Strings.RecoveryTitle}"
+        Width="520" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+
+  <!-- Usually one row. Delete stands apart on the left: it is the only button here that loses something. -->
+  <StackPanel Margin="20" Spacing="16">
+    <TextBlock Text="{x:Static s:Strings.RecoveryText}" TextWrapping="Wrap" />
+
+    <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" MaxHeight="240">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:RecoveryRowViewModel">
+          <StackPanel Margin="0,4" Spacing="2">
+            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding Details}" Opacity="0.8" />
+            <TextBlock Text="{Binding Folder}" Opacity="0.8" FontSize="12" TextTrimming="PrefixCharacterEllipsis"
+                       IsVisible="{Binding Folder, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+
+    <DockPanel>
+      <Button DockPanel.Dock="Left" Content="{x:Static s:Strings.DeleteEllipsis}" Command="{Binding DeleteCommand}" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button Content="{x:Static s:Strings.Later}" IsCancel="True" Click="OnLater" MinWidth="90" HorizontalContentAlignment="Center" />
+        <Button Content="{x:Static s:Strings.Recover}" Classes="accent" IsDefault="True" Click="OnRecover" MinWidth="90"
+                HorizontalContentAlignment="Center" IsEnabled="{Binding HasSelection}" />
+      </StackPanel>
+    </DockPanel>
+  </StackPanel>
+</Window>

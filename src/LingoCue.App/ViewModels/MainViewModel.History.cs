@@ -88,6 +88,7 @@ public partial class MainViewModel
         _historyPending = false;
         _history.Record(Project, _pendingKey);
         IsDirty = !_history.IsAtSavedState;
+        KeepRecoveryCopy();
         OnPropertyChanged(nameof(DocumentName));
         UndoCommand.NotifyCanExecuteChanged();
         RedoCommand.NotifyCanExecuteChanged();
@@ -131,6 +132,7 @@ public partial class MainViewModel
 
         RefreshPreview(immediate: true);
         IsDirty = !_history.IsAtSavedState;
+        KeepRecoveryCopy();
         OnPropertyChanged(nameof(DocumentName));
         UndoCommand.NotifyCanExecuteChanged();
         RedoCommand.NotifyCanExecuteChanged();

@@ -5,6 +5,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using LingoCue.App.ViewModels;
 using LingoCue.App.Views;
+using LingoCue.Core.Projects;
 
 namespace LingoCue.App.Services;
 
@@ -52,6 +53,9 @@ public interface IDialogService
     Task<string?> AskTextAsync(string title, string message, string initial, string confirmText);
 
     Task ShowMessageAsync(string title, string message);
+
+    /// <summary>Unsaved work was found at start-up. The copy to open, or null for later.</summary>
+    Task<RecoveryCopy?> AskRecoveryAsync(RecoveryViewModel viewModel);
 }
 
 /// <summary>Small modal dialogs built in code (Avalonia has no built-in message box).</summary>
@@ -72,6 +76,9 @@ internal sealed class DialogService : IDialogService
         => Owner() is { } owner
             ? await new CorrectDialog { DataContext = viewModel }.ShowDialog<CorrectOptions?>(owner)
             : null;
+
+    public async Task<RecoveryCopy?> AskRecoveryAsync(RecoveryViewModel viewModel)
+        => Owner() is { } owner ? await new RecoveryDialog(viewModel).ShowDialog<RecoveryCopy?>(owner) : null;
 
     public Task<ImportMode> AskImportModeAsync(string fileName, string trackName, int existingLines)
         => ShowAsync(

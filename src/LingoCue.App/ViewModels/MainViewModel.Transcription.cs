@@ -69,6 +69,7 @@ public partial class MainViewModel
         }
         else
         {
+            Stay();
             StatusText = Strings.LanguageAfterRestart;
         }
     }
@@ -189,6 +190,7 @@ public partial class MainViewModel
         var (track, doubtful) = AsrTracks.Add(project, run, engineName);
         RefreshTracks();
         MarkDirty();
+        KeepResult();
         RefreshPreview(immediate: true);
         StatusText += Strings.LinesCreated.With(track.Cues.Count, track.Name) + (doubtful > 0 ? Strings.LinesMarkedForReview.With(doubtful) : string.Empty);
         SuggestAfterTranscription(track, doubtful);

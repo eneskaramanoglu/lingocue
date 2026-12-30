@@ -142,22 +142,28 @@ public partial class MainViewModel
             SetProject(project, path);
             Timeline?.Clear(); // the previous video's waveform
             RememberRecent(path);
-            if (project.VideoPath is { } video)
-            {
-                if (File.Exists(video))
-                {
-                    await LoadVideoAsync(video);
-                }
-                else
-                {
-                    ErrorText = Strings.ProjectVideoMissing.With(video);
-                    project.VideoPath = null;
-                }
-            }
-
+            await LoadProjectVideoAsync(project);
             RefreshPreview(immediate: true);
             StatusText = Strings.ProjectOpened.With(Path.GetFileName(path), Editor?.Summary);
         });
+    }
+
+    private async Task LoadProjectVideoAsync(Project project)
+    {
+        if (project.VideoPath is not { } video)
+        {
+            return;
+        }
+
+        if (File.Exists(video))
+        {
+            await LoadVideoAsync(video);
+        }
+        else
+        {
+            ErrorText = Strings.ProjectVideoMissing.With(video);
+            project.VideoPath = null;
+        }
     }
 
     private async Task ImportSubtitleFileAsync(string path)
