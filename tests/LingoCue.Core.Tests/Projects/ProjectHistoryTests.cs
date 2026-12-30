@@ -42,6 +42,38 @@ public class ProjectHistoryTests
     }
 
     [Fact]
+    public void A_recognition_run_is_unsaved_work_also_after_its_track_was_undone()
+    {
+        var history = History();
+        var project = Sample();
+        history.Reset(project);
+
+        project.AsrRuns.Add(new AsrRun { Engine = "gemini", Model = "m" });
+        project.ActiveTrack!.Cues[0].Text = "iki";
+        history.Record(project);
+        var undone = history.Undo(project)!;
+
+        undone.AsrRuns.Count.ShouldBe(2);
+        history.IsAtSavedState.ShouldBeFalse();
+        history.MarkSaved(undone);
+        history.IsAtSavedState.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Recovered_work_stays_unsaved_until_it_is_saved()
+    {
+        var history = History();
+        var project = Sample();
+        history.Reset(project, saved: false);
+        history.IsAtSavedState.ShouldBeFalse();
+
+        project.ActiveTrack!.Cues[0].Text = "iki";
+        history.Record(project);
+        history.Undo(project);
+        history.IsAtSavedState.ShouldBeFalse();
+    }
+
+    [Fact]
     public void A_new_edit_after_undo_clears_redo()
     {
         var history = History();

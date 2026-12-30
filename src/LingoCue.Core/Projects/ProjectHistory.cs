@@ -16,6 +16,8 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
     private readonly List<string> _redo = [];
     private string? _current;
     private string? _saved;
+    private int _runs;
+    private int _savedRuns;
     private string? _lastKey;
     private DateTime _lastTime;
 
@@ -25,23 +27,34 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
 
     public int UndoCount => _undo.Count;
 
-    /// <summary>True when the project equals the last saved (or opened) state.</summary>
-    public bool IsAtSavedState => _current == _saved;
+    /// <summary>
+    /// True when the project equals the last saved (or opened) state. A recognition run added since counts as a
+    /// change also after its track was undone: the run stays in the project, and it may have cost money.
+    /// </summary>
+    public bool IsAtSavedState => _current == _saved && _runs == _savedRuns;
+
+    /// <summary>The project as last recorded, without its recognition runs.</summary>
+    public string? Current => _current;
 
     /// <summary>Starts a new history for a freshly opened or created project.</summary>
-    public void Reset(Project project)
+    /// <param name="saved">False for recovered work: no file has this state, so it stays unsaved until it is saved.</param>
+    public void Reset(Project project, bool saved = true)
     {
+        ArgumentNullException.ThrowIfNull(project);
         _undo.Clear();
         _redo.Clear();
         _current = Snapshot(project);
-        _saved = _current;
+        _saved = saved ? _current : null;
+        _runs = _savedRuns = project.AsrRuns.Count;
         _lastKey = null;
     }
 
     public void MarkSaved(Project project)
     {
+        ArgumentNullException.ThrowIfNull(project);
         _current = Snapshot(project);
         _saved = _current;
+        _runs = _savedRuns = project.AsrRuns.Count;
         _lastKey = null; // the next edit starts a new step
     }
 
@@ -52,6 +65,7 @@ public sealed class ProjectHistory(int capacity = 100, Func<DateTime>? clock = n
     public bool Record(Project project, string? coalesceKey = null)
     {
         var snapshot = Snapshot(project);
+        _runs = project.AsrRuns.Count;
         if (snapshot == _current)
         {
             return false;
