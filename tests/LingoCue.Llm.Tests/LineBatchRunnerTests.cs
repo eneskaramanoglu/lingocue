@@ -296,4 +296,62 @@ public class LineBatchRunnerTests
     {
         public void Report(PipelineProgress value) => values.Add(value);
     }
+
+    [Fact]
+    public async Task A_canceled_run_returns_the_lines_it_had_finished()
+    {
+        using var cts = new CancellationTokenSource();
+        var client = new FakeChatClient((m, _, call) =>
+        {
+            if (call == 1)
+            {
+                cts.Cancel();
+                throw new OperationCanceledException();
+            }
+
+            return FakeChatClient.Echo(m, (_, t) => t + ".");
+        });
+
+        var result = await Runner(client).Runner.RunAsync(new CorrectionTask(), Lines("bir", "iki", "üç", "dört", "beş"), s_context, s_options, cancellationToken: cts.Token);
+
+        result.StoppedBy.ShouldBeAssignableTo<OperationCanceledException>();
+        client.CallCount.ShouldBe(2); // nothing is sent after the cancel
+        result.Lines.Select(l => l.Text).ShouldBe(["bir.", "iki.", "üç", "dört", "beş"]);
+        result.FailedCount.ShouldBe(3);
+        result.Usage.Requests.ShouldBe(1);
+    }
+
+    [Fact]
+    public async Task A_refused_batch_does_not_take_the_others_with_it()
+    {
+        var client = new FakeChatClient((m, _, call) => call == 0 ? throw new HttpRequestException("blocked", null, HttpStatusCode.BadRequest) : FakeChatClient.Echo(m, (_, t) => t + "."));
+
+        var result = await Runner(client).Runner.RunAsync(new CorrectionTask(), Lines("bir", "iki", "üç", "dört"), s_context, s_options,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        result.StoppedBy.ShouldBeOfType<HttpRequestException>();
+        result.Lines.Select(l => l.Text).ShouldBe(["bir", "iki", "üç.", "dört."]);
+    }
+
+    [Fact]
+    public async Task Canceling_the_review_keeps_the_drafts()
+    {
+        using var cts = new CancellationTokenSource();
+        var client = new FakeChatClient((m, _, call) =>
+        {
+            if (call == 1)
+            {
+                cts.Cancel();
+                throw new OperationCanceledException();
+            }
+
+            return FakeChatClient.Echo(m, (_, t) => t + ".");
+        });
+
+        var result = await Runner(client).Runner.RunAsync(new CorrectionTask(), Lines("bir", "iki"), s_context, s_options with { Reflect = true }, cancellationToken: cts.Token);
+
+        result.StoppedBy.ShouldNotBeNull();
+        result.FailedCount.ShouldBe(0);
+        result.Lines.Select(l => l.Text).ShouldBe(["bir.", "iki."]);
+    }
 }

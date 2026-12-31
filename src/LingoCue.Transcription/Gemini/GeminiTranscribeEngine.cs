@@ -10,7 +10,8 @@ namespace LingoCue.Transcription.Gemini;
 /// <summary>
 /// Cloud transcription with Gemini 3.5 Transcribe (verbatim, word timestamps, optional speakers).
 /// Audio is sent as 16 kHz FLAC; anything longer than 25 minutes is split at silences because the
-/// API silently truncates timestamped requests after 30 minutes.
+/// API silently truncates timestamped requests after 30 minutes. Each finished part is handed out, so a run that
+/// stops later goes on from there (<see cref="TranscriptionRequest.Beginning"/>).
 /// </summary>
 public sealed partial class GeminiTranscribeEngine(
     IAudioExtractor audio,
@@ -61,21 +62,26 @@ public sealed partial class GeminiTranscribeEngine(
 
         var stopwatch = Stopwatch.StartNew();
         progress?.Report(new(TranscriptionStage.Preparing, 0));
-        var silences = request.Duration > s_maxChunk
+        var beginning = request.Beginning;
+        var from = beginning?.Until ?? TimeSpan.Zero;
+        var silences = request.Duration - from > s_maxChunk
             ? await audio.DetectSilenceAsync(request.MediaPath, request.Duration, cancellationToken: cancellationToken)
             : [];
-        var chunks = AudioChunkPlanner.Plan(request.Duration, s_maxChunk, silences);
+        var chunks = AudioChunkPlanner.Plan(request.Duration, s_maxChunk, silences, from);
+        var earlier = beginning?.Parts ?? 0;
+        var total = earlier + chunks.Count;
         var languages = ToGeminiLanguages(request.Language);
-        var words = new List<Word>();
+        var words = new List<Word>(beginning?.Words ?? []);
         var work = Path.Combine(Path.GetTempPath(), "LingoCue");
         Directory.CreateDirectory(work);
 
         foreach (var chunk in chunks)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var share = 1.0 / chunks.Count;
-            var baseFraction = chunk.Index * share;
-            var detail = chunks.Count > 1 ? CoreStrings.AudioPart.With(chunk.Index + 1, chunks.Count) : null;
+            var part = earlier + chunk.Index + 1;
+            var share = 1.0 / total;
+            var baseFraction = (part - 1) * share;
+            var detail = total > 1 ? CoreStrings.AudioPart.With(part, total) : null;
             var flac = Path.Combine(work, $"asr-{Guid.NewGuid():N}.flac");
             UploadedFile? uploaded = null;
             try
@@ -91,7 +97,12 @@ public sealed partial class GeminiTranscribeEngine(
                 progress?.Report(new(TranscriptionStage.Recognizing, baseFraction + (share * 0.35), detail));
                 var chunkWords = await client.TranscribeAsync(key, request.ModelId, uploaded, languages, request.Diarize, cancellationToken);
                 words.AddRange(WordTimeline.Offset(chunkWords, chunk.Start));
-                LogChunk(chunk.Index + 1, chunks.Count, chunkWords.Count);
+                LogChunk(part, total, chunkWords.Count);
+                if (part < total)
+                {
+                    request.OnPart?.Report(new RecognizedPart(chunk.End, part, [.. words],
+                        (beginning?.Elapsed ?? TimeSpan.Zero) + stopwatch.Elapsed, (beginning?.CostUsd ?? 0) + EstimateCost(chunk.End - from)));
+                }
             }
             finally
             {
@@ -114,7 +125,7 @@ public sealed partial class GeminiTranscribeEngine(
 
         progress?.Report(new(TranscriptionStage.Finishing, 1));
         return new TranscriptionResult(
-            normalized, Id, request.ModelId, mixed.Count > 1 ? mixed[0] : request.Language, stopwatch.Elapsed, "Google Cloud", EstimateCost(request.Duration));
+            normalized, Id, request.ModelId, mixed.Count > 1 ? mixed[0] : request.Language, stopwatch.Elapsed, "Google Cloud", EstimateCost(request.Duration - from));
     }
 
     /// <summary>Gemini expects BCP 47 with region (<c>tr-TR</c>); null/auto = automatic detection.</summary>

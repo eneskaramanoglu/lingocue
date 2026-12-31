@@ -24,13 +24,14 @@ public static partial class AudioChunkPlanner
     /// <summary>A cut is only searched in the last part of a chunk, so chunks stay reasonably long.</summary>
     private const double SearchWindowFraction = 0.25;
 
-    public static IReadOnlyList<AudioChunk> Plan(TimeSpan total, TimeSpan maxChunk, IReadOnlyList<SilenceInterval> silences)
+    /// <param name="from">Plans only the rest of the recording from here on.</param>
+    public static IReadOnlyList<AudioChunk> Plan(TimeSpan total, TimeSpan maxChunk, IReadOnlyList<SilenceInterval> silences, TimeSpan from = default)
     {
         ArgumentNullException.ThrowIfNull(silences);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(maxChunk, TimeSpan.Zero);
 
         var chunks = new List<AudioChunk>();
-        var start = TimeSpan.Zero;
+        var start = from;
         while (total - start > maxChunk)
         {
             var limit = start + maxChunk;
@@ -46,7 +47,7 @@ public static partial class AudioChunkPlanner
             start = cut;
         }
 
-        if (total > start || chunks.Count == 0)
+        if (total > start || start == TimeSpan.Zero)
         {
             chunks.Add(new AudioChunk(chunks.Count, start, total));
         }

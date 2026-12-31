@@ -138,4 +138,29 @@ public sealed class ProjectSerializerTests : IDisposable
         project.Style.FontName.ShouldBe("Arial");
         project.EnsureActiveTrack().Language.ShouldBe("tr");
     }
+
+    [Fact]
+    public void An_unfinished_run_is_found_again_after_saving()
+    {
+        var duration = TimeSpan.FromTicks(36_000_004_567); // ffprobe gives more digits than a project stores
+        var project = new Project();
+        project.UnfinishedRuns.Add(new UnfinishedRun
+        {
+            Engine = "gemini", Model = "t", Language = "tr", MediaDuration = duration, MediaBytes = 5_000_000_000,
+            FinishedUntil = TimeSpan.FromMinutes(24.5), FinishedParts = 1, CostUsd = 0.1225m,
+            Words = [new Word("Şişli", TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2), Speaker: "spk_1")],
+        });
+
+        var loaded = ProjectSerializer.Deserialize(ProjectSerializer.Serialize(project));
+
+        var run = loaded.FindUnfinishedRun("gemini", "t", "tr", diarized: false, duration, 5_000_000_000).ShouldNotBeNull();
+        run.FinishedUntil.ShouldBe(TimeSpan.FromMinutes(24.5));
+        run.CostUsd.ShouldBe(0.1225m);
+        run.Words.ShouldHaveSingleItem().Speaker.ShouldBe("spk_1");
+        loaded.FindUnfinishedRun("gemini", "t", "en", false, duration, 5_000_000_000).ShouldBeNull();
+        loaded.FindUnfinishedRun("gemini", "t", "tr", true, duration, 5_000_000_000).ShouldBeNull();
+        loaded.FindUnfinishedRun("gemini", "t", "tr", false, duration, 5_000_000_001).ShouldBeNull();
+        loaded.FindUnfinishedRun("gemini", "t", "tr", false, duration + TimeSpan.FromSeconds(1), 5_000_000_000).ShouldBeNull();
+        loaded.FindAsrRun("gemini", "t", "tr", false).ShouldBeNull(); // never taken for the whole recording
+    }
 }

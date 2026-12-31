@@ -7,6 +7,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\LingoCue.Llm.Tests\FakeChatClient.cs" Link="FakeChatClient.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\LingoCue.App\LingoCue.App.csproj" />
   </ItemGroup>
 

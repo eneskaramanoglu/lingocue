@@ -23,14 +23,16 @@ public sealed class RecoveryTests : IDisposable
 
     private static AsrRun Run(string word) => new() { Engine = "gemini", Model = "m", CostUsd = 0.2m, Words = [new Word(word, TimeSpan.Zero, TimeSpan.FromSeconds(1))] };
 
-    private static RecoveryState State(string text, DateTimeOffset at, params AsrRun[] runs)
+    private static RecoveryState State(string text, DateTimeOffset at, params AsrRun[] runs) => State(text, at, null, runs);
+
+    private static RecoveryState State(string text, DateTimeOffset at, UnfinishedRun[]? unfinished, params AsrRun[] runs)
     {
         var project = new Project { VideoPath = Path.Combine(Path.GetTempPath(), "çekim.mp4") };
         project.EnsureActiveTrack().AddCue(TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2), text);
         project.AsrRuns.AddRange(runs);
         var history = new ProjectHistory();
         history.Reset(project);
-        return new RecoveryState(history.Current!, [.. project.AsrRuns], new RecoveryInfo { DocumentName = "çekim.lingocue", SavedAt = at, LineCount = 1 });
+        return new RecoveryState(history.Current!, [.. project.AsrRuns], new RecoveryInfo { DocumentName = "çekim.lingocue", SavedAt = at, LineCount = 1 }, unfinished ?? []);
     }
 
     [Fact]
@@ -146,5 +148,22 @@ public sealed class RecoveryTests : IDisposable
         {
             Directory.Exists(old).ShouldBeFalse();
         }
+    }
+
+    [Fact]
+    public async Task Each_finished_part_of_a_run_replaces_the_one_before()
+    {
+        using var copy = _store.Create();
+        var first = new UnfinishedRun { Engine = "gemini", Model = "m", FinishedParts = 1, Words = [new Word("bir", TimeSpan.Zero, TimeSpan.FromSeconds(1))] };
+        await copy.WriteAsync(State("bir", DateTimeOffset.UtcNow, [first]), Token);
+        copy.Load().UnfinishedRuns.ShouldHaveSingleItem().Words[0].Text.ShouldBe("bir");
+
+        await copy.WriteAsync(State("bir", DateTimeOffset.UtcNow, [first with { FinishedParts = 2 }]), Token);
+        copy.Load().UnfinishedRuns.ShouldHaveSingleItem().FinishedParts.ShouldBe(2);
+
+        await copy.WriteAsync(State("bir", DateTimeOffset.UtcNow, [], Run("hepsi")), Token); // the run got to the end
+        var project = copy.Load();
+        project.UnfinishedRuns.ShouldBeEmpty();
+        project.AsrRuns.ShouldHaveSingleItem();
     }
 }

@@ -6,6 +6,24 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-31
+
+### Added
+- **Work that stops halfway is not paid for twice.** After a cancel, a broken connection or a used-up quota:
+  - a correction or translation keeps its finished lines in the new track, and "Kalan … satırı tamamla" sends only the rest,
+    with the same model;
+  - a Gemini transcription of more than 25 minutes keeps its finished parts in the project, also after a crash.
+    "Kaldığı yerden devam et" in the Transkribe window sends only the remaining audio and shows the price of that.
+
+### Changed
+- Closing the app during a job stops the job first, and then asks whether to save what it had finished.
+
+### Fixed
+- The price after a correction or translation was that of the engine in the preferences, even when another one was chosen
+  for the run.
+- Prices follow the language of the app: 0,235 $ in Turkish.
+- Work given up in the same instant as its recovery copy was being made could leave that copy for a moment.
+
 ## [1.9.0] - 2026-12-30
 
 ### Added

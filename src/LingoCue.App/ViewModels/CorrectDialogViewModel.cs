@@ -120,7 +120,7 @@ public sealed partial class CorrectDialogViewModel : ViewModelBase
         }
 
         var estimate = CostEstimator.Estimate(_lines, options, GlossaryCount, RefreshContext || !HasContext, _resolver.ProviderFor(Engine.Id).PriceFor(ModelId));
-        var money = estimate.Usd is { } usd ? Strings.PriceWithPaidKey.With(usd.ToString("0.000", CultureInfo.InvariantCulture)) : Strings.PriceUnknown;
+        var money = estimate.Usd is { } usd ? Strings.PriceWithPaidKey.With(usd.ToString("0.000", CultureInfo.CurrentCulture)) : Strings.PriceUnknown;
         var free = estimate.FreeTierAvailable ? Strings.FreeTierPrice : Strings.NoFreeTier;
         EstimateText = Strings.CorrectionEstimate.With(ModelId, estimate.InputTokens, estimate.OutputTokens, money, free);
     }

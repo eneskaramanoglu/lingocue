@@ -30,7 +30,7 @@ public sealed class RecoveryWriterTests : IDisposable
     {
         var project = new Project();
         project.EnsureActiveTrack().AddCue(TimeSpan.Zero, TimeSpan.FromSeconds(1), text);
-        return new RecoveryState(ProjectSerializer.Serialize(project), [], new RecoveryInfo { DocumentName = text, SavedAt = DateTimeOffset.Now });
+        return new RecoveryState(ProjectSerializer.Serialize(project), [], new RecoveryInfo { DocumentName = text, SavedAt = DateTimeOffset.Now }, []);
     }
 
     private string? Written()
@@ -142,5 +142,20 @@ public sealed class RecoveryWriterTests : IDisposable
 
         File.Delete(_root);
         await Until(() => Written()?.Contains("bir", StringComparison.Ordinal) == true);
+    }
+
+    [Fact]
+    public async Task Work_given_up_while_its_copy_is_being_made_leaves_nothing()
+    {
+        using var writer = Writer(TimeSpan.FromMinutes(1));
+        for (var i = 0; i < 40; i++)
+        {
+            writer.Update(State("vazgeçilen"), urgent: true);
+            SpinWait.SpinUntil(() => Directory.Exists(_root) && Directory.EnumerateDirectories(_root).Any(), TimeSpan.FromSeconds(5)).ShouldBeTrue();
+
+            await writer.ClearAsync();
+
+            Directory.EnumerateDirectories(_root).ShouldBeEmpty();
+        }
     }
 }

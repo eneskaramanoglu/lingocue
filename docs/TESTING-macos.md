@@ -23,6 +23,14 @@ dotnet run --project src/LingoCue.App
 
 Logs are written to `~/Library/Logs/LingoCue/`.
 
+## v1.10.0 — Paid work that stops halfway
+
+- [ ] Correct a track of more than 60 lines and press **İptal** after the first batches: the finished lines are in a new
+      track, and the bar says how many are left. **Kalan … satırı tamamla** finishes them; **Geri al** removes the track.
+- [ ] Transcribe a recording of more than 25 minutes with Gemini (~$0.005/min) and press **İptal** after "Parça 2/…" appears:
+      the bar offers **Kalanını tamamla…**, and the window has **Kaldığı yerden devam et** checked, with the price of the rest.
+- [ ] Press ⌘Q during a correction, choose **İptal et ve kapat**, then **Kaydet**: the finished lines are in the project.
+
 ## v1.9.0 — Unsaved work after a crash
 
 - [ ] Open a project, change a line, wait 10 s, then end LingoCue with Activity Monitor → Force Quit. Open it again:

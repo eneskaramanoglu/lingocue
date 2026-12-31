@@ -204,7 +204,7 @@ public partial class MainViewModel
                 return false;
             }
 
-            _jobCts?.Cancel();
+            await StopJobAsync();
         }
 
         if (RenderQueue is { IsBusy: true } queue && _dialogs is not null)

@@ -2590,7 +2590,7 @@ ikinci satır</value>
     <value>İşlem sürüyor</value>
   </data>
   <data name="JobRunning" xml:space="preserve">
-    <value>Transkripsiyon, düzeltme ya da çeviri daha bitmedi. Kapatırsanız durdurulur ve sonucu kaybolur.</value>
+    <value>Transkripsiyon, düzeltme ya da çeviri daha bitmedi. Kapatırsanız durdurulur; biten bölümleri varsa kaydetmek isteyip istemediğiniz sorulur.</value>
   </data>
   <data name="RecoveryTitle" xml:space="preserve">
     <value>Kaydedilmemiş çalışma bulundu</value>
@@ -2624,5 +2624,32 @@ ikinci satır</value>
   </data>
   <data name="RecoveryNotOpened" xml:space="preserve">
     <value>Kaydedilmemiş çalışma açılamadı, kopyası duruyor: {0}</value>
+  </data>
+  <data name="TranscriptionStopped" xml:space="preserve">
+    <value>Yazıya dökme yarıda kaldı. İlk {0:h\:mm\:ss} hazır ve projede; devam ederseniz yalnızca kalan {1:h\:mm\:ss} gönderilir.</value>
+  </data>
+  <data name="FinishTheRestEllipsis" xml:space="preserve">
+    <value>Kalanını tamamla…</value>
+  </data>
+  <data name="GoOnWhereItStopped" xml:space="preserve">
+    <value>Kaldığı yerden devam et</value>
+  </data>
+  <data name="UnfinishedRunInfo" xml:space="preserve">
+    <value>Bu ayarlarla {0} tarihinde yarıda kalan bir tanıma var. İlk {1:h\:mm\:ss} projede kayıtlı; yalnızca kalan {2:h\:mm\:ss} gönderilir.</value>
+  </data>
+  <data name="TranscriptionRestCost" xml:space="preserve">
+    <value> · Kalan bölüm için tahmini maliyet: ~{0} $.</value>
+  </data>
+  <data name="PassStopped" xml:space="preserve">
+    <value>{0} yarıda kaldı: {1:N0} satır hazır, {2:N0} satır kaldı.</value>
+  </data>
+  <data name="PassStoppedAtTheEnd" xml:space="preserve">
+    <value>{0} durduruldu: bütün satırlar hazır, ama son gözden geçirme tamamlanmadı.</value>
+  </data>
+  <data name="FinishLines" xml:space="preserve">
+    <value>Kalan {0:N0} satırı tamamla</value>
+  </data>
+  <data name="LinesCompletedOthersLeft" xml:space="preserve">
+    <value>{0} satır tamamlandı, {1} satır kaldı.</value>
   </data>
 </root>

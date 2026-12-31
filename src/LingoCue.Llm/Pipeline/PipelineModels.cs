@@ -94,6 +94,12 @@ public sealed record PipelineResult(
     LlmUsage Usage,
     int FailedBatches)
 {
+    /// <summary>
+    /// Why the run did not get to the end (<see cref="OperationCanceledException"/> when it was canceled); null when it did.
+    /// The lines that were finished before are kept, the others are <see cref="LineStatus.Failed"/>.
+    /// </summary>
+    public Exception? StoppedBy { get; init; }
+
     public int ChangedCount => Lines.Count(l => l.Status is LineStatus.Changed or LineStatus.NeedsReview);
 
     public int ReviewCount => Lines.Count(l => l.Status == LineStatus.NeedsReview);

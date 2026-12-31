@@ -12,6 +12,9 @@ public sealed record NextStepAction(string Label, ICommand Go, bool IsPrimary = 
 /// </summary>
 public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions)
 {
+    /// <summary>False when the job stopped before its end: the bar then has no check mark.</summary>
+    public bool IsDone { get; private init; } = true;
+
     public static NextStep AfterTranscription(int lines, int doubtful, int withProblems, ICommand check, ICommand correct, ICommand translate)
     {
         var text = Strings.TranscriptionDone.With(lines)
@@ -53,6 +56,17 @@ public sealed record NextStep(string Text, IReadOnlyList<NextStepAction> Actions
         AddLast(actions, failed, retry, new(Strings.ExportEllipsis, export, IsPrimary: true));
         return new(text, actions);
     }
+
+    /// <param name="until">Up to where the recording is recognized.</param>
+    public static NextStep AfterStoppedTranscription(TimeSpan until, TimeSpan rest, ICommand transcribe)
+        => new(Strings.TranscriptionStopped.With(until, rest), [new(Strings.FinishTheRestEllipsis, transcribe, IsPrimary: true)]) { IsDone = false };
+
+    /// <summary>A canceled or failed run. Its finished lines are in the project; undo takes them out again.</summary>
+    /// <param name="left">0 when only the review or shortening at the end is missing: then <paramref name="next"/> is offered.</param>
+    public static NextStep AfterStoppedPass(string pass, int finished, int left, ICommand undo, ICommand retry, NextStepAction next)
+        => left > 0
+            ? new(Strings.PassStopped.With(pass, finished, left), [new(Strings.Undo, undo), new(Strings.FinishLines.With(left), retry, IsPrimary: true)]) { IsDone = false }
+            : new(Strings.PassStoppedAtTheEnd.With(pass), [new(Strings.Undo, undo), next with { IsPrimary = true }]) { IsDone = false };
 
     public static NextStep AfterExport(string fileName, ICommand reveal)
         => new(Strings.ExportFinished.With(fileName), [new(Strings.ShowInFolder, reveal, IsPrimary: true)]);

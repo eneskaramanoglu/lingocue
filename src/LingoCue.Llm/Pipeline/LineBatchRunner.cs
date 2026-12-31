@@ -21,6 +21,10 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
     /// <summary>Overridable for tests (back-off waits).</summary>
     internal Func<TimeSpan, CancellationToken, Task> Delay { get; set; } = Task.Delay;
 
+    /// <summary>
+    /// Throws only when nothing was finished. A run that is canceled or fails later returns what it has, with the
+    /// reason in <see cref="PipelineResult.StoppedBy"/>: those lines were paid for.
+    /// </summary>
     public async Task<PipelineResult> RunAsync(
         ILineTask task,
         IReadOnlyList<LineItem> lines,
@@ -100,83 +104,97 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
             }
         }
 
-        await ForEachBatchAsync(batches, options, async batch =>
+        Exception? stoppedBy = null;
+        try
         {
-            await RunOrSplitAsync(batch);
-            Report(task.Name);
-        }, cancellationToken);
+            await RunPassesAsync();
+        }
+        catch (Exception ex) when (work.Any(l => results.TryGetValue(l.Id, out var r) && r.Status != LineStatus.Failed))
+        {
+            LogStopped(task.Name, ex.Message);
+            stoppedBy = ex;
+        }
 
-        // Pass 2 (optional): review and improve the drafts.
-        if (options.Reflect)
+        async Task RunPassesAsync()
         {
             await ForEachBatchAsync(batches, options, async batch =>
             {
-                var drafts = batch.ToDictionary(l => l.Id, l => results.TryGetValue(l.Id, out var r) ? r.Text : l.Text);
-                BatchOutcome outcome;
-                try
-                {
-                    outcome = await RunBatchAsync(task, batch, BuildPrompt(batch, lines, results, options, drafts), task.ReflectPrompt(context), context, options, usage, cancellationToken);
-                }
-                catch (Exception ex) when (!cancellationToken.IsCancellationRequested && (ex is LlmException { IsUnanswered: true } || IsTransient(ex)))
-                {
-                    // The review is optional: keep the first drafts.
-                    LogBatchUnanswered(task.Name + CoreStrings.ReviewPassSuffix, batch[0].Id, batch.Length, ex.Message);
-                    Report(task.Name + CoreStrings.ReviewPassSuffix);
-                    return;
-                }
-
-                foreach (var r in outcome.Results.Where(r => r.Status != LineStatus.Failed))
-                {
-                    var first = results[r.Id];
-                    var status = r.Status == LineStatus.Unchanged && first.Status != LineStatus.Unchanged ? first.Status : r.Status;
-                    results[r.Id] = r with { Status = status, Note = r.Note ?? first.Note };
-                }
-
-                Report(task.Name + CoreStrings.ReviewPassSuffix);
+                await RunOrSplitAsync(batch);
+                Report(task.Name);
             }, cancellationToken);
-        }
 
-        // Pass 3 (optional): shorten lines that read too fast.
-        if (options.ShortenOverlong)
-        {
-            var overlong = work
-                .Select(l => (Source: l, Current: results.TryGetValue(l.Id, out var r) ? r : null))
-                .Where(x => x.Current is { Status: not LineStatus.Failed } && options.Rules.Cps(x.Current.Text, x.Source.Duration) > options.Rules.MaxCps)
-                .Select(x => x.Source with { Text = x.Current!.Text, MaxChars = ShortenTask.MaxChars(x.Source, options.Rules) })
-                .ToList();
-            if (overlong.Count > 0)
+            // Pass 2 (optional): review and improve the drafts.
+            if (options.Reflect)
             {
-                var shorten = new ShortenTask();
-                foreach (var batch in overlong.Chunk(Math.Max(1, options.BatchSize)))
+                await ForEachBatchAsync(batches, options, async batch =>
                 {
+                    var drafts = batch.ToDictionary(l => l.Id, l => results.TryGetValue(l.Id, out var r) ? r.Text : l.Text);
                     BatchOutcome outcome;
                     try
                     {
-                        outcome = await RunBatchAsync(shorten, batch, BuildPrompt(batch, batch, results, options with { PreviousContext = 0, NextContext = 0 }, null), shorten.SystemPrompt(context), context, options, usage, cancellationToken);
+                        outcome = await RunBatchAsync(task, batch, BuildPrompt(batch, lines, results, options, drafts), task.ReflectPrompt(context), context, options, usage, cancellationToken);
                     }
                     catch (Exception ex) when (!cancellationToken.IsCancellationRequested && (ex is LlmException { IsUnanswered: true } || IsTransient(ex)))
                     {
-                        // Shortening is optional: the lines stay as translated (the QA tab shows them as fast).
-                        LogBatchUnanswered(shorten.Name, batch[0].Id, batch.Length, ex.Message);
-                        continue;
+                        // The review is optional: keep the first drafts.
+                        LogBatchUnanswered(task.Name + CoreStrings.ReviewPassSuffix, batch[0].Id, batch.Length, ex.Message);
+                        Report(task.Name + CoreStrings.ReviewPassSuffix);
+                        return;
                     }
 
-                    foreach (var r in outcome.Results.Where(r => r.Status is LineStatus.Changed or LineStatus.NeedsReview))
+                    foreach (var r in outcome.Results.Where(r => r.Status != LineStatus.Failed))
                     {
-                        var before = results[r.Id];
-                        results[r.Id] = before with { Text = r.Text, Status = before.Status == LineStatus.Unchanged ? LineStatus.Changed : before.Status, Note = CoreStrings.ShortenedForSpeed };
+                        var first = results[r.Id];
+                        var status = r.Status == LineStatus.Unchanged && first.Status != LineStatus.Unchanged ? first.Status : r.Status;
+                        results[r.Id] = r with { Status = status, Note = r.Note ?? first.Note };
                     }
-                }
+
+                    Report(task.Name + CoreStrings.ReviewPassSuffix);
+                }, cancellationToken);
             }
 
-            Report(CoreStrings.Shortening);
+            // Pass 3 (optional): shorten lines that read too fast.
+            if (options.ShortenOverlong)
+            {
+                var overlong = work
+                    .Select(l => (Source: l, Current: results.TryGetValue(l.Id, out var r) ? r : null))
+                    .Where(x => x.Current is { Status: not LineStatus.Failed } && options.Rules.Cps(x.Current.Text, x.Source.Duration) > options.Rules.MaxCps)
+                    .Select(x => x.Source with { Text = x.Current!.Text, MaxChars = ShortenTask.MaxChars(x.Source, options.Rules) })
+                    .ToList();
+                if (overlong.Count > 0)
+                {
+                    var shorten = new ShortenTask();
+                    foreach (var batch in overlong.Chunk(Math.Max(1, options.BatchSize)))
+                    {
+                        BatchOutcome outcome;
+                        try
+                        {
+                            outcome = await RunBatchAsync(shorten, batch, BuildPrompt(batch, batch, results, options with { PreviousContext = 0, NextContext = 0 }, null), shorten.SystemPrompt(context), context, options, usage, cancellationToken);
+                        }
+                        catch (Exception ex) when (!cancellationToken.IsCancellationRequested && (ex is LlmException { IsUnanswered: true } || IsTransient(ex)))
+                        {
+                            // Shortening is optional: the lines stay as translated (the QA tab shows them as fast).
+                            LogBatchUnanswered(shorten.Name, batch[0].Id, batch.Length, ex.Message);
+                            continue;
+                        }
+
+                        foreach (var r in outcome.Results.Where(r => r.Status is LineStatus.Changed or LineStatus.NeedsReview))
+                        {
+                            var before = results[r.Id];
+                            results[r.Id] = before with { Text = r.Text, Status = before.Status == LineStatus.Unchanged ? LineStatus.Changed : before.Status, Note = CoreStrings.ShortenedForSpeed };
+                        }
+                    }
+                }
+
+                Report(CoreStrings.Shortening);
+            }
         }
 
         var ordered = lines.Select(l => results.TryGetValue(l.Id, out var r) ? r : new LineResult(l.Id, l.Text, LineStatus.Failed, CoreStrings.NotProcessed)).ToList();
         var changed = ordered.Count(r => r.Status is LineStatus.Changed or LineStatus.NeedsReview);
         var totals = usage.Value;
         LogFinished(task.Name, ordered.Count, changed, failedBatches, totals.InputTokens, totals.OutputTokens);
-        return new PipelineResult(ordered, usage.Value, failedBatches);
+        return new PipelineResult(ordered, totals, failedBatches) { StoppedBy = stoppedBy };
     }
 
     private static async Task ForEachBatchAsync(IReadOnlyList<LineItem[]> batches, PipelineOptions options, Func<LineItem[], Task> body, CancellationToken cancellationToken)
@@ -423,6 +441,9 @@ public sealed partial class LineBatchRunner(IChatClient client, ILogger<LineBatc
 
     [LoggerMessage(Level = LogLevel.Warning, Message = "LLM call failed with {Error}; retrying in {Delay}")]
     private partial void LogTransient(string error, TimeSpan delay);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "{Task} stopped before the end: {Reason}")]
+    private partial void LogStopped(string task, string reason);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "{Task}: {Lines} lines, {Changed} changed, {FailedBatches} failed batches, {Input} in / {Output} out tokens")]
     private partial void LogFinished(string task, int lines, int changed, int failedBatches, long input, long output);

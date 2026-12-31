@@ -26,3 +26,4 @@ Template:
 | [0006](0006-bundled-ffmpeg.md) | FFmpeg ships with the app, as a separate GPL program | accepted |
 | [0007](0007-language-files.md) | What the app says lives in language files | accepted |
 | [0008](0008-recovery-copies.md) | Unsaved work is kept in a recovery copy, not in the user's file | accepted |
+| [0009](0009-unfinished-runs.md) | Paid work that stops halfway keeps what was finished | accepted |

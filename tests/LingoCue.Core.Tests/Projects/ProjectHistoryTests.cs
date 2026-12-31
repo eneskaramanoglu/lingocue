@@ -169,4 +169,26 @@ public class ProjectHistoryTests
 
         history.UndoCount.ShouldBe(3);
     }
+
+    [Fact]
+    public void Finished_parts_of_a_run_are_unsaved_work_that_undo_does_not_touch()
+    {
+        var history = History();
+        var project = Sample();
+        history.Reset(project);
+        project.ActiveTrack!.Cues[0].Text = "iki";
+        history.Record(project);
+        project.UnfinishedRuns.Add(new UnfinishedRun { Engine = "gemini", Model = "t", FinishedParts = 1 });
+        history.Record(project).ShouldBeFalse(); // not a step of its own
+
+        project = history.Undo(project)!;
+        project.UnfinishedRuns.ShouldHaveSingleItem();
+        history.IsAtSavedState.ShouldBeFalse();
+
+        history.MarkSaved(project);
+        history.IsAtSavedState.ShouldBeTrue();
+        project.UnfinishedRuns[0] = project.UnfinishedRuns[0] with { FinishedParts = 2 }; // as many runs as before
+        history.Record(project);
+        history.IsAtSavedState.ShouldBeFalse();
+    }
 }

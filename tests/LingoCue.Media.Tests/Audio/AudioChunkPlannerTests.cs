@@ -52,6 +52,19 @@ public class AudioChunkPlannerTests
         silences[0].End.TotalSeconds.ShouldBe(2.0005, tolerance: 0.0001);
         silences[1].End.ShouldBe(TimeSpan.FromSeconds(10));
     }
+
+    [Fact]
+    public void The_rest_is_planned_like_the_whole()
+    {
+        SilenceInterval[] silences = [Silence(22, 2), Silence(44, 2), Silence(66, 2)];
+        var whole = AudioChunkPlanner.Plan(Min(80), Min(25), silences);
+
+        var rest = AudioChunkPlanner.Plan(Min(80), Min(25), silences, from: whole[0].End);
+
+        rest.Select(c => (c.Start, c.End)).ShouldBe(whole.Skip(1).Select(c => (c.Start, c.End)));
+        rest[0].Index.ShouldBe(0);
+        AudioChunkPlanner.Plan(Min(30), Min(25), [], from: Min(30)).ShouldBeEmpty();
+    }
 }
 
 public class FfmpegProgressTests

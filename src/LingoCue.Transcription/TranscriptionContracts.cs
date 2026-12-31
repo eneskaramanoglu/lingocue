@@ -14,6 +14,8 @@ public sealed record TranscriptionModel(string Id, string DisplayName, string De
 /// <param name="Hints">Names and terms to spell as given (from the glossary); engines without prompts ignore them.</param>
 /// <param name="UseNeuralEngine">macOS: run Whisper's encoder on the Apple Neural Engine (downloads a ~1.2 GB Core ML encoder once).</param>
 /// <param name="SpeakerCount">How many people speak, for local speaker separation (with <paramref name="Diarize"/>); cloud engines find it themselves.</param>
+/// <param name="Beginning">What an earlier, unfinished run of the same recording already recognized; only the rest is sent.</param>
+/// <param name="OnPart">Told after each finished part but the last, so a run that stops later is not paid for twice. Engines that work in one piece ignore both.</param>
 public sealed record TranscriptionRequest(
     string MediaPath,
     TimeSpan Duration,
@@ -23,8 +25,20 @@ public sealed record TranscriptionRequest(
     bool BeamSearch = false,
     IReadOnlyList<string>? Hints = null,
     bool UseNeuralEngine = false,
-    int? SpeakerCount = null);
+    int? SpeakerCount = null,
+    RecognizedPart? Beginning = null,
+    IProgress<RecognizedPart>? OnPart = null);
 
+/// <summary>The recognized beginning of a recording. Words are as the engine gave them; the whole is cleaned at the end.</summary>
+/// <param name="Until">Where the rest starts.</param>
+/// <param name="Parts">How many parts it took.</param>
+/// <param name="Elapsed">Time spent so far, earlier runs included.</param>
+/// <param name="CostUsd">Money spent so far, earlier runs included.</param>
+public sealed record RecognizedPart(TimeSpan Until, int Parts, IReadOnlyList<Word> Words, TimeSpan Elapsed, decimal? CostUsd);
+
+/// <param name="Words">The whole recording, also when only the rest of it was sent (<see cref="TranscriptionRequest.Beginning"/>).</param>
+/// <param name="Elapsed">Time of this run alone.</param>
+/// <param name="EstimatedCostUsd">Cost of this run alone.</param>
 public sealed record TranscriptionResult(
     IReadOnlyList<Word> Words,
     string Engine,
