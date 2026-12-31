@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-31
+
 ### Added
 - **Work that stops halfway is not paid for twice.** After a cancel, a broken connection or a used-up quota:
   - a correction or translation keeps its finished lines in the new track, and "Kalan … satırı tamamla" sends only the rest,
